@@ -10,27 +10,47 @@ Strictly out-of-sample: the latest quarter is z-scored against the ticker's
 PRIOR quarters only, so the signal never uses information from the quarter
 being scored. Tickers need MIN_HISTORY prior usable quarters to be scored.
 
-The report is only as fresh as the underlying dataset (currently through
-2025Q1 for 13 tickers, 2024Q4 for most). ``quarters_behind`` counts how far
-each ticker's latest call lags the newest quarter in the panel — treat
-anything > 1 as stale rather than a live signal.
+Each ticker's series is the validated panel EXTENDED by the calibrated
+recent layer (data/processed/recent_uncertainty_signals.parquet — the
+Rogersurf live source plus Alpha Vantage direct-API transcripts, both
+density-calibrated onto the panel scale by scripts/fetch_recent_signals.py),
+so the watchlist scores the genuinely latest available call, not the
+panel's frozen edge. A ``source`` column says where each latest call came
+from. ``quarters_behind`` counts how far each ticker's latest call lags
+the newest quarter across all sources — treat anything > 1 as stale
+rather than a live signal.
 
 Writes results/latest_uncertainty_signals.csv, most-elevated hedging first.
 """
 
+import os
+
 import pandas as pd
 
 PARQUET = "data/processed/sp500_uncertainty_features.parquet"
+RECENT = "data/processed/recent_uncertainty_signals.parquet"
 OUT_CSV = "results/latest_uncertainty_signals.csv"
 
 MIN_QA_TOKENS = 500
 MIN_HISTORY = 12
+
+COLS = ["ticker", "company", "year", "quarter", "datacqtr", "earnings_date", "density", "source"]
 
 
 def main() -> None:
     df = pd.read_parquet(PARQUET)
     df = df[df["qa_isolated"] & (df["total_tokens_qa"] >= MIN_QA_TOKENS)].copy()
     df["density"] = df["uncertainty_density_qa"].astype(float)
+    df["source"] = "panel"
+    df = df[COLS]
+
+    # extend each series with the calibrated recent layer (already strictly
+    # newer than the panel per ticker, already token-filtered at build time)
+    if os.path.exists(RECENT):
+        rec = pd.read_parquet(RECENT).copy()
+        rec["density"] = rec["uncertainty_density_qa"].astype(float)
+        df = pd.concat([df, rec[COLS]], ignore_index=True)
+
     df = df.sort_values(["ticker", "year", "quarter"])
 
     panel_max_qidx = (df["year"] * 4 + df["quarter"] - 1).max()
@@ -50,6 +70,7 @@ def main() -> None:
                 "company": latest["company"],
                 "quarter": latest["datacqtr"],
                 "earnings_date": latest["earnings_date"],
+                "source": latest["source"],
                 "quarters_behind": int(
                     panel_max_qidx - (latest["year"] * 4 + latest["quarter"] - 1)
                 ),

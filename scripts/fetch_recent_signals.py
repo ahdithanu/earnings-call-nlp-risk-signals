@@ -30,9 +30,21 @@ are absent from Rogersurf (ANSS, JNPR, MPWR, MSI, TXN) and simply keep
 their existing end date.
 
 Writes data/processed/recent_uncertainty_signals.parquet.
+
+A SECOND live layer comes from the Alpha Vantage transcript cache
+(data/av_transcripts/, accumulated by scripts/fetch_av_transcripts.py):
+calls the dataset sources don't have yet. Same treatment, same honesty
+rules — densities are calibrated onto the panel scale via same-call
+overlap pairs (the fetcher pulls a fixed panel-era calibration set for
+exactly this), fiscal labels are mapped to calendar quarters with the
+per-ticker offset the panel itself implies, and the layer is SKIPPED
+loudly when the calibration gate isn't met rather than shipped on the
+wrong scale. Rogersurf rows win where both sources have the same call.
+See earnings_signals/av_signals.py for the mechanics.
 """
 
 import os
+from pathlib import Path
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
@@ -40,14 +52,105 @@ import numpy as np
 import pandas as pd
 from datasets import load_dataset
 
+from earnings_signals.av_signals import (
+    calibrate,
+    fiscal_offsets,
+    fiscal_to_calendar,
+    qa_text_from_av,
+)
 from earnings_signals.lexicon import load_uncertainty_terms
 from earnings_signals.qa_extract import extract_qa
 from earnings_signals.uncertainty import count_uncertainty
 
 PANEL = "data/processed/sp500_uncertainty_features.parquet"
 RECENT_DATASET = "Rogersurf/earnings-call-transcripts"
+AV_CACHE = "data/av_transcripts/av_transcripts.jsonl.gz"
 OUT = "data/processed/recent_uncertainty_signals.parquet"
 MIN_QA_TOKENS = 500
+
+
+def build_av_layer(
+    panel: pd.DataFrame, lexicon: set, rogersurf_out: pd.DataFrame
+) -> pd.DataFrame | None:
+    """Score the Alpha Vantage transcript cache into calibrated recent rows.
+
+    Returns None (with a printed reason) when there is no cache or the
+    calibration gate fails — the Rogersurf layer still ships either way.
+    """
+    path = Path(AV_CACHE)
+    if not path.exists():
+        print("\nalpha vantage: no transcript cache present — layer skipped")
+        return None
+    from scripts.fetch_av_transcripts import load_cache
+
+    scored = []
+    for (symbol, flabel), rec in sorted(load_cache(path).items()):
+        if rec["status"] != "ok":
+            continue
+        qa = qa_text_from_av(rec["turns"])
+        if qa is None:
+            continue
+        r = count_uncertainty(qa, lexicon)
+        if r.total_tokens < MIN_QA_TOKENS or r.density is None:
+            continue
+        scored.append(
+            {
+                "ticker": symbol,
+                "datafqtr": flabel,
+                "dens_raw": r.density,
+                "total_tokens_qa": r.total_tokens,
+            }
+        )
+    if not scored:
+        print("\nalpha vantage: cache holds no scorable transcripts — layer skipped")
+        return None
+    av = pd.DataFrame(scored)
+
+    # ---- calibration on same-call overlap with the panel ------------------
+    panel_fq = panel[["ticker", "datafqtr", "uncertainty_density_qa"]].dropna()
+    overlap = av.merge(panel_fq, on=["ticker", "datafqtr"])
+    cal = calibrate(overlap["dens_raw"], overlap["uncertainty_density_qa"])
+    print(
+        f"\nalpha vantage calibration overlap: {cal.n_overlap} calls"
+        + (f", corr={cal.corr:.3f}" if cal.corr is not None else "")
+    )
+    if not cal.ok:
+        print(f"alpha vantage layer SKIPPED: {cal.reason}")
+        return None
+    print(f"panel_density ~ {cal.a:+.4f} + {cal.b:.4f} * av_density (n={cal.n_overlap})")
+    av["uncertainty_density_qa"] = cal.a + cal.b * av["dens_raw"]
+
+    # ---- fiscal -> calendar, panel watermark, rogersurf precedence --------
+    offsets = fiscal_offsets(panel)
+    company = panel.drop_duplicates("ticker").set_index("ticker")["company"]
+    panel_qidx = panel["year"] * 4 + panel["quarter"] - 1
+    last_panel = panel_qidx.groupby(panel["ticker"]).max()
+    covered = {(r.ticker, int(r.year), int(r.quarter)) for r in rogersurf_out.itertuples()}
+    rows = []
+    for r in av.itertuples():
+        if r.ticker not in offsets or r.ticker not in last_panel.index:
+            continue
+        year, quarter = fiscal_to_calendar(r.datafqtr, offsets[r.ticker])
+        if year * 4 + quarter - 1 <= last_panel[r.ticker]:
+            continue  # calibration rows and anything the panel already covers
+        if (r.ticker, year, quarter) in covered:
+            continue  # the Rogersurf layer already has this call
+        rows.append(
+            {
+                "ticker": r.ticker,
+                "company": str(company.get(r.ticker, r.ticker)),
+                "year": year,
+                "quarter": quarter,
+                "datacqtr": f"{year}Q{quarter}",
+                "earnings_date": None,  # the transcript endpoint carries no date
+                "qa_isolated": True,
+                "total_tokens_qa": int(r.total_tokens_qa),
+                "uncertainty_density_qa": float(r.uncertainty_density_qa),
+                "source": "alphavantage",
+            }
+        )
+    print(f"alpha vantage layer: {len(rows)} new company-quarters appended")
+    return pd.DataFrame(rows)
 
 
 def score(text: str, lexicon: set[str]) -> tuple[float, int] | None:
@@ -121,6 +224,10 @@ def main() -> None:
             "source": "rogersurf",
         }
     )
+    av = build_av_layer(panel, lexicon, out)
+    if av is not None and len(av):
+        out = pd.concat([out, av], ignore_index=True).sort_values(["ticker", "year", "quarter"])
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     out.to_parquet(OUT, index=False)
     print(

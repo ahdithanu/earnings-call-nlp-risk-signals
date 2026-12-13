@@ -50,19 +50,12 @@ jobs:
       - name: Data-quality gate on the committed panel
         run: python -m scripts.validate_features
 
-      - name: Refresh recent signals and regenerate site data
-        env:
-          # HF egress may allow huggingface.co but not the Xet CDN hosts;
-          # the classic download path works everywhere.
-          HF_HUB_DISABLE_XET: "1"
-        run: |
-          python -m scripts.fetch_recent_signals
-          python -m scripts.export_web_data
-
       # Direct-from-API transcripts (days after a call, vs the datasets'
       # scrape cadence). Skipped cleanly without the secret. The attempt
       # cache persists between ephemeral runners via the rolling release,
       # so Alpha Vantage's ~25 req/day free tier ACCUMULATES coverage.
+      # Runs BEFORE the signals refresh: fetch_recent_signals scores the
+      # cache into the watchlist's calibrated recent layer.
       - name: Seed the Alpha Vantage transcript cache from the rolling release
         if: env.ALPHAVANTAGE_API_KEY != ''
         env:
@@ -75,6 +68,16 @@ jobs:
       - name: Fetch new transcripts from Alpha Vantage (budget-limited)
         if: env.ALPHAVANTAGE_API_KEY != ''
         run: python -m scripts.fetch_av_transcripts
+
+      - name: Refresh recent signals and regenerate site data
+        env:
+          # HF egress may allow huggingface.co but not the Xet CDN hosts;
+          # the classic download path works everywhere.
+          HF_HUB_DISABLE_XET: "1"
+        run: |
+          python -m scripts.fetch_recent_signals
+          python -m scripts.latest_signals
+          python -m scripts.export_web_data
 
       # The retrieval index behind POST /ask is a build artifact published
       # to a rolling release, not a committed file (36MB weekly would bloat
@@ -103,7 +106,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          paths="data/processed/recent_uncertainty_signals.parquet web/index.html"
+          paths="data/processed/recent_uncertainty_signals.parquet results/latest_uncertainty_signals.csv web/index.html"
           if git diff --quiet -- $paths; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new calls since last run — nothing to commit."
