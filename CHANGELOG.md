@@ -52,6 +52,15 @@ question-answering over the transcript corpus.
   sentences, lexical support per sentence); failures fall back to the
   extractive answer with the reason reported. Needs ANTHROPIC_API_KEY;
   the default extractive mode remains keyless and deterministic
+- Watchlist extension: the calibrated recent layer (and therefore the
+  explorer's "hedging now" ranking, the /signals watchlist and the
+  weekly-refreshed CSV) now also scores Alpha Vantage transcripts.
+  Fiscal labels map to calendar quarters via the per-ticker offset the
+  panel's own datacqtr/datafqtr columns imply; densities are calibrated
+  on a fixed set of panel-era calls the fetcher pulls once (40 pairs,
+  prioritized ahead of fresh quarters), and the layer is skipped loudly
+  until the gate (>=15 overlap pairs, corr >= 0.80) is met —
+  earnings_signals/av_signals.py
 - Direct-from-API ingestion: scripts/fetch_av_transcripts.py pulls
   transcripts from Alpha Vantage's EARNINGS_CALL_TRANSCRIPT endpoint
   (pre-segmented speaker turns) as a gap-filler for calls the datasets

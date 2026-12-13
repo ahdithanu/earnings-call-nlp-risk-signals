@@ -51,6 +51,7 @@ PANEL = "data/processed/sp500_uncertainty_features.parquet"
 CACHE = "data/av_transcripts/av_transcripts.jsonl.gz"
 RETRY_DAYS = 7
 N_QUARTER_LABELS = 2  # current + previous calendar quarter
+N_CALIBRATION = 40  # panel-era calls fetched once to calibrate density scale
 
 
 def quarter_labels(today: datetime, n: int = N_QUARTER_LABELS) -> list[str]:
@@ -65,6 +66,20 @@ def quarter_labels(today: datetime, n: int = N_QUARTER_LABELS) -> list[str]:
     return out
 
 
+def calibration_pairs(panel: pd.DataFrame, n: int = N_CALIBRATION) -> list[tuple[str, str]]:
+    """Deterministic (ticker, FISCAL quarter) pairs inside the panel, used to
+    put Alpha Vantage densities on the panel's scale (see
+    earnings_signals/av_signals.py). Each ticker's most recent qa-isolated
+    panel call is used (newest = best transcript availability at the API);
+    tickers with the longest usable history first, alphabetical tie-break.
+    One-time cost: each pair is fetched once and cached forever."""
+    usable = panel[panel["qa_isolated"] & panel["datafqtr"].notna()]
+    depth = usable.groupby("ticker").size()
+    ranked = sorted(depth.index, key=lambda t: (-int(depth[t]), t))[:n]
+    last_fq = usable.sort_values(["ticker", "year", "quarter"]).groupby("ticker")["datafqtr"].last()
+    return [(t, str(last_fq[t])) for t in ranked]
+
+
 def load_cache(path: Path) -> dict[tuple[str, str], dict]:
     """Latest cache record per (symbol, quarter)."""
     records: dict[tuple[str, str], dict] = {}
@@ -77,10 +92,24 @@ def load_cache(path: Path) -> dict[tuple[str, str], dict]:
 
 
 def select_targets(
-    tickers: list[str], labels: list[str], cache: dict[tuple[str, str], dict], now: datetime
+    tickers: list[str],
+    labels: list[str],
+    cache: dict[tuple[str, str], dict],
+    now: datetime,
+    calibration: list[tuple[str, str]] | None = None,
 ) -> list[tuple[str, str]]:
-    """Pairs worth requesting: never-attempted first, then stale retries."""
+    """Pairs worth requesting: unfetched calibration pairs first (they gate
+    the watchlist layer), then never-attempted fresh pairs, then stale
+    retries."""
     retry_before = (now - timedelta(days=RETRY_DAYS)).strftime("%Y-%m-%d")
+
+    def wanted(t: str, label: str, retry_ok: bool) -> bool:
+        rec = cache.get((t, label))
+        if rec is None:
+            return True
+        return retry_ok and rec["status"] != "ok" and rec["fetched"] < retry_before
+
+    cal = [(t, lb) for t, lb in (calibration or []) if wanted(t, lb, retry_ok=True)]
     fresh: list[tuple[str, str]] = []
     stale: list[tuple[str, str]] = []
     for label in labels:  # newest quarter first — freshness is the point
@@ -90,7 +119,8 @@ def select_targets(
                 fresh.append((t, label))
             elif rec["status"] != "ok" and rec["fetched"] < retry_before:
                 stale.append((t, label))
-    return fresh + stale
+    seen = set(cal)
+    return cal + [p for p in fresh + stale if p not in seen]
 
 
 def main() -> int:
@@ -110,10 +140,13 @@ def main() -> int:
         return 0
 
     tickers = sorted(pd.read_parquet(PANEL, columns=["ticker"])["ticker"].unique())
+    panel = pd.read_parquet(PANEL, columns=["ticker", "year", "quarter", "qa_isolated", "datafqtr"])
     now = datetime.now(UTC)
     cache_path = Path(args.cache)
     cache = load_cache(cache_path)
-    targets = select_targets(list(tickers), quarter_labels(now), cache, now)
+    targets = select_targets(
+        list(tickers), quarter_labels(now), cache, now, calibration=calibration_pairs(panel)
+    )
     print(f"cache: {len(cache)} records; eligible targets: {len(targets)}; budget: {args.budget}")
 
     new_records: list[dict] = []
