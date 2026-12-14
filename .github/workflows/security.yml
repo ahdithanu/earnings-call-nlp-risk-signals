@@ -26,7 +26,7 @@ jobs:
           # Audit the resolved environment (what actually runs), not just
           # declared ranges. --skip-editable: this package itself has no
           # distribution to audit.
-          python -m pip-audit --skip-editable
+          python -m pip_audit --skip-editable
 
   codeql:
     runs-on: ubuntu-latest
