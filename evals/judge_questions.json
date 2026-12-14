@@ -1,0 +1,20 @@
+{
+  "provenance": "Questions authored by the model (Claude) for this harness, December 2026. They are plausible in-scope analyst-style questions, NOT drawn from a human-curated benchmark, and no gold answers exist: the judge scores faithfulness of the generated answer to its retrieved excerpts, not correctness against ground truth.",
+  "questions": [
+    "What did executives say about tariff impacts on costs and pricing?",
+    "How are companies describing demand for AI and data center products?",
+    "What commentary did management give about consumer spending trends?",
+    "What did executives say about margin pressure and cost inflation?",
+    "What are companies saying about supply chain constraints?",
+    "What did management say about share repurchases and capital allocation?",
+    "How did executives characterize their guidance for the coming year?",
+    "What did companies say about labor costs and hiring?",
+    "What commentary was there about foreign exchange headwinds?",
+    "What did executives say about inventory levels?",
+    "How did management describe pricing power with their customers?",
+    "What did companies say about the impact of interest rates on their business?",
+    "What commentary did executives give on capital expenditure plans?",
+    "What did management say about competitive dynamics in their markets?",
+    "What did executives say about demand softness or order delays?"
+  ]
+}
