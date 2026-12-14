@@ -29,6 +29,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from earnings_signals.exec_roles import exec_qa_by_role
+from earnings_signals.hardening import install as install_hardening
 from earnings_signals.lexicon import CONTROL_LOADERS, REPO_ROOT, load_uncertainty_terms
 from earnings_signals.qa_extract import extract_qa
 from earnings_signals.qa_isolation import isolate_executive_qa
@@ -159,6 +160,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+install_hardening(app)  # optional API-key auth, rate limiting, access logs
 
 
 def _score_scope(text: str) -> ScopeScore:
