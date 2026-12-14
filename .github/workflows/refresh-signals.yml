@@ -77,6 +77,8 @@ jobs:
         run: |
           python -m scripts.fetch_recent_signals
           python -m scripts.latest_signals
+          python -m scripts.build_insights
+          python -m scripts.weekly_brief
           python -m scripts.export_web_data
 
       # The retrieval index behind POST /ask is a build artifact published
@@ -106,7 +108,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          paths="data/processed/recent_uncertainty_signals.parquet results/latest_uncertainty_signals.csv web/index.html"
+          paths="data/processed/recent_uncertainty_signals.parquet data/processed/recent_calibration.json data/processed/latest_insights.json results/latest_uncertainty_signals.csv results/weekly_brief.md web/index.html"
           if git diff --quiet -- $paths; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new calls since last run — nothing to commit."

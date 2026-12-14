@@ -86,6 +86,8 @@ class Readout:
     terms: str
     excerpts: list[Excerpt] = field(default_factory=list)
     caveat: str = CAVEAT
+    # where the latest call came from: "panel" | "rogersurf" | "alphavantage"
+    source: str = "panel"
     # structured values the site/API can render without parsing prose
     density_qa: float | None = None
     z_qa: float | None = None
@@ -152,6 +154,14 @@ def compose_character(
     unc: SeriesContext, neg: SeriesContext | None, pos: SeriesContext | None
 ) -> str:
     """Hedging spike vs bad-news call vs mixed."""
+    if neg is None and pos is None:
+        # live-source calls: tone lexicons have no cross-source calibration
+        # (unlike the uncertainty density), so no tone claim is made at all —
+        # never imply tone was measured when it wasn't
+        return (
+            "Directional-tone context is not available for this call's "
+            "source; only the hedging level is benchmarked."
+        )
     neg_hot = neg is not None and neg.z is not None and neg.z >= ELEVATED_Z
     pos_cold = pos is not None and pos.z is not None and pos.z <= -ELEVATED_Z
     unc_hot = unc.z is not None and unc.z >= ELEVATED_Z
@@ -198,6 +208,7 @@ def compose_readout(
     top_terms: list[tuple[str, int]],
     baseline_terms: list[str],
     excerpts: list[Excerpt],
+    source: str = "panel",
 ) -> Readout:
     ctx = series_context(qa_history, qa_value)
     if ctx.z is not None and ctx.z >= STRONG_Z:
@@ -218,6 +229,7 @@ def compose_readout(
         character=compose_character(ctx, negative, positive),
         terms=compose_terms(top_terms, baseline_terms),
         excerpts=excerpts,
+        source=source,
         density_qa=round(qa_value, 4),
         z_qa=round(ctx.z, 3) if ctx.z is not None else None,
         percentile_qa=round(ctx.percentile, 1) if ctx.percentile is not None else None,
