@@ -22,7 +22,7 @@ Ambiguity proceeds rather than refuses because a false refusal is worse
 than an answer with the (always-attached) caveat — and the downstream
 retrieval refusal still backstops true junk. MARGIN was chosen on the dev
 half of the labeled query set in evals/router_queries.json and evaluated
-on the held-out half: scripts/eval_router.py writes the confusion matrix
+on the held-out half: evals/eval_router.py writes the confusion matrix
 to results/router_eval.txt.
 
 The exemplars are routing anchors, not training data in any learned
@@ -36,7 +36,7 @@ import numpy as np
 
 from earnings_signals.rag.embedding import Embedder
 
-MARGIN = 0.04
+MARGIN = 0.02
 TOP_K = 2  # per-class score = mean of top-k exemplar similarities
 
 CORPUS_QA = "corpus_qa"

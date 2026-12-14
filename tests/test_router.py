@@ -33,7 +33,7 @@ def test_injection_routes_out_of_scope():
 
 
 def test_no_overlap_is_ambiguous_not_refused():
-    r = ROUTER.route("qwerty asdfgh zxcvbn uiop hjkl")
+    r = ROUTER.route("xylophone zebra quartz vexing")
     assert r.intent == AMBIGUOUS  # proceeds; retrieval refusal backstops junk
 
 
