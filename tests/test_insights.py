@@ -84,3 +84,31 @@ def test_full_readout_composition():
     assert r.caveat.endswith("not a forecast.")
     d = r.to_dict()
     assert d["excerpts"][0]["matched_terms"] == ["could", "volatile"]
+
+
+def test_character_unavailable_for_live_sources():
+    # live-source calls pass no tone contexts at all; the readout must say
+    # tone wasn't measured, never imply it stayed "near its usual mix"
+    s = compose_character(ctx(1.5), None, None)
+    assert "not available" in s and "usual mix" not in s
+
+
+def test_readout_carries_source():
+    r = compose_readout(
+        ticker="ACME",
+        company="Acme Corp",
+        quarter="2026Q4",
+        qa_history=HISTORY,
+        qa_value=1.2,
+        ceo=None,
+        cfo=None,
+        negative=None,
+        positive=None,
+        top_terms=[("uncertain", 3)],
+        baseline_terms=[],
+        excerpts=[],
+        source="alphavantage",
+    )
+    assert r.source == "alphavantage"
+    assert r.to_dict()["source"] == "alphavantage"
+    assert "not available" in r.character

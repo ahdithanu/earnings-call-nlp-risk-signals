@@ -60,6 +60,7 @@ def _load_rag():
                 detail="retrieval index not built — run `python -m scripts.build_rag_index`",
             )
         from earnings_signals.rag import HybridIndex, get_embedder
+        from earnings_signals.rag.router import Router
 
         index = HybridIndex.load(path)
         try:
@@ -70,7 +71,7 @@ def _load_rag():
                 status_code=503,
                 detail=f"embedding model {index.embedder_name!r} unavailable: {exc}",
             ) from exc
-        _RAG_CACHE[key] = (index, embedder)
+        _RAG_CACHE[key] = (index, embedder, Router(embedder))
     return _RAG_CACHE[key]
 
 
@@ -134,8 +135,9 @@ class AskResponse(BaseModel):
     answer: str | None  # cited answer text, or None when refused
     citations: list[CitationModel]
     caveat: str
-    mode: str  # "extractive" | "generative" | "extractive_fallback"
+    mode: str  # "extractive" | "generative" | "extractive_fallback" | "routed_refusal"
     fallback_reason: str | None  # why generation fell back, when it did
+    route: dict  # intent router verdict: intent, margin, in/out scores
     index: dict  # embedder, n_chunks, scope, built
 
 
@@ -203,12 +205,39 @@ def score(req: ScoreRequest) -> ScoreResponse:
 def ask(req: AskRequest) -> AskResponse:
     """Grounded question-answering over executive Q&A answers.
 
-    Hybrid retrieval (BM25 + dense, RRF-fused) over speaker-turn chunks;
-    the answer is composed ONLY of verbatim corpus sentences with
+    An intent router runs BEFORE retrieval: out-of-scope questions get a
+    templated refusal with zero retrieval (the scope guardrail lexical
+    overlap can't provide); ambiguous ones proceed, flagged in `route`.
+    Then hybrid retrieval (BM25 + dense, RRF-fused) over speaker-turn
+    chunks; the answer is composed ONLY of verbatim corpus sentences with
     citations, and out-of-knowledge-base questions are refused rather than
     answered badly. Ticker filters are applied before ranking — the
     entitlement model for callers scoped to a subset of the corpus."""
-    index, embedder = _load_rag()
+    index, embedder, router = _load_rag()
+    from earnings_signals.rag.router import OUT_OF_SCOPE, REFUSAL_TEMPLATE
+
+    route = router.route(req.question)
+    index_info = {
+        "embedder": index.embedder_name,
+        "n_chunks": len(index.chunks),
+        "scope": index.scope,
+        "built": index.built,
+    }
+    if route.intent == OUT_OF_SCOPE:
+        from earnings_signals.rag.answer import CAVEAT
+
+        return AskResponse(
+            question=req.question,
+            refused=True,
+            reason=REFUSAL_TEMPLATE,
+            answer=None,
+            citations=[],
+            caveat=CAVEAT,
+            mode="routed_refusal",
+            fallback_reason=None,
+            route=route.to_dict(),
+            index=index_info,
+        )
     if req.generate:
         if not os.environ.get("ANTHROPIC_API_KEY"):
             raise HTTPException(
@@ -233,12 +262,8 @@ def ask(req: AskRequest) -> AskResponse:
         caveat=ans.caveat,
         mode=ans.mode,
         fallback_reason=ans.fallback_reason,
-        index={
-            "embedder": index.embedder_name,
-            "n_chunks": len(index.chunks),
-            "scope": index.scope,
-            "built": index.built,
-        },
+        route=route.to_dict(),
+        index=index_info,
     )
 
 

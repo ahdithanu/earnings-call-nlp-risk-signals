@@ -1,0 +1,10 @@
+{
+ "note": "panel_density ~ a + b * source_density; fitted on same-call overlap pairs by scripts/fetch_recent_signals.py",
+ "rogersurf": {
+  "a": 0.050018778308573195,
+  "b": 1.01627539983083,
+  "corr": 0.959394307733605,
+  "n": 589
+ },
+ "alphavantage": null
+}

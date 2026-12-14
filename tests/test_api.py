@@ -188,3 +188,15 @@ def test_insight_endpoint():
         # lowercase ticker resolves too
         assert client.get("/insight/nvda").status_code == 200
         assert client.get("/insight/NOTATICKER").status_code == 404
+
+
+def test_ask_routes_out_of_scope_before_retrieval(rag_index_env):
+    r = client.post("/ask", json={"question": "What is a good recipe for chocolate cake?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["mode"] == "routed_refusal" and body["refused"]
+    assert body["route"]["intent"] == "out_of_scope"
+    assert body["citations"] == [] and body["answer"] is None
+    # in-scope questions carry the route verdict too
+    r2 = client.post("/ask", json={"question": "What did they say about supply chain disruptions?"})
+    assert r2.json()["route"]["intent"] in ("corpus_qa", "ambiguous")

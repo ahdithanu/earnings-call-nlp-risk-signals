@@ -1,60 +1,54 @@
 # Hedging watch — weekly brief
 
-_Generated 2026-09-14 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
+_Generated 2026-12-14 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
 
-## 1. Gartner: executives hedging unusually hard
+## 1. Gartner: hedging in normal range
 
-**IT · 2024Q4** — IT's executives used hedging language at 1.21 per 100 words in the 2024Q4 Q&A, their highest in 43 calls (42-call history).
+**IT · 2026Q2** — IT's executives used hedging language at 0.86 per 100 words in the 2026Q2 Q&A, in their normal range.
 
-The shift comes from the CEO, not the CFO — the channel the panel links to next-quarter outcomes. Uncertainty moved without a matching rise in negative tone — hedging language specifically, not general negativity. Driven by “could”, “maybe”, “may”, “roughly”, “variable”; “variable” is not part of this company's usual hedging vocabulary.
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “could”, “may”, “believe”, “might” — consistent with this company's usual hedging vocabulary.
 
-> **CEO:** “It depends on what the clients' needs are, and also negotiations could take time.”
+> **Executive:** “And we are -- despite -- well, of course, you may be hearing, I could assure you we are not -- there's no change in our discounting posture or philosophy.”
 >
-> **CEO:** “The actual client budget could change, they could decide they want to accelerate or push it off for 6 months.”
-
-## 2. Corning Inc.: executives hedging unusually hard
-
-**GLW · 2025Q1** — GLW's executives used hedging language at 1.38 per 100 words in the 2025Q1 Q&A, their highest in 44 calls (43-call history).
-
-The shift comes from the CEO, not the CFO — the channel the panel links to next-quarter outcomes. Uncertainty moved without a matching rise in negative tone — hedging language specifically, not general negativity. Driven by “maybe”, “risk”, “could”, “risks”, “may”; “risk”, “risks” are not part of this company's usual hedging vocabulary.
-
-> **CEO:** “And that what's happened is that if you take a look at the full distribution of potential outcomes that the probability has shifted towards higher numbers being more probable with underneath between that $8 billion and our risk-adjusted plan.”
+> **Executive:** “And so I think there are good signs overall for what the selling environment, but it's probably going to take longer decision cycles if the environment continues to have the uncertainty in does today.”
 >
-> **CEO:** “That is one of the key factors that is a difference between our non-risk-adjusted plan and our risk-adjusted plan is catching the timing of those capital cycles.”
+> **Executive:** “It may mean that we are driving significant operational efficiencies in other areas, and we'll continue to do that so that we free up the appropriate resources to invest in the things that we believe will drive long-term growth.”
+
+## 2. Corning Inc.: hedging in normal range
+
+**GLW · 2026Q2** — GLW's executives used hedging language at 0.87 per 100 words in the 2026Q2 Q&A, in their normal range.
+
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “could”, “maybe”, “may”, “believe”, “sometime”; “sometime” is not part of this company's usual hedging vocabulary.
+
+> **Executive:** “And if I could, just -- could you share any color on -- you seem very, very bullish on the solar opportunity.”
 >
-> **CFO:** “And so, you could have a quarter where even though your order rates are strong and the momentum is continuing, your sales may not go up as much as it has over the last several quarters.”
-
-## 3. T-Mobile US: executives hedging unusually hard
-
-**TMUS · 2024Q4** — TMUS's executives used hedging language at 1.06 per 100 words in the 2024Q4 Q&A, their highest in 41 calls (40-call history).
-
-Both the CEO and CFO hedged above their own norms — a broad shift in the room, and the CEO channel is the one the panel links to next-quarter outcomes. Uncertainty rose alongside negative tone — this reads as a bad-news call, not just careful language. Driven by “maybe”, “could”, “may”, “might”, “probably” — consistent with this company's usual hedging vocabulary.
-
-> **CEO:** “And so we're very cautious about putting that at risk.”
+> **Executive:** “If you could just -- it's clear that something happened in Specialty, but if you could share some color on that and if there are other markets where this is happening as well.”
 >
-> **CEO:** “We've done a pretty good job predicting our business, almost remarkably good job predicting our business.”
+> **Executive:** “Of course, in that module position in and of itself, we believe that will be strongly profitable for us, and modules are not capital intense and we could just bring our fundamental manufacturing expertise to bear.”
+
+## 3. T-Mobile US: hedging in normal range
+
+**TMUS · 2026Q2** — TMUS's executives used hedging language at 0.55 per 100 words in the 2026Q2 Q&A, in their normal range.
+
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “could”, “may”, “probably”, “believe” — consistent with this company's usual hedging vocabulary.
+
+## 4. CarMax: hedging in normal range
+
+**KMX · 2026Q2** — KMX's executives used hedging language at 0.90 per 100 words in the 2026Q2 Q&A, in their normal range.
+
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “could”, “believe”, “may”, “probably” — consistent with this company's usual hedging vocabulary.
+
+> **Executive:** “I think in June, you'll probably start to see some headlines maybe.”
 >
-> **CFO:** “So somewhere approximately in that 3 million, not right on with, of course, the ability and aspiration for us to get after it.”
-
-## 4. CarMax: executives hedging unusually hard
-
-**KMX · 2024Q2** — KMX's executives used hedging language at 1.24 per 100 words in the 2024Q2 Q&A, their highest in 35 calls (34-call history).
-
-Neither the CEO nor the CFO moved meaningfully off their own norms. Uncertainty rose alongside negative tone — this reads as a bad-news call, not just careful language. Driven by “may”, “maybe”, “could”, “probably”, “seems” — consistent with this company's usual hedging vocabulary.
-
-> **CEO:** “I would say maybe, yes, probably another price correction coming out of last year.”
+> **Executive:** “It may mean reducing certain resources and in certain areas, perhaps increasing resources, right?”
 >
-> **CEO:** “I mean, look, you could -- if you lowered your prices, you could absolutely sell some more cars.”
+> **Executive:** “With regard to roll rates and delinquencies, I think across the kind of the auto lending industry, lenders would say customers maybe absent exception of maybe the highest credit quality, the 800-plus FICO, they certainly are feeling the stress of affordability, inflation, et cetera.”
 
-## 5. Hasbro: executives hedging unusually hard
+## 5. Hasbro: hedging in normal range
 
-**HAS · 2024Q4** — HAS's executives used hedging language at 1.23 per 100 words in the 2024Q4 Q&A, higher than 98% of their prior calls — an unusual spike; the last call this hedged was 2024Q1.
+**HAS · 2026Q2** — HAS's executives used hedging language at 0.82 per 100 words in the 2026Q2 Q&A, in their normal range.
 
-The shift comes from the CEO, not the CFO — the channel the panel links to next-quarter outcomes. Uncertainty rose alongside negative tone — this reads as a bad-news call, not just careful language. Driven by “maybe”, “could”, “probably”, “anticipate”, “believe”; “anticipate” is not part of this company's usual hedging vocabulary.
-
-> **CEO:** “Perhaps with building blocks, it'll be roughly flat to maybe down a percentage or so.”
->
-> **CEO:** “It'll be down probably low single digits, maybe on the lower side of down mid-single digits.”
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “could”, “maybe”, “probably”, “roughly”, “nearly”; “nearly” is not part of this company's usual hedging vocabulary.
 
 ---
 

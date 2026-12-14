@@ -66,12 +66,13 @@ PANEL = "data/processed/sp500_uncertainty_features.parquet"
 RECENT_DATASET = "Rogersurf/earnings-call-transcripts"
 AV_CACHE = "data/av_transcripts/av_transcripts.jsonl.gz"
 OUT = "data/processed/recent_uncertainty_signals.parquet"
+CALIBRATION_OUT = "data/processed/recent_calibration.json"
 MIN_QA_TOKENS = 500
 
 
 def build_av_layer(
     panel: pd.DataFrame, lexicon: set, rogersurf_out: pd.DataFrame
-) -> pd.DataFrame | None:
+) -> tuple[pd.DataFrame | None, object | None]:
     """Score the Alpha Vantage transcript cache into calibrated recent rows.
 
     Returns None (with a printed reason) when there is no cache or the
@@ -80,7 +81,7 @@ def build_av_layer(
     path = Path(AV_CACHE)
     if not path.exists():
         print("\nalpha vantage: no transcript cache present — layer skipped")
-        return None
+        return None, None
     from scripts.fetch_av_transcripts import load_cache
 
     scored = []
@@ -103,7 +104,7 @@ def build_av_layer(
         )
     if not scored:
         print("\nalpha vantage: cache holds no scorable transcripts — layer skipped")
-        return None
+        return None, None
     av = pd.DataFrame(scored)
 
     # ---- calibration on same-call overlap with the panel ------------------
@@ -116,7 +117,7 @@ def build_av_layer(
     )
     if not cal.ok:
         print(f"alpha vantage layer SKIPPED: {cal.reason}")
-        return None
+        return None, cal
     print(f"panel_density ~ {cal.a:+.4f} + {cal.b:.4f} * av_density (n={cal.n_overlap})")
     av["uncertainty_density_qa"] = cal.a + cal.b * av["dens_raw"]
 
@@ -150,7 +151,7 @@ def build_av_layer(
             }
         )
     print(f"alpha vantage layer: {len(rows)} new company-quarters appended")
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows), cal
 
 
 def score(text: str, lexicon: set[str]) -> tuple[float, int] | None:
@@ -224,12 +225,35 @@ def main() -> None:
             "source": "rogersurf",
         }
     )
-    av = build_av_layer(panel, lexicon, out)
+    av, av_cal = build_av_layer(panel, lexicon, out)
     if av is not None and len(av):
         out = pd.concat([out, av], ignore_index=True).sort_values(["ticker", "year", "quarter"])
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     out.to_parquet(OUT, index=False)
+
+    # calibration metadata for downstream consumers (scripts/build_insights.py
+    # applies the per-source affine to role densities of live-source calls)
+    import json as _json
+
+    cal_meta = {
+        "note": "panel_density ~ a + b * source_density; fitted on same-call "
+        "overlap pairs by scripts/fetch_recent_signals.py",
+        "rogersurf": {"a": float(a), "b": float(b), "corr": float(r), "n": int(len(overlap))},
+        "alphavantage": (
+            {
+                "a": float(av_cal.a),
+                "b": float(av_cal.b),
+                "corr": float(av_cal.corr),
+                "n": int(av_cal.n_overlap),
+            }
+            if av_cal is not None and av_cal.ok
+            else None
+        ),
+    }
+    with open(CALIBRATION_OUT, "w", encoding="utf-8") as f:
+        _json.dump(cal_meta, f, indent=1)
+    print(f"wrote {CALIBRATION_OUT}")
     print(
         f"\nwrote {OUT}: {len(out)} recent company-quarters, "
         f"{out['ticker'].nunique()} tickers, "
