@@ -131,7 +131,7 @@ jobs:
 
       - id: deploy
         if: steps.commit.outputs.changed == 'true'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       # A silent cron failure is worse than no cron: surface it as an issue
       # so a broken upstream source or schema drift gets seen within a week,
