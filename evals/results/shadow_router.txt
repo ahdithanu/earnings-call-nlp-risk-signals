@@ -1,0 +1,7 @@
+=== simulated shadow replay: /ask intent router ===
+margin=0.02 (shipped); 20 queries, disjoint from router_queries.json
+labels: authored with the stream (model-authored, unreviewed)
+
+
+in-scope falsely refused: 0/14
+out-of-scope caught: 4/6; routed to clarify: 2/6; fully missed: 0/6

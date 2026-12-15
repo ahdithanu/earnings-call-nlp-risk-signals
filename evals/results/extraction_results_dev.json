@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-14T05:12:09+00:00",
+ "generated": "2026-12-15T14:30:10+00:00",
  "split": "dev",
  "annotation_provenance": {
   "origin": "model-annotated: labeled by Claude in this repository's development session (2026-11-14) by READING each source transcript around candidate transitions found with a cue set broader than the extractor's (evals/show_candidates.py). NOT derived from extractor output, and NOT human-reviewed.",
@@ -49,8 +49,8 @@
    ]
   },
   "content": {
-   "mean_precision": 0.9978291814801139,
-   "mean_recall": 0.9989063457386507,
+   "mean_precision": 0.9978291814801141,
+   "mean_recall": 0.9989063457386506,
    "mean_contamination": 5.129410880209602e-05,
    "max_contamination": 0.0007372818874416319
   }
@@ -122,7 +122,7 @@
    },
    "content": {
     "mean_precision": 1.0,
-    "mean_recall": 0.9989375200305521,
+    "mean_recall": 0.9989375200305523,
     "mean_contamination": 0.0,
     "max_contamination": 0.0
    }

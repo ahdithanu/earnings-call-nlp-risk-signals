@@ -105,6 +105,19 @@ curl -s localhost:8000/ask -X POST -H 'content-type: application/json' \
 
 **AWS deployment** is fully codified: [`infra/aws/bootstrap.yaml`](infra/aws/bootstrap.yaml) (ECR + a GitHub-OIDC deploy role, applied once in CloudFormation — no AWS keys anywhere) and the [`Deploy to AWS`](.github/workflows/deploy-aws.yml) workflow, which builds to ECR and runs the service on App Runner with `/healthz` health checks. Walkthrough: [`docs/DEPLOY_AWS.md`](docs/DEPLOY_AWS.md).
 
+## Production readiness
+
+A cross-project production-readiness pass ([`evals/EVAL_REPORT.md`](evals/EVAL_REPORT.md),
+branch `evals/prod-readiness`) scored this repo against locked acceptance
+criteria ([`evals/ACCEPTANCE.md`](evals/ACCEPTANCE.md)): **8 of 8 runnable
+criteria pass** — zero in-scope false refusals on dev/holdout/shadow, 100%
+dev boundary accuracy within ±2 sentences (87.5% held-out, n=8), zero
+contamination violations, and +17.6 points over the reproduced pre-change
+baseline — with one criterion **blocked**: answer faithfulness (LLM-judge)
+needs an API key and has never been measured, so no claim is made about
+generated answer quality. All labels are model-authored and unreviewed; the
+criteria postdate most of the suite and the report says so.
+
 ## Methodology
 
 **Measurement accuracy is evaluated separately from statistical robustness**: [`evals/`](evals/README.md) holds a 30-transcript extraction benchmark with independently annotated Q&A boundaries (provenance-tracked, dev/holdout split) and a hand-calculated scoring-correctness gate that runs in CI. Robustness checks tell you a signal survives noise; the eval suite measures whether the extraction and the counting are right in the first place.
