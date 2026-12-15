@@ -1,54 +1,62 @@
 # Hedging watch — weekly brief
 
-_Generated 2026-12-14 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
+_Generated 2026-12-15 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
 
-## 1. Gartner: hedging in normal range
+## 1. Booking Holdings: hedging elevated vs own history
 
-**IT · 2026Q2** — IT's executives used hedging language at 0.86 per 100 words in the 2026Q2 Q&A, in their normal range.
+**BKNG · 2026Q2** — BKNG's executives used hedging language at 1.35 per 100 words in the 2026Q2 Q&A, elevated — above 98% of their prior calls; the last call this hedged was 2018Q1.
 
-Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “could”, “may”, “believe”, “might” — consistent with this company's usual hedging vocabulary.
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “believe”, “cautiousness”, “may”, “could”; “cautiousness” is not part of this company's usual hedging vocabulary.
 
-> **Executive:** “And we are -- despite -- well, of course, you may be hearing, I could assure you we are not -- there's no change in our discounting posture or philosophy.”
+> **Executive:** “Someone may have a different assumption, shorter or longer.”
 >
-> **Executive:** “And so I think there are good signs overall for what the selling environment, but it's probably going to take longer decision cycles if the environment continues to have the uncertainty in does today.”
+> **Executive:** “Now you'd probably like me to give you the details right now and you're probably not surprised I'm not going to do that.”
 >
-> **Executive:** “It may mean that we are driving significant operational efficiencies in other areas, and we'll continue to do that so that we free up the appropriate resources to invest in the things that we believe will drive long-term growth.”
+> **Executive:** “But this is what we have assumed in terms of this guidance that we see the impact for the full second quarter and then assume some kind of a recovery in the second half of this year.”
 
-## 2. Corning Inc.: hedging in normal range
+## 2. Domino's: executives hedging unusually hard
 
-**GLW · 2026Q2** — GLW's executives used hedging language at 0.87 per 100 words in the 2026Q2 Q&A, in their normal range.
+**DPZ · 2026Q2** — DPZ's executives used hedging language at 1.15 per 100 words in the 2026Q2 Q&A, higher than 98% of their prior calls — an unusual spike; the last call this hedged was 2021Q3.
 
-Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “could”, “maybe”, “may”, “believe”, “sometime”; “sometime” is not part of this company's usual hedging vocabulary.
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “believe”, “could”, “may”, “probably” — consistent with this company's usual hedging vocabulary.
 
-> **Executive:** “And if I could, just -- could you share any color on -- you seem very, very bullish on the solar opportunity.”
+> **Executive:** “2 at that time, now it's probably close to 4 -- somewhere in the same range, 4.”
 >
-> **Executive:** “If you could just -- it's clear that something happened in Specialty, but if you could share some color on that and if there are other markets where this is happening as well.”
+> **Executive:** “Maybe I'll take the gas prices one, maybe you can talk a little bit about guidance.”
+
+## 3. WEC Energy Group: executives hedging unusually hard
+
+**WEC · 2026Q2** — WEC's executives used hedging language at 1.33 per 100 words in the 2026Q2 Q&A, their highest in 46 calls (45-call history).
+
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “could”, “maybe”, “may”, “unknown”, “seems”; “unknown” is not part of this company's usual hedging vocabulary.
+
+> **Executive:** “And if you just look at the acreage and do some back of the envelope math, you could see how these sites which have already been approved and have the ability to put data centers on could add another 4 to 5 gigawatts of capacity on those sites alone.”
 >
-> **Executive:** “Of course, in that module position in and of itself, we believe that will be strongly profitable for us, and modules are not capital intense and we could just bring our fundamental manufacturing expertise to bear.”
+> **Executive:** “I think you got to kind of think about all of the above as we think -- and we'll look at our entire generation plan, it may be a combination of renewables and TT, but we also may be looking at a combined cycle as we look at our plan to continue to get more energy since it also provides a lot of energy.”
 
-## 3. T-Mobile US: hedging in normal range
+## 4. Electronic Arts: executives hedging unusually hard
 
-**TMUS · 2026Q2** — TMUS's executives used hedging language at 0.55 per 100 words in the 2026Q2 Q&A, in their normal range.
+**EA · 2025Q1** — EA's executives used hedging language at 1.34 per 100 words in the 2025Q1 Q&A, their highest in 46 calls (45-call history).
 
-Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “could”, “may”, “probably”, “believe” — consistent with this company's usual hedging vocabulary.
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “believe”, “maybe”, “may”, “could”, “might” — consistent with this company's usual hedging vocabulary.
 
-## 4. CarMax: hedging in normal range
-
-**KMX · 2026Q2** — KMX's executives used hedging language at 0.90 per 100 words in the 2026Q2 Q&A, in their normal range.
-
-Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “could”, “believe”, “may”, “probably” — consistent with this company's usual hedging vocabulary.
-
-> **Executive:** “I think in June, you'll probably start to see some headlines maybe.”
+> **Executive:** “And if I could maybe sneak in one more really quick.”
 >
-> **Executive:** “It may mean reducing certain resources and in certain areas, perhaps increasing resources, right?”
+> **Executive:** “Maybe one on the aspect of FC around the slower-than-anticipated acquisition.”
 >
-> **Executive:** “With regard to roll rates and delinquencies, I think across the kind of the auto lending industry, lenders would say customers maybe absent exception of maybe the highest credit quality, the 800-plus FICO, they certainly are feeling the stress of affordability, inflation, et cetera.”
+> **Executive:** “I do believe that this year might be a nuanced year relative to competition.”
 
-## 5. Hasbro: hedging in normal range
+## 5. Iron Mountain: executives hedging unusually hard
 
-**HAS · 2026Q2** — HAS's executives used hedging language at 0.82 per 100 words in the 2026Q2 Q&A, in their normal range.
+**IRM · 2026Q2** — IRM's executives used hedging language at 1.23 per 100 words in the 2026Q2 Q&A, their highest in 46 calls (45-call history).
 
-Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “could”, “maybe”, “probably”, “roughly”, “nearly”; “nearly” is not part of this company's usual hedging vocabulary.
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “probably”, “may”, “could”, “depending” — consistent with this company's usual hedging vocabulary.
+
+> **Executive:** “Think of these things, depending on the length of the contract, depending on how much productivity we build in during the length of the contract, but think of them somewhere between 20% and 40% gross margin contracts.”
+>
+> **Executive:** “And in fact, we'll probably be somewhere in the vicinity of a couple of hundred million dollars more growth capital than we were previously expecting earlier in the year in light of the signings.”
+>
+> **Executive:** “And I know that it may sound a little bit -- just getting into the weeds, but that may sound a little counter to what you expect when you look at, say, the pound and the euro.”
 
 ---
 
