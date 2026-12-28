@@ -1,6 +1,6 @@
 # Hedging watch — weekly brief
 
-_Generated 2026-12-21 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
+_Generated 2026-12-28 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
 
 ## 1. WEC Energy Group: executives hedging unusually hard
 
@@ -24,29 +24,7 @@ Speaker roles could not be attributed for this call. Directional-tone context is
 >
 > **Executive:** “I do believe that this year might be a nuanced year relative to competition.”
 
-## 3. Iron Mountain: executives hedging unusually hard
-
-**IRM · 2026Q2** — IRM's executives used hedging language at 1.23 per 100 words in the 2026Q2 Q&A, their highest in 46 calls (45-call history).
-
-Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “probably”, “may”, “could”, “depending” — consistent with this company's usual hedging vocabulary.
-
-> **Executive:** “Think of these things, depending on the length of the contract, depending on how much productivity we build in during the length of the contract, but think of them somewhere between 20% and 40% gross margin contracts.”
->
-> **Executive:** “And in fact, we'll probably be somewhere in the vicinity of a couple of hundred million dollars more growth capital than we were previously expecting earlier in the year in light of the signings.”
->
-> **Executive:** “And I know that it may sound a little bit -- just getting into the weeds, but that may sound a little counter to what you expect when you look at, say, the pound and the euro.”
-
-## 4. NRG Energy: executives hedging unusually hard
-
-**NRG · 2026Q2** — NRG's executives used hedging language at 1.36 per 100 words in the 2026Q2 Q&A, higher than 98% of their prior calls — an unusual spike; the last call this hedged was 2023Q1.
-
-Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “maybe”, “could”, “risk”, “probably”, “sometimes”; “sometimes” is not part of this company's usual hedging vocabulary.
-
-> **Executive:** “I think the first tower, assuming we get to the place we need to get, could be on by the end of late '29 and then ratably probably 1 gig a year, maybe more for each year after that.”
->
-> **Executive:** “I mean, I think -- as we think about the variability in that buyback number, it's probably more on the back end as opposed to the front end.”
-
-## 5. United Parcel Service: executives hedging unusually hard
+## 3. United Parcel Service: executives hedging unusually hard
 
 **UPS · 2026Q2** — UPS's executives used hedging language at 1.15 per 100 words in the 2026Q2 Q&A, their highest in 44 calls (43-call history).
 
@@ -57,6 +35,26 @@ Speaker roles could not be attributed for this call. Directional-tone context is
 > **Executive:** “But it's too early in the conflict to predict fuel might mean for the rest of the year.”
 >
 > **Executive:** “So again, as Carol said, it's just too early to speculate on what the ultimate implications of could be.”
+
+## 4. Hologic: executives hedging unusually hard
+
+**HOLX · 2024Q4** — HOLX's executives used hedging language at 1.47 per 100 words in the 2024Q4 Q&A, higher than 98% of their prior calls — an unusual spike; the last call this hedged was 2020Q4.
+
+Neither the CEO nor the CFO moved meaningfully off their own norms. Uncertainty rose alongside negative tone — this reads as a bad-news call, not just careful language. Driven by “could”, “maybe”, “probably”, “unidentified”, “believe”; “unidentified” is not part of this company's usual hedging vocabulary.
+
+> **CFO:** “I think from -- we've talked about the skeletal stop ship is roughly $5 million a month, so that might give -- we talked about returning to shipment in the back half.”
+
+## 5. Wells Fargo: hedging elevated vs own history
+
+**WFC · 2026Q2** — WFC's executives used hedging language at 1.35 per 100 words in the 2026Q2 Q&A, elevated — above 91% of their prior calls; the last call this hedged was 2023Q4.
+
+Speaker roles could not be attributed for this call. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “risk”, “exposure”, “could”, “maybe”, “may”; “exposure” is not part of this company's usual hedging vocabulary.
+
+> **Executive:** “Assuming some of the volatility subsides or stabilizes, you may see some of that start to come back.”
+>
+> **Executive:** “Vivek, that is all private credit exposure, and it is the vast majority of our private credit exposure—the 36 billion dollars.”
+>
+> **Executive:** “So I think the probabilities are maybe more weighted that way than a pullback, given we have not seen a lot of utilization increases so far.”
 
 ---
 
