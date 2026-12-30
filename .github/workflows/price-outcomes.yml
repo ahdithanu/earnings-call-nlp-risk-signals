@@ -29,6 +29,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A provider that tar-pits (accepts connections, sends nothing) must not
+    # burn hours of runner time: the fetch is resumable, so dying early loses
+    # nothing. Verified empirically: Stooq tar-pits GitHub's shared runner
+    # IPs, and Alpha Vantage's free per-IP quota is always spent on them —
+    # FMP (keyed, per-key limits) is the one provider that can work here.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 

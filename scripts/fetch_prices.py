@@ -94,7 +94,13 @@ def fetch_alphavantage(ticker: str, api_key: str) -> tuple[list[str], list[float
 
 
 def fetch_stooq(ticker: str, to_date: str) -> tuple[list[str], list[float]]:
-    """Ascending (dates, closes) for one ticker from Stooq's keyless daily CSV."""
+    """Ascending (dates, closes) for one ticker from Stooq's keyless daily CSV.
+
+    Short timeouts on purpose: Stooq tar-pits connections from IPs it
+    dislikes (datacenter ranges included) — it accepts and then sends
+    nothing — so a generous timeout turns a blocked run into hours of
+    hanging instead of a quick, resumable failure.
+    """
     r = requests.get(
         STOOQ_URL,
         params={
@@ -103,7 +109,7 @@ def fetch_stooq(ticker: str, to_date: str) -> tuple[list[str], list[float]]:
             "d1": FROM_DATE.replace("-", ""),
             "d2": to_date.replace("-", ""),
         },
-        timeout=30,
+        timeout=(5, 15),
     )
     r.raise_for_status()
     return parse_stooq(r.text)
