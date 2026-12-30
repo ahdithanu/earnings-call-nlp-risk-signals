@@ -166,7 +166,7 @@ jobs:
       # not months later.
       - name: File an issue on failure
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = "Scheduled signal refresh failed";
