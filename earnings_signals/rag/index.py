@@ -22,7 +22,9 @@ chunk texts at load time; they're cheap and derivable.
 import gzip
 import json
 import math
+from array import array
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -39,28 +41,50 @@ RRF_K = 60  # standard fusion constant; rank 0 contributes 1/60
 
 
 class _BM25:
-    """Okapi BM25 over tokenized chunk texts (inverted index in memory)."""
+    """Okapi BM25 over tokenized chunk texts (inverted index in memory).
 
-    def __init__(self, docs: list[list[str]]):
-        self.n_docs = len(docs)
-        self.doc_len = np.array([len(d) for d in docs], dtype=np.float32)
-        self.avgdl = float(self.doc_len.mean()) if self.n_docs else 0.0
-        self.postings: dict[str, list[tuple[int, int]]] = {}
-        for doc_id, doc in enumerate(docs):
+    Postings live in C-typed arrays (term -> parallel int32 doc_id / tf
+    vectors), not lists of Python tuples, and documents are consumed from
+    an iterable one at a time. Scores are identical; the representation is
+    what lets the 75k-chunk corpus serve from a 512MB container (tuple
+    postings plus a materialized tokenized corpus cost ~700MB extra).
+    """
+
+    def __init__(self, docs: Iterable[list[str]]):
+        ids: dict[str, array] = {}
+        tfs: dict[str, array] = {}
+        doc_len = array("f")
+        n = 0
+        for doc in docs:
+            doc_len.append(float(len(doc)))
             for term, tf in Counter(doc).items():
-                self.postings.setdefault(term, []).append((doc_id, tf))
+                ids.setdefault(term, array("i")).append(n)
+                tfs.setdefault(term, array("i")).append(tf)
+            n += 1
+        self.n_docs = n
+        self.doc_len = (
+            np.frombuffer(doc_len, dtype=np.float32).copy() if n else np.zeros(0, np.float32)
+        )
+        self.avgdl = float(self.doc_len.mean()) if n else 0.0
+        self.postings: dict[str, tuple[np.ndarray, np.ndarray]] = {
+            term: (
+                np.frombuffer(ids[term], dtype=np.int32).copy(),
+                np.frombuffer(tfs[term], dtype=np.int32).astype(np.float32),
+            )
+            for term in ids
+        }
 
     def scores(self, query_tokens: list[str]) -> np.ndarray:
         out = np.zeros(self.n_docs, dtype=np.float32)
         for term in set(query_tokens):
-            plist = self.postings.get(term)
-            if not plist:
+            posting = self.postings.get(term)
+            if posting is None:
                 continue
-            df = len(plist)
+            doc_ids, tf = posting
+            df = len(doc_ids)
             idf = math.log((self.n_docs - df + 0.5) / (df + 0.5) + 1.0)
-            for doc_id, tf in plist:
-                denom = tf + BM25_K1 * (1 - BM25_B + BM25_B * self.doc_len[doc_id] / self.avgdl)
-                out[doc_id] += idf * tf * (BM25_K1 + 1) / denom
+            denom = tf + BM25_K1 * (1 - BM25_B + BM25_B * self.doc_len[doc_ids] / self.avgdl)
+            out[doc_ids] += idf * tf * (BM25_K1 + 1) / denom
         return out
 
 
@@ -88,7 +112,7 @@ class HybridIndex:
         self.embedder_name = embedder_name
         self.built = built
         self.scope = scope
-        self._bm25 = _BM25([tokenize(c.text) for c in chunks])
+        self._bm25 = _BM25(tokenize(c.text) for c in chunks)
         self._tickers = np.array([c.ticker for c in chunks])
 
     @classmethod
