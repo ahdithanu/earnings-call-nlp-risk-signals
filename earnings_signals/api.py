@@ -203,6 +203,32 @@ def score(req: ScoreRequest) -> ScoreResponse:
     )
 
 
+# The /ask endpoint is public and unauthenticated, so generate=true lets any
+# caller spend Anthropic API tokens. This counter bounds the worst case per
+# instance per UTC day (GENERATE_DAILY_CAP env, default 25 calls). It lives in
+# memory, so a restart resets it — the authoritative ceiling is the monthly
+# spend limit configured on the Anthropic console for this key's workspace.
+_generate_day = ""
+_generate_used = 0
+
+
+def _spend_generate_budget() -> None:
+    global _generate_day, _generate_used
+    from datetime import UTC, datetime
+
+    cap = int(os.environ.get("GENERATE_DAILY_CAP", "25"))
+    today = datetime.now(UTC).date().isoformat()
+    if today != _generate_day:
+        _generate_day, _generate_used = today, 0
+    if _generate_used >= cap:
+        raise HTTPException(
+            status_code=429,
+            detail="the daily budget for synthesized answers is used up — "
+            "the extractive answer (generate=false) remains available",
+        )
+    _generate_used += 1
+
+
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
     """Grounded question-answering over executive Q&A answers.
@@ -248,6 +274,7 @@ def ask(req: AskRequest) -> AskResponse:
                 "(no ANTHROPIC_API_KEY) — call with generate=false for the "
                 "extractive answer",
             )
+        _spend_generate_budget()
         from earnings_signals.rag.generate import generate_answer
 
         ans = generate_answer(req.question, index, embedder, k_keep=req.k, tickers=req.tickers)

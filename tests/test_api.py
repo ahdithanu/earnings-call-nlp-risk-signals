@@ -200,3 +200,20 @@ def test_ask_routes_out_of_scope_before_retrieval(rag_index_env):
     # in-scope questions carry the route verdict too
     r2 = client.post("/ask", json={"question": "What did they say about supply chain disruptions?"})
     assert r2.json()["route"]["intent"] in ("corpus_qa", "ambiguous")
+
+
+def test_ask_generate_daily_budget(rag_index_env, monkeypatch):
+    import earnings_signals.api as api_mod
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-never-used")
+    monkeypatch.setenv("GENERATE_DAILY_CAP", "0")
+    monkeypatch.setattr(api_mod, "_generate_day", "")
+    monkeypatch.setattr(api_mod, "_generate_used", 0)
+    client = TestClient(app)
+    # cap 0: refused with 429 before any model call is attempted
+    r = client.post("/ask", json={"question": "What about tariffs?", "generate": True})
+    assert r.status_code == 429
+    assert "extractive" in r.json()["detail"]
+    # extractive mode is never budgeted
+    r2 = client.post("/ask", json={"question": "What about tariffs?"})
+    assert r2.status_code == 200
