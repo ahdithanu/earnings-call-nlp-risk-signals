@@ -1,0 +1,349 @@
+{
+ "as_of": "2026-12-30",
+ "source": "massive",
+ "window_start": "2022-01-01",
+ "splits": [
+  {
+   "ticker": "AMCR",
+   "execution_date": "2026-01-15",
+   "split_from": 5,
+   "split_to": 1
+  },
+  {
+   "ticker": "AMZN",
+   "execution_date": "2022-06-06",
+   "split_from": 1,
+   "split_to": 20
+  },
+  {
+   "ticker": "ANET",
+   "execution_date": "2024-12-04",
+   "split_from": 1,
+   "split_to": 4
+  },
+  {
+   "ticker": "APH",
+   "execution_date": "2024-06-12",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "APH",
+   "execution_date": "2026-09-03",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "APTV",
+   "execution_date": "2026-04-01",
+   "split_from": 1000,
+   "split_to": 1155
+  },
+  {
+   "ticker": "AVGO",
+   "execution_date": "2024-07-15",
+   "split_from": 1,
+   "split_to": 10
+  },
+  {
+   "ticker": "BDX",
+   "execution_date": "2026-02-10",
+   "split_from": 1000,
+   "split_to": 1276
+  },
+  {
+   "ticker": "BKNG",
+   "execution_date": "2026-04-06",
+   "split_from": 1,
+   "split_to": 25
+  },
+  {
+   "ticker": "CMG",
+   "execution_date": "2024-06-26",
+   "split_from": 1,
+   "split_to": 50
+  },
+  {
+   "ticker": "COO",
+   "execution_date": "2024-02-20",
+   "split_from": 1,
+   "split_to": 4
+  },
+  {
+   "ticker": "CPRT",
+   "execution_date": "2022-11-04",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "CPRT",
+   "execution_date": "2023-08-22",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "CRWD",
+   "execution_date": "2026-07-02",
+   "split_from": 1,
+   "split_to": 4
+  },
+  {
+   "ticker": "CTAS",
+   "execution_date": "2024-09-12",
+   "split_from": 1,
+   "split_to": 4
+  },
+  {
+   "ticker": "DD",
+   "execution_date": "2025-11-03",
+   "split_from": 100,
+   "split_to": 239
+  },
+  {
+   "ticker": "DD",
+   "execution_date": "2026-06-24",
+   "split_from": 3,
+   "split_to": 1
+  },
+  {
+   "ticker": "DECK",
+   "execution_date": "2024-09-17",
+   "split_from": 1,
+   "split_to": 6
+  },
+  {
+   "ticker": "DXCM",
+   "execution_date": "2022-06-13",
+   "split_from": 1,
+   "split_to": 4
+  },
+  {
+   "ticker": "ETR",
+   "execution_date": "2024-12-13",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "FAST",
+   "execution_date": "2025-05-22",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "FDX",
+   "execution_date": "2026-06-01",
+   "split_from": 1000,
+   "split_to": 1226
+  },
+  {
+   "ticker": "FTNT",
+   "execution_date": "2022-06-23",
+   "split_from": 1,
+   "split_to": 5
+  },
+  {
+   "ticker": "FTV",
+   "execution_date": "2025-06-30",
+   "split_from": 1000,
+   "split_to": 1327
+  },
+  {
+   "ticker": "GE",
+   "execution_date": "2023-01-04",
+   "split_from": 1000,
+   "split_to": 1281
+  },
+  {
+   "ticker": "GE",
+   "execution_date": "2024-04-02",
+   "split_from": 1000,
+   "split_to": 1253
+  },
+  {
+   "ticker": "GOOGL",
+   "execution_date": "2022-07-18",
+   "split_from": 1,
+   "split_to": 20
+  },
+  {
+   "ticker": "HON",
+   "execution_date": "2025-10-30",
+   "split_from": 1000,
+   "split_to": 1061
+  },
+  {
+   "ticker": "KLAC",
+   "execution_date": "2026-06-12",
+   "split_from": 1,
+   "split_to": 10
+  },
+  {
+   "ticker": "LEN",
+   "execution_date": "2025-01-21",
+   "split_from": 1000,
+   "split_to": 1033
+  },
+  {
+   "ticker": "LH",
+   "execution_date": "2023-07-03",
+   "split_from": 1000,
+   "split_to": 1164
+  },
+  {
+   "ticker": "LRCX",
+   "execution_date": "2024-10-03",
+   "split_from": 1,
+   "split_to": 10
+  },
+  {
+   "ticker": "MMM",
+   "execution_date": "2024-04-01",
+   "split_from": 1000,
+   "split_to": 1196
+  },
+  {
+   "ticker": "MNST",
+   "execution_date": "2023-03-28",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "MNST",
+   "execution_date": "2026-08-11",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "NDAQ",
+   "execution_date": "2022-08-29",
+   "split_from": 1,
+   "split_to": 3
+  },
+  {
+   "ticker": "NFLX",
+   "execution_date": "2025-11-17",
+   "split_from": 1,
+   "split_to": 10
+  },
+  {
+   "ticker": "NOW",
+   "execution_date": "2025-12-18",
+   "split_from": 1,
+   "split_to": 5
+  },
+  {
+   "ticker": "NVDA",
+   "execution_date": "2024-06-10",
+   "split_from": 1,
+   "split_to": 10
+  },
+  {
+   "ticker": "ODFL",
+   "execution_date": "2024-03-28",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "ORLY",
+   "execution_date": "2025-06-10",
+   "split_from": 1,
+   "split_to": 15
+  },
+  {
+   "ticker": "PANW",
+   "execution_date": "2022-09-14",
+   "split_from": 1,
+   "split_to": 3
+  },
+  {
+   "ticker": "PANW",
+   "execution_date": "2024-12-16",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "PARA",
+   "execution_date": "2026-10-27",
+   "split_from": 10,
+   "split_to": 1
+  },
+  {
+   "ticker": "PARA",
+   "execution_date": "2026-11-23",
+   "split_from": 100,
+   "split_to": 1
+  },
+  {
+   "ticker": "PCAR",
+   "execution_date": "2023-02-08",
+   "split_from": 2,
+   "split_to": 3
+  },
+  {
+   "ticker": "SMCI",
+   "execution_date": "2024-10-01",
+   "split_from": 1,
+   "split_to": 10
+  },
+  {
+   "ticker": "SRE",
+   "execution_date": "2023-08-22",
+   "split_from": 1,
+   "split_to": 2
+  },
+  {
+   "ticker": "TECH",
+   "execution_date": "2022-11-30",
+   "split_from": 1,
+   "split_to": 4
+  },
+  {
+   "ticker": "TPL",
+   "execution_date": "2024-03-27",
+   "split_from": 1,
+   "split_to": 3
+  },
+  {
+   "ticker": "TPL",
+   "execution_date": "2025-12-23",
+   "split_from": 1,
+   "split_to": 3
+  },
+  {
+   "ticker": "TSCO",
+   "execution_date": "2024-12-20",
+   "split_from": 1,
+   "split_to": 5
+  },
+  {
+   "ticker": "TSLA",
+   "execution_date": "2022-08-25",
+   "split_from": 1,
+   "split_to": 3
+  },
+  {
+   "ticker": "WDC",
+   "execution_date": "2025-02-24",
+   "split_from": 1000,
+   "split_to": 1323
+  },
+  {
+   "ticker": "WMT",
+   "execution_date": "2024-02-26",
+   "split_from": 1,
+   "split_to": 3
+  },
+  {
+   "ticker": "WRB",
+   "execution_date": "2022-03-24",
+   "split_from": 2,
+   "split_to": 3
+  },
+  {
+   "ticker": "WRB",
+   "execution_date": "2024-07-11",
+   "split_from": 2,
+   "split_to": 3
+  }
+ ]
+}

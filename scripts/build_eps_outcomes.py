@@ -28,12 +28,129 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 OUT = Path("data/processed/eps_outcomes.parquet")
+SPLITS = Path("data/reference/stock_splits.json")
+
+
+def rescale_known_splits(df: pd.DataFrame, splits_path: Path) -> pd.DataFrame:
+    """Repair partially split-adjusted history using known splits as ground truth.
+
+    The feed is supposed to back-adjust EPS history for splits, but leaves
+    SOME rows on the share basis of their report date — interleaved with
+    correctly adjusted ones (observed on BKNG, ANET, AMCR, ...). For a row
+    reported at date d, the stale hypothesis is exact: its value is off by
+    P(d) = the product of the factors of every split executed after d. So
+    each row is a binary choice — already adjusted (keep) or stale (divide
+    by P(d)) — decided per row by which hypothesis sits closer (log scale)
+    to classified-adjusted values of neighboring quarters.
+
+    Rows are classified newest-first so references are always themselves
+    adjusted. Rows with no usable reference, and tickers where P(d) falls
+    inside (0.5, 2) — spinoff-style factors indistinguishable from earnings
+    noise — are left alone for drop_stale_share_basis to judge.
+
+    Splits come from scripts/fetch_stock_splits.py (a committed snapshot of
+    Massive's splits endpoint).
+    """
+    if not splits_path.exists():
+        print(f"no splits snapshot at {splits_path} — rescale skipped", file=sys.stderr)
+        return df
+    splits_by_ticker: dict[str, list[tuple[str, float]]] = {}
+    for s in json.loads(splits_path.read_text())["splits"]:
+        splits_by_ticker.setdefault(s["ticker"], []).append(
+            (s["execution_date"], s["split_to"] / s["split_from"])
+        )
+
+    def pending_factor(ticker: str, report_date: str | None, grace_days: int = 0) -> float:
+        """Product of factors of splits executed after this row's report.
+
+        grace_days widens the window: a report filed shortly AFTER a split's
+        execution can still carry a pre-split figure (observed on APH, whose
+        quarter straddled the execution date), so it is tested as a stale
+        candidate too — the hypothesis test decides.
+        """
+        p = 1.0
+        for exec_date, f in splits_by_ticker.get(ticker, []):
+            cutoff = (pd.Timestamp(exec_date) + pd.Timedelta(days=grace_days)).strftime("%Y-%m-%d")
+            if report_date is None or report_date < cutoff:
+                p *= f
+        return p
+
+    df = df.sort_values(["ticker", "year", "quarter"]).reset_index(drop=True)
+    df["fqidx"] = df["year"] * 4 + (df["quarter"] - 1)
+    n_by_ticker: dict[str, int] = {}
+    for ticker, g in df.groupby("ticker"):
+        if ticker not in splits_by_ticker:
+            continue
+        adjusted: dict[int, float] = {}  # fqidx -> classified adjusted |eps|
+        candidates = []
+        grace_rows = []  # anchors reported <90d after an execution: re-test last
+        for row in g.itertuples():
+            p_strict = pending_factor(ticker, row.report_date)
+            # Spinoff-scale factors inside (0.5, 2) are indistinguishable
+            # from earnings noise, so such rows anchor the adjusted scale.
+            if 0.5 < p_strict < 2:
+                if abs(row.eps_actual) > 1e-9:
+                    adjusted[row.fqidx] = abs(row.eps_actual)
+                    p_grace = pending_factor(ticker, row.report_date, grace_days=90)
+                    if not 0.5 < p_grace < 2:
+                        grace_rows.append((row, p_grace))
+            else:
+                candidates.append(row)
+        # Two passes: newest-first (references come from newer, already
+        # classified quarters), then a sweep-up for rows that had no newer
+        # reference yet — e.g. the latest reported quarter of a ticker whose
+        # split just executed — using older classified quarters instead.
+        pending = sorted(candidates, key=lambda r: -r.fqidx)
+        for offsets in ((4, 1, 2, 3), (-4, -1, -2, -3)):
+            still = []
+            for row in pending:
+                v = abs(row.eps_actual)
+                if v < 1e-9:
+                    continue
+                ref = adjusted.get(row.fqidx + offsets[0])  # same fiscal quarter
+                if ref is None:
+                    nearby = [
+                        adjusted[row.fqidx + k] for k in offsets[1:] if row.fqidx + k in adjusted
+                    ]
+                    ref = sum(nearby) / len(nearby) if nearby else None
+                if ref is None or ref < 1e-9:
+                    still.append(row)  # no reference yet — retry next pass
+                    continue
+                p = pending_factor(ticker, row.report_date)
+                if abs(math.log((v / p) / ref)) < abs(math.log(v / ref)):
+                    df.loc[row.Index, "eps_actual"] = row.eps_actual / p
+                    adjusted[row.fqidx] = v / p
+                    n_by_ticker[ticker] = n_by_ticker.get(ticker, 0) + 1
+                else:
+                    adjusted[row.fqidx] = v  # already adjusted
+            pending = sorted(still, key=lambda r: r.fqidx)  # oldest first for pass 2
+        # Final pass: a report filed shortly AFTER an execution can still
+        # carry a pre-split figure (observed on APH, whose quarter straddled
+        # the execution date). Re-test those anchors against the rest of the
+        # now-classified series.
+        for row, p_grace in grace_rows:
+            v = abs(row.eps_actual)
+            others = {k: x for k, x in adjusted.items() if k != row.fqidx}
+            ref = others.get(row.fqidx - 4) or others.get(row.fqidx + 4)
+            if ref is None:
+                nearby = [others[row.fqidx + k] for k in (-1, 1, -2, 2) if row.fqidx + k in others]
+                ref = sum(nearby) / len(nearby) if nearby else None
+            if ref is None or ref < 1e-9 or v < 1e-9:
+                continue
+            if abs(math.log((v / p_grace) / ref)) < abs(math.log(v / ref)):
+                df.loc[row.Index, "eps_actual"] = row.eps_actual / p_grace
+                adjusted[row.fqidx] = v / p_grace
+                n_by_ticker[ticker] = n_by_ticker.get(ticker, 0) + 1
+    for t, n in sorted(n_by_ticker.items()):
+        print(f"rescaled {n} stale-basis quarters for {t} (known splits)", file=sys.stderr)
+    return df.drop(columns=["fqidx"])
 
 
 def load_events(input_dir: Path) -> pd.DataFrame:
@@ -162,9 +279,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input-dir", required=True, type=Path)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--splits", type=Path, default=SPLITS)
     args = ap.parse_args()
 
     events = load_events(args.input_dir)
+    events = rescale_known_splits(events, args.splits)
     events = drop_stale_share_basis(events)
     out = add_ttm_growth(events)
     out["source"] = "robinhood"
