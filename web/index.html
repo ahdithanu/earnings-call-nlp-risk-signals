@@ -8,7 +8,7 @@
 <!-- Set to the deployed scoring-API origin (e.g. https://api.example.com) to
      enable the live "score your own text" section; empty keeps the page
      fully static. -->
-<meta name="signals-api" content="">
+<meta name="signals-api" content="https://earnings-signals-api.onrender.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -171,6 +171,65 @@
       </div>
       <p style="margin: 16px 0 0; color: #5b6478; font-size: 13px; max-width: 76ch; text-wrap: pretty;">n = <span id="rcN"></span> calls, <span id="rcTickers"></span> tickers with both a scored Q&amp;A and a price history. Returns are split- and dividend-adjusted daily closes (single retail source; 21 of 494 panel tickers unavailable), winsorized 1/99, shown relative to the same-quarter average across covered calls — the descriptive analog of the regression's quarter fixed effects. 5-day = immediate reaction; 63 trading days ≈ one quarter. Measured, not promised; nothing here is investment advice.</p>
     </section>
+
+    <!-- ============ ASK ============ -->
+    <section id="askSect" style="padding: 56px 0 8px; border-top: 1px solid #232937;" hidden>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5b6478; margin-bottom: 8px;">ASK THE CALLS — GROUNDED Q&amp;A OVER EXECUTIVE ANSWERS</div>
+      <p style="margin: 0 0 16px; color: #a7aec0; font-size: 14px; max-width: 64ch; text-wrap: pretty;">Ask what executives actually said. An intent router screens the question, hybrid retrieval (BM25 + dense) finds the relevant Q&amp;A turns, and the answer is composed of <em>verbatim, cited sentences from the transcripts</em> — out-of-scope or unanswerable questions are refused, not improvised.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <input id="askInput" type="text" maxlength="500" placeholder="e.g. What did executives say about tariffs and supply chains?" style="flex: 1 1 360px; background: #131725; border: 1px solid #2b3345; color: #e6e9f0; font: 14px 'IBM Plex Mono', monospace; padding: 12px 14px;">
+        <input id="askTicker" type="text" maxlength="40" placeholder="tickers (optional)" style="flex: 0 1 160px; background: #131725; border: 1px solid #2b3345; color: #e6e9f0; font: 14px 'IBM Plex Mono', monospace; padding: 12px 14px;">
+        <button id="askBtn" style="background: #e8b04b; color: #10131c; border: 0; font: 600 13px 'IBM Plex Mono', monospace; letter-spacing: 0.08em; padding: 12px 22px; cursor: pointer;">ASK</button>
+      </div>
+      <div style="margin-top: 8px; display: flex; align-items: center; gap: 16px;">
+        <span id="askStatus" style="color: #5b6478; font-size: 13px;"></span>
+      </div>
+      <div id="askOut" style="margin-top: 16px;"></div>
+    </section>
+    <script>
+    (function () {
+      const API_BASE = (window.SIGNALS_API_BASE || document.querySelector('meta[name="signals-api"]')?.content || "").replace(/\/$/, "");
+      if (!API_BASE) return;
+      fetch(API_BASE + "/healthz").then(r => { if (r.ok) document.getElementById("askSect").hidden = false; }).catch(() => {});
+      const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+      async function runAsk() {
+        const q = document.getElementById("askInput").value.trim();
+        const tickersRaw = document.getElementById("askTicker").value.trim();
+        const status = document.getElementById("askStatus");
+        const out = document.getElementById("askOut");
+        if (q.length < 3) { status.textContent = "type a question first"; return; }
+        status.textContent = "retrieving… (a sleeping free-tier server can take up to a minute to wake)";
+        out.innerHTML = "";
+        try {
+          const body = { question: q };
+          if (tickersRaw) body.tickers = tickersRaw.toUpperCase().split(/[\s,]+/).filter(Boolean).slice(0, 10);
+          const r = await fetch(API_BASE + "/ask", {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const a = await r.json();
+          status.textContent = "";
+          let html = "";
+          if (a.refused) {
+            html += `<div style="border:1px solid #2b3345;background:#131725;padding:18px 20px;color:#a7aec0;font-size:14.5px;max-width:80ch;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#e0ae5f;">REFUSED · ${esc(a.mode)}</span><div style="margin-top:8px;">${esc(a.reason || "The corpus does not support an answer to this question.")}</div></div>`;
+          } else {
+            html += `<div style="border:1px solid #2b3345;background:#131725;padding:18px 20px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#5b6478;">ANSWER · ${esc(a.mode)} · every sentence verbatim from a call</span><div style="margin-top:10px;color:#e6e9f0;font-size:15px;line-height:1.7;max-width:80ch;white-space:pre-wrap;">${esc(a.answer)}</div></div>`;
+            if (a.citations && a.citations.length) {
+              html += a.citations.map((c) =>
+                `<div style="margin-top:8px;border-left:2px solid #e0ae5f;background:#151926;padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#a7aec0;">${esc(c.ticker)} · ${esc(c.company)} · ${esc(c.quarter)} · ${esc(c.speaker)}</div>`).join("");
+            }
+          }
+          if (a.caveat) html += `<p style="margin:14px 0 0;color:#5b6478;font-size:12.5px;max-width:80ch;">${esc(a.caveat)}</p>`;
+          out.innerHTML = html;
+        } catch (e) {
+          status.textContent = "ask service unavailable (" + e.message + ") — a sleeping server may need one retry";
+        }
+      }
+      document.getElementById("askBtn").addEventListener("click", runAsk);
+      document.getElementById("askInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runAsk(); });
+    })();
+    </script>
 
     <!-- ============ LIVE SCORER ============ -->
     <section id="scorer" style="padding: 56px 0 8px; border-top: 1px solid #232937;" hidden>
