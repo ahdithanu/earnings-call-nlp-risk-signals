@@ -127,6 +127,20 @@ def build_av_layer(
     panel_qidx = panel["year"] * 4 + panel["quarter"] - 1
     last_panel = panel_qidx.groupby(panel["ticker"]).max()
     covered = {(r.ticker, int(r.year), int(r.quarter)) for r in rogersurf_out.itertuples()}
+    # Report dates for AV rows, keyed by the RAW fiscal label (companies'
+    # own fiscal calendars — the same convention Alpha Vantage's quarter
+    # parameter and the brokerage earnings feed use, BEFORE the Compustat
+    # offset conversion below). Gives AV calls a real earnings_date, which
+    # feeds the freshness alarm, the screener, and price-outcome windows.
+    report_dates: dict[tuple[str, str], str] = {}
+    eps_path = Path("data/processed/eps_outcomes.parquet")
+    if eps_path.exists():
+        eo = pd.read_parquet(eps_path, columns=["ticker", "year", "quarter", "report_date"])
+        report_dates = {
+            (r.ticker, f"{int(r.year)}Q{int(r.quarter)}"): r.report_date
+            for r in eo.itertuples()
+            if r.report_date
+        }
     rows = []
     for r in av.itertuples():
         if r.ticker not in offsets or r.ticker not in last_panel.index:
@@ -143,7 +157,7 @@ def build_av_layer(
                 "year": year,
                 "quarter": quarter,
                 "datacqtr": f"{year}Q{quarter}",
-                "earnings_date": None,  # the transcript endpoint carries no date
+                "earnings_date": report_dates.get((r.ticker, r.datafqtr)),
                 "qa_isolated": True,
                 "total_tokens_qa": int(r.total_tokens_qa),
                 "uncertainty_density_qa": float(r.uncertainty_density_qa),

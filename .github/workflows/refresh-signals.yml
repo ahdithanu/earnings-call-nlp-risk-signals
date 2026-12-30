@@ -13,8 +13,16 @@ name: Refresh recent signals
 
 on:
   schedule:
-    - cron: "0 6 * * 1"   # Mondays 06:00 UTC — weekly, catches new calls fast enough
-  workflow_dispatch: {}     # allow manual refresh from the Actions tab
+    # Daily: Alpha Vantage's free tier is ~25 requests per DAY, so a weekly
+    # run wasted 6/7 of the allowance while ~800 company-quarters sat
+    # unfetched after the primary transcript source died in May 2026.
+    - cron: "41 5 * * *"
+  workflow_dispatch:        # manual refresh from the Actions tab
+    inputs:
+      av_budget:
+        description: "Alpha Vantage transcript fetches this run (raise only with a premium key)"
+        required: false
+        default: "25"
 
 permissions:
   contents: write   # commit refreshed data back to main
@@ -67,6 +75,8 @@ jobs:
 
       - name: Fetch new transcripts from Alpha Vantage (budget-limited)
         if: env.ALPHAVANTAGE_API_KEY != ''
+        env:
+          AV_TRANSCRIPT_BUDGET: ${{ inputs.av_budget || '25' }}
         run: python -m scripts.fetch_av_transcripts
 
       - name: Refresh recent signals and regenerate site data
@@ -80,6 +90,24 @@ jobs:
           python -m scripts.build_insights
           python -m scripts.weekly_brief
           python -m scripts.export_web_data
+
+      # Freshness alarm: a green run that ingests nothing is how the May
+      # 2026 source death went unnoticed for months. Dated sources only —
+      # undated transcript rows can't prove freshness.
+      - name: Fail if the freshest ingested call is stale
+        run: |
+          python - <<'EOF'
+          import sys
+          from datetime import date
+          import pandas as pd
+          r = pd.read_parquet("data/processed/recent_uncertainty_signals.parquet")
+          newest = pd.to_datetime(r["earnings_date"].dropna()).max()
+          age = (pd.Timestamp(date.today()) - newest).days
+          print(f"freshest dated call: {newest.date()} ({age} days old)")
+          if age > 45:
+              sys.exit(f"STALE: no dated call ingested in {age} days — "
+                       "the transcript sources need attention")
+          EOF
 
       # The retrieval index behind POST /ask is a build artifact published
       # to a rolling release, not a committed file (36MB weekly would bloat
@@ -141,7 +169,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const title = "Weekly signal refresh failed";
+            const title = "Scheduled signal refresh failed";
             const open = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo,
               state: "open", labels: "automation",
