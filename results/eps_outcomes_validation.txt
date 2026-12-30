@@ -36,3 +36,41 @@ number; each quarter's value is computed purely within its source.
 Coverage with next-q TTM growth: 474-485 tickers per fiscal quarter
 2025Q1-2026Q2, then 100 (2026Q3), 61 (2026Q4), 27 (2027Q1), 10 (2027Q2) —
 the tail thins because the next quarter's report has not happened yet.
+
+--- Addendum (2026-12-30): split ground truth from Massive ---
+
+scripts/fetch_stock_splits.py snapshots Massive's (formerly Polygon.io)
+splits endpoint into data/reference/stock_splits.json: 57 splits across 48
+universe tickers since 2022-01-01 [MEASURED]. build_eps_outcomes.py now uses
+it in rescale_known_splits(), which runs BEFORE the shape heuristic
+(drop_stale_share_basis stays as fallback for feed artifacts with no
+matching split).
+
+Method: for a row reported at date d, the stale hypothesis is exact — off
+by P(d) = product of factors of all splits executed after d (90-day grace
+window after execution, since a report filed just after a split can still
+carry the pre-split figure). Each row is a binary choice (adjusted vs
+stale), decided by log-distance to classified-adjusted neighbors, newest
+first. Spinoff-style factors inside (0.5, 2) are ignored as noise. The
+feed's stale rows are INTERLEAVED with adjusted ones (ANET had 2.08 stale /
+0.50 adjusted / 0.53 adjusted / 2.40 stale in sequence), so classification
+is per-row, not per-block.
+
+Results [all MEASURED on the cached Dec 2026 event set]:
+- 27 eps_actual rows rescaled across 11 tickers: AMCR ANET APH BKNG CRWD
+  DD ETR KLAC LRCX MNST SMCI. Non-split tickers: 0 rows changed.
+- BKNG fiscal 2023Q3/Q4 recovered (2.8928, 1.2800) instead of dropped;
+  ground truth confirms the 25:1 split (execution 2026-04-06) behind the
+  partial adjustment the heuristic had detected.
+- Same-fiscal-quarter YoY ratios beyond 3x: 142 -> 127.
+- Spot checks against known post-split magnitudes: KLAC 6.16->0.616 (10:1),
+  LRCX 7.79->0.779 (10:1), SMCI 3.43->0.343 (10:1), APH 0.80->0.40 (2:1,
+  reported 55 days after execution on the old basis) [CHECKED].
+- MU's organic ~12x HBM-boom growth remains untouched (no split on record;
+  unit-tested).
+- PARA note [INFERRED]: its "junk-scale" -30000-style re-filings match its
+  Oct/Nov 2026 reverse splits (10:1 then 100:1, combined 1000x) — they were
+  re-basings, not corruption. PARA rows stay on the pre-reverse basis
+  (internally consistent, so TTM growth ratios are unaffected); the ticker
+  effectively froze at the merger.
+- eps_ttm_growth_next_q: 39 values changed, 4,081 -> 4,083 non-null.
