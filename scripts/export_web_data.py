@@ -27,6 +27,8 @@ PARQUET = "data/processed/sp500_uncertainty_features.parquet"
 RECENT = "data/processed/recent_uncertainty_signals.parquet"
 PANEL_STATS = "results/panel_stats.json"
 INSIGHTS_JSON = "data/processed/latest_insights.json"
+PRICE_OUTCOMES = "data/processed/price_outcomes.parquet"
+SIGNALS_CSV = "results/latest_uncertainty_signals.csv"
 TEMPLATE = "web/index.template.html"
 OUT = "web/index.html"
 DATA_TOKEN = "__EMBEDDED_DATA__"
@@ -34,6 +36,78 @@ DATA_TOKEN = "__EMBEDDED_DATA__"
 MIN_QA_TOKENS = 500
 MIN_PAIRS_FOR_R = 12
 WINSOR_PCT = 0.01
+N_DECILES = 10
+
+
+def build_report_card(df: pd.DataFrame) -> dict | None:
+    """Decile look-back: hedging intensity vs what happened next.
+
+    Mirrors scripts/analyze_price_drift.py: calls with both a Q&A density and
+    a price outcome, density z-scored WITHIN ticker over that merged set,
+    returns winsorized 1/99. The return columns are shown relative to the
+    same-calendar-quarter mean across covered calls — the descriptive analog
+    of the regression's quarter fixed effects, so the table and the regression
+    tell the same story. Returns None (section hidden) when the price
+    outcomes artifact is absent.
+    """
+    if not os.path.exists(PRICE_OUTCOMES):
+        return None
+    prices = pd.read_parquet(PRICE_OUTCOMES)
+    dens = df[["ticker", "datacqtr", "uncertainty_density_qa", "eps_w"]].dropna(
+        subset=["uncertainty_density_qa"]
+    )
+    m = prices.merge(dens, on=["ticker", "datacqtr"], how="inner")
+    m["density_z"] = m.groupby("ticker")["uncertainty_density_qa"].transform(
+        lambda s: (s - s.mean()) / s.std(ddof=0)
+    )
+    m = m.dropna(subset=["density_z", "ret_fwd_q", "ret_5d"])
+    if len(m) < 1000:  # not enough coverage for a stable decile table
+        return None
+    for c in ("ret_fwd_q", "ret_5d"):
+        lo, hi = m[c].quantile([WINSOR_PCT, 1 - WINSOR_PCT])
+        m[c] = m[c].clip(lo, hi)
+        m[c + "_dm"] = m[c] - m.groupby("datacqtr")[c].transform("mean")
+    m["decile"] = pd.qcut(m["density_z"], N_DECILES, labels=False) + 1
+    rows = []
+    for d, g in m.groupby("decile"):
+        rows.append(
+            {
+                "d": int(d),
+                "n": int(len(g)),
+                "z": round(float(g["density_z"].mean()), 2),
+                "eps": round(float(g["eps_w"].mean()), 2) if g["eps_w"].notna().any() else None,
+                "ret": round(float(g["ret_fwd_q_dm"].mean()), 2),
+                "ret5": round(float(g["ret_5d_dm"].mean()), 2),
+            }
+        )
+    return {"rows": rows, "n": int(len(m)), "tickers": int(m["ticker"].nunique())}
+
+
+def build_screener(sector_by_ticker: dict) -> list | None:
+    """Screener rows: every company's latest scored call (the watchlist CSV
+    written by scripts/latest_signals.py), joined with its GICS sector so the
+    page can slice by sector, z, direction of change, and freshness. None
+    (section hidden) when the CSV hasn't been generated."""
+    if not os.path.exists(SIGNALS_CSV):
+        return None
+    s = pd.read_csv(SIGNALS_CSV)
+    rows = []
+    for r in s.itertuples():
+        rows.append(
+            {
+                "t": r.ticker,
+                "co": str(r.company),
+                "sec": sector_by_ticker.get(r.ticker, "—"),
+                "q": str(r.quarter),
+                "src": str(r.source),
+                "behind": int(r.quarters_behind),
+                "z": round(float(r.density_z), 2),
+                "pct": round(float(r.density_pctile), 0),
+                "chg": round(float(r.change_vs_prev_call), 2),
+                "dens": round(float(r.density_qa), 2),
+            }
+        )
+    return rows or None
 
 
 def main() -> None:
@@ -123,10 +197,25 @@ def main() -> None:
         with open(INSIGHTS_JSON, encoding="utf-8") as f:
             insights = json.load(f).get("insights", {})
 
+    # Look-back report card and screener (both optional: the page hides the
+    # section when the underlying artifact is missing).
+    report_card = build_report_card(df)
+    full = pd.read_parquet(PARQUET)
+    sector_by_ticker = (
+        full.dropna(subset=["sector"]).groupby("ticker")["sector"].last().to_dict()
+    )
+    screener = build_screener(sector_by_ticker)
+
     # Inject the data inline into the standalone template. json.dumps is safe
     # to embed in a <script>, except for "</" which could close the tag early.
     data_json = json.dumps(
-        {"panel": panel, "companies": companies, "insights": insights},
+        {
+            "panel": panel,
+            "companies": companies,
+            "insights": insights,
+            "reportCard": report_card,
+            "screener": screener,
+        },
         separators=(",", ":"),
     )
     data_json = data_json.replace("</", "<\\/")
@@ -142,6 +231,14 @@ def main() -> None:
         f"wrote {OUT}: {len(companies)} companies, {n_q} quarters "
         f"({n_recent} recent density-only), eps winsorized at [{lo:.1f}, {hi:.1f}]"
     )
+    print(
+        "report card: "
+        + (f"{report_card['n']} calls, {report_card['tickers']} tickers" if report_card else "skipped (no price outcomes)")
+    )
+    print("screener: " + (f"{len(screener)} rows" if screener else "skipped (no signals csv)"))
+    if report_card:
+        for r in report_card["rows"]:
+            print(f"  D{r['d']:>2} z={r['z']:+.2f} n={r['n']:>4} eps={r['eps']:+.2f} ret_q={r['ret']:+.2f} ret_5d={r['ret5']:+.2f}")
 
 
 if __name__ == "__main__":
