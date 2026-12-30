@@ -33,6 +33,7 @@ INSIGHTS_JSON = "data/processed/latest_insights.json"
 PRICE_OUTCOMES = "data/processed/price_outcomes.parquet"
 EPS_OUTCOMES = "data/processed/eps_outcomes.parquet"
 SIGNALS_CSV = "results/latest_uncertainty_signals.csv"
+SECTOR_LANG = "results/sector_language.json"
 TEMPLATE = "web/index.template.html"
 OUT = "web/index.html"
 EXPLORE_TEMPLATE = "web/explore.template.html"
@@ -281,6 +282,15 @@ def main() -> None:
     sector_by_ticker = full.dropna(subset=["sector"]).groupby("ticker")["sector"].last().to_dict()
     screener = build_screener(sector_by_ticker)
 
+    # Sector personas (scripts/analyze_sector_language.py): per-sector
+    # outcomes after heavy vs calm hedging, plus what each sector hedges
+    # about, mined from recent executive Q&A with example quotes. Optional —
+    # the explorer hides the section when the artifact is missing.
+    sector_lang = None
+    if os.path.exists(SECTOR_LANG):
+        with open(SECTOR_LANG, encoding="utf-8") as f:
+            sector_lang = json.load(f)
+
     # Inject the data inline into the standalone template. json.dumps is safe
     # to embed in a <script>, except for "</" which could close the tag early.
     data_json = json.dumps(
@@ -290,6 +300,7 @@ def main() -> None:
             "insights": insights,
             "reportCard": report_card,
             "screener": screener,
+            "sectorLang": sector_lang,
             # Hedging lexicon, embedded so the Ask section can highlight the
             # exact terms the signal counts inside cited transcript sentences.
             # (Display-only: the scorer's negation rule is not applied here.)

@@ -91,6 +91,17 @@
   .tooltip .tr { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); }
   .tooltip .tr b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .tooltip .key { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--border); background: none; color: var(--ink-2);
+    font: 12.5px system-ui, sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .chip:hover { color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; border-color: var(--blue-soft); }
+  .chip .ct { color: var(--ink-2); font-weight: 400; margin-left: 4px; font-size: 11.5px; }
+  .quote { border-left: 3px solid var(--blue-soft); padding: 4px 12px; margin: 10px 0; font-size: 13.5px; }
+  .quote .attr { color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+  .quote mark { background: var(--accent-wash); color: var(--ink); border-radius: 3px; padding: 0 2px; font-weight: 600; }
   table.tv { border-collapse: collapse; width: 100%; font-size: 13px; }
   table.tv th { text-align: right; color: var(--ink-2); font-weight: 600; padding: 6px 10px; border-bottom: 1px solid var(--grid); }
   table.tv th:first-child, table.tv td:first-child { text-align: left; }
@@ -130,6 +141,40 @@
   </div>
   <div style="margin-top:10px;"><button class="ghostbtn" id="decTvBtn" aria-expanded="false">View as table</button></div>
   <div id="decTv" hidden style="margin-top:12px;"></div>
+</section>
+
+<section class="card" id="secCard" hidden>
+  <h2>Sector personas — who hedges about what</h2>
+  <p class="lede">Each sector has its own hedging dialect. Pick one: the bars show the hedging penalty — next-quarter EPS growth after that sector's calmest calls minus its heaviest-hedging calls (2013+, within-company quintiles) — and the chips show what its executives actually hedge <em>about</em> in recent calls, with the real sentences.</p>
+  <div class="panel-title">The hedging penalty, by sector</div>
+  <p class="panel-take">Taller bar = hedging foreshadows a bigger growth shortfall in that sector. Bars run in the same order as the chips below — click either to switch sector; hover a bar for the numbers.</p>
+  <div id="secChart" style="max-width:720px;"></div>
+  <div style="margin-top:14px;" class="chips" id="secChips"></div>
+  <div class="statrow" id="secStats" style="margin-top:14px;"></div>
+  <div class="duo">
+    <div>
+      <div class="panel-title" id="secTimeTopTitle"></div>
+      <p class="panel-take">Average hedging vs each company's own history (z), by calendar quarter. The newest bars are this earnings season.</p>
+      <div id="secTimeTop"></div>
+    </div>
+    <div>
+      <div class="panel-title">…and the EPS growth that followed</div>
+      <p class="panel-take">Average next-quarter EPS growth after those same calls. The newest quarters are blank — the outcome hasn't happened yet.</p>
+      <div id="secTimeBot"></div>
+    </div>
+  </div>
+  <div class="panel-title" id="secTopicTitle"></div>
+  <p class="panel-take" id="secTopicScope"></p>
+  <div class="chips" id="secTopics"></div>
+  <div id="secQuotes"></div>
+  <div style="margin-top:14px;">
+    <div class="panel-title">What every sector hedges about</div>
+    <p class="panel-take">Market-wide themes, ranked by hedge rate — of all the sentences where the topic comes up, the share where the executive hedges.</p>
+    <div class="chips" id="sharedTopics"></div>
+    <div id="sharedQuotes"></div>
+  </div>
+  <div style="margin-top:12px;"><button class="ghostbtn" id="secTvBtn" aria-expanded="false">View as table</button></div>
+  <div id="secTv" hidden style="margin-top:12px;"></div>
 </section>
 
 <section class="card">
@@ -267,12 +312,21 @@ const DATA = __EMBEDDED_DATA__;
         fill: d.color,
       }, svg));
     });
-    // x labels
-    const every = Math.ceil(items.length / (opts.maxXLabels || 10));
-    items.forEach((d, i) => {
-      if (i % every !== 0 && i !== items.length - 1) return;
-      el("text", { x: px(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = d.label;
-    });
+    // x labels: every n-th plus the last, skipping an every-th label that
+    // would crowd the always-shown last one
+    if (!opts.noXLabels) {
+      const every = Math.ceil(items.length / (opts.maxXLabels || 10));
+      items.forEach((d, i) => {
+        const isLast = i === items.length - 1;
+        if (!isLast && (i % every !== 0 || items.length - 1 - i < every * 0.6)) return;
+        // anchor the last label's end inside the plot so it never clips
+        const endAnchored = isLast && items.length > 12;
+        el("text", {
+          x: endAnchored ? W - padR : px(i), y: H - 8,
+          "text-anchor": endAnchored ? "end" : "middle",
+        }, svg).textContent = d.label;
+      });
+    }
     // selective direct labels
     (opts.directLabels || []).forEach((i) => {
       const d = items[i];
@@ -301,6 +355,10 @@ const DATA = __EMBEDDED_DATA__;
         hideTip();
         if (opts.onHover) opts.onHover(-1);
       });
+      if (opts.onClick) {
+        hit.style.cursor = "pointer";
+        hit.addEventListener("click", () => opts.onClick(i));
+      }
     });
     svg._bars = bars; svg._cross = cross; svg._px = px;
     return svg;
@@ -378,6 +436,190 @@ const DATA = __EMBEDDED_DATA__;
       }
     });
   }
+
+  // ---------- sector personas ----------
+  (function sectors() {
+    const SL = DATA.sectorLang;
+    if (!SL || !SL.sectors || !SL.sectors.length) return;
+    $("secCard").hidden = false;
+    const SHORT = {
+      "Communication Services": "Comm Svcs", "Consumer Discretionary": "Cons Disc",
+      "Consumer Staples": "Staples", "Information Technology": "Info Tech",
+      "Health Care": "Health Care", "Real Estate": "Real Estate",
+    };
+    const penalty = (s) => (s.epsCalm != null && s.epsHeavy != null) ? s.epsCalm - s.epsHeavy : null;
+    const ordered = SL.sectors.slice().sort((a, b) => (penalty(b) ?? -99) - (penalty(a) ?? -99));
+    let current = ordered[0].name;
+
+    // One hedging term highlighter for quotes, built from the embedded lexicon.
+    const lexSet = new Set(DATA.lex || []);
+    function quoteNode(ex) {
+      const q = document.createElement("div");
+      q.className = "quote";
+      const body = document.createElement("div");
+      ex.text.split(/(\s+)/).forEach((piece) => {
+        const w = piece.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, "");
+        if (w && lexSet.has(w)) {
+          const m = document.createElement("mark");
+          m.textContent = piece;
+          body.appendChild(m);
+        } else {
+          body.appendChild(document.createTextNode(piece));
+        }
+      });
+      const attr = document.createElement("div");
+      attr.className = "attr";
+      attr.textContent = `— ${ex.sp ? ex.sp + ", " : ""}${ex.co} (${ex.t}), ${ex.q} call`;
+      q.append(body, attr);
+      return q;
+    }
+
+    // Topic chip row + quote host, reused for the sector list and the shared list.
+    function renderTopics(topics, chipHost, quoteHost, noun) {
+      chipHost.replaceChildren();
+      quoteHost.replaceChildren();
+      let open = null;
+      topics.forEach((t) => {
+        const b = document.createElement("button");
+        b.className = "chip";
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = t.term;
+        const ct = document.createElement("span");
+        ct.className = "ct";
+        ct.textContent = t.hedgeRate != null ? Math.round(t.hedgeRate * 100) + "%" : "×" + t.n;
+        b.appendChild(ct);
+        b.addEventListener("click", () => {
+          const same = open === t.term;
+          open = same ? null : t.term;
+          chipHost.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+          quoteHost.replaceChildren();
+          if (same) return;
+          b.setAttribute("aria-pressed", "true");
+          const cap = document.createElement("p");
+          cap.className = "panel-take";
+          cap.style.marginTop = "10px";
+          cap.textContent = t.hedgeRate != null
+            ? `"${t.term}" — hedged in ${Math.round(t.hedgeRate * 100)}% of the sentences it appears in (${t.n} hedged mentions). Hedging terms highlighted.`
+            : `"${t.term}" — ${t.n} hedged mentions across ${t.companies} ${noun}. Hedging terms highlighted.`;
+          quoteHost.appendChild(cap);
+          (t.examples || []).forEach((ex) => quoteHost.appendChild(quoteNode(ex)));
+        });
+        chipHost.appendChild(b);
+      });
+    }
+
+    const chart = () => columnChart($("secChart"), ordered.map((s) => ({
+      label: SHORT[s.name] || s.name,
+      value: penalty(s) == null ? null : Math.round(penalty(s) * 100) / 100,
+      color: s.name === current ? BLUE() : css("--blue-soft"),
+      tipTitle: s.name,
+      tipRows: [
+        ["EPS growth after calm calls", s.epsCalm != null ? fmtS(s.epsCalm, 1, "%") : "—", null],
+        ["After heavy hedging", s.epsHeavy != null ? fmtS(s.epsHeavy, 1, "%") : "—", null],
+        ["Calls / companies", s.calls.toLocaleString() + " / " + s.companies, null],
+      ],
+    })), {
+      height: 170, unit: "pp", noXLabels: true, aria: "Hedging penalty by sector",
+      tickFmt: (t) => t + "pp",
+      onClick: (i) => select(ordered[i].name),
+    });
+
+    function select(name) {
+      current = name;
+      const s = SL.sectors.find((x) => x.name === name);
+      chart();
+      $("secChips").querySelectorAll(".chip").forEach((c) =>
+        c.setAttribute("aria-pressed", String(c.dataset.sec === name)));
+      const stats = $("secStats");
+      stats.replaceChildren();
+      const pen = penalty(s);
+      [
+        ["calls", s.calls.toLocaleString(), "calls, 2013+"],
+        ["companies", String(s.companies), "companies"],
+        ["heavy", s.epsHeavy != null ? fmtS(s.epsHeavy, 1, "%") : "—", "EPS growth after heavy hedging"],
+        ["calm", s.epsCalm != null ? fmtS(s.epsCalm, 1, "%") : "—", "after calm calls"],
+        ["pen", pen != null ? fmtS(-pen, 1, "pp") : "—", "hedging penalty"],
+      ].forEach(([, val, lbl]) => {
+        const d = document.createElement("div");
+        d.className = "ministat";
+        const b = document.createElement("b");
+        b.textContent = val;
+        d.append(b, document.createTextNode(" " + lbl));
+        stats.appendChild(d);
+      });
+      // over-time duo: communication first, the outcome that followed next to it
+      $("secTimeTopTitle").textContent = "How " + name + " hedging moved, 2013 → now";
+      const qLabel = (q) => "Q" + q.slice(5) + " '" + q.slice(2, 4);
+      const tl = s.timeline || [];
+      columnChart($("secTimeTop"), tl.map((p) => ({
+        label: qLabel(p.q),
+        value: p.z,
+        color: signColor(p.z),
+        tipTitle: name + ", " + qLabel(p.q),
+        tipRows: [
+          ["Avg hedging z", fmtS(p.z, 2), signColor(p.z)],
+          ["Next-q EPS growth", p.eps != null ? fmtS(p.eps, 1, "%") : "not yet realized", null],
+          ["Calls", String(p.n), null],
+        ],
+      })), { height: 170, maxXLabels: 7, aria: name + " average hedging z by quarter", dlDecimals: 2 });
+      columnChart($("secTimeBot"), tl.map((p) => ({
+        label: qLabel(p.q),
+        value: p.eps,
+        color: BLUE(),
+        tipTitle: name + ", " + qLabel(p.q),
+        tipRows: [
+          ["Next-q EPS growth", p.eps != null ? fmtS(p.eps, 1, "%") : "—", BLUE()],
+          ["Avg hedging z", fmtS(p.z, 2), null],
+        ],
+      })), { height: 170, maxXLabels: 7, unit: "%", aria: name + " average next-quarter EPS growth by quarter", tickFmt: (t) => t + "%" });
+      $("secTopicTitle").textContent = "What " + name + " executives hedge about";
+      $("secTopicScope").textContent =
+        `Distinctive topics inside ${s.hedgedSentences.toLocaleString()} hedged Q&A sentences — ` +
+        (SL.languageScope || "recent quarters") + ". Click a topic to read the sentences.";
+      renderTopics(s.topics || [], $("secTopics"), $("secQuotes"), name + " companies");
+    }
+
+    // sector chips
+    ordered.forEach((s) => {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.dataset.sec = s.name;
+      b.setAttribute("aria-pressed", String(s.name === current));
+      b.textContent = s.name;
+      b.addEventListener("click", () => select(s.name));
+      $("secChips").appendChild(b);
+    });
+
+    renderTopics(SL.shared || [], $("sharedTopics"), $("sharedQuotes"), "sectors");
+    select(current);
+
+    // table view (accessibility + the honest numbers)
+    $("secTvBtn").addEventListener("click", () => {
+      const tv = $("secTv");
+      tv.hidden = !tv.hidden;
+      $("secTvBtn").setAttribute("aria-expanded", String(!tv.hidden));
+      $("secTvBtn").textContent = tv.hidden ? "View as table" : "Hide table";
+      if (!tv.hidden && !tv.firstChild) {
+        const tbl = document.createElement("table");
+        tbl.className = "tv";
+        const head = tbl.insertRow();
+        ["Sector", "Calls", "Companies", "EPS growth: heavy hedging", "EPS growth: calm", "Penalty", "Return gap (heavy − calm)", "Median density"].forEach((h) => {
+          const th = document.createElement("th"); th.textContent = h; head.appendChild(th);
+        });
+        ordered.forEach((s) => {
+          const tr = tbl.insertRow();
+          const retGap = (s.retHeavy != null && s.retCalm != null) ? fmtS(s.retHeavy - s.retCalm, 2, "pp") : "—";
+          [s.name, s.calls.toLocaleString(), String(s.companies),
+           s.epsHeavy != null ? fmtS(s.epsHeavy, 2, "%") : "—",
+           s.epsCalm != null ? fmtS(s.epsCalm, 2, "%") : "—",
+           penalty(s) != null ? fmtS(-penalty(s), 2, "pp") : "—",
+           retGap, s.medianDensity.toFixed(2),
+          ].forEach((v) => { tr.insertCell().textContent = v; });
+        });
+        tv.appendChild(tbl);
+      }
+    });
+  })();
 
   // ---------- company view ----------
   let outcomeKey = "eps"; // "eps" | "ret"

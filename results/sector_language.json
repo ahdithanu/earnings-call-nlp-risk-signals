@@ -1,0 +1,7618 @@
+{
+ "languageScope": "executive Q&A answers, last 6 quarters (from 2025Q1)",
+ "sectors": [
+  {
+   "name": "Communication Services",
+   "calls": 631,
+   "companies": 16,
+   "epsHeavy": 1.45,
+   "epsCalm": 2.92,
+   "retHeavy": -5.61,
+   "retCalm": -3.12,
+   "medianDensity": 0.74,
+   "hedgedSentences": 1182,
+   "topics": [
+    {
+     "term": "wireless",
+     "n": 16,
+     "companies": 5,
+     "lift": 60.3,
+     "examples": [
+      {
+       "t": "CMCSA",
+       "co": "Comcast",
+       "q": "Q1 '25",
+       "sp": "Michael Cavanagh",
+       "text": "Hey, Ben, I'll start, and then maybe Dave can chime in on wireless, and Brian on Media."
+      },
+      {
+       "t": "T",
+       "co": "AT&T",
+       "q": "Q1 '25",
+       "sp": "John Stankey",
+       "text": "And I actually think the lower price shoppers are probably migrating more towards fixed wireless."
+      },
+      {
+       "t": "TMUS",
+       "co": "T Mobile",
+       "q": "Q1 '26",
+       "sp": "Srini Gopalan",
+       "text": "We're assuming a certain amount of growth on fixed wireless, which may not on day one come with a bundle."
+      }
+     ]
+    },
+    {
+     "term": "fiber",
+     "n": 17,
+     "companies": 5,
+     "lift": 44.3,
+     "examples": [
+      {
+       "t": "TMUS",
+       "co": "T-Mobile US",
+       "q": "Q3 '26",
+       "sp": "Srinivasan Gopalan",
+       "text": "Maybe I'll take the fiber M&A question, and Peter can take the other one."
+      },
+      {
+       "t": "T",
+       "co": "AT&T",
+       "q": "Q1 '25",
+       "sp": "John Stankey",
+       "text": "And some of that might go into investment and completing the fiber plan earlier."
+      },
+      {
+       "t": "VZ",
+       "co": "Verizon",
+       "q": "Q3 '26",
+       "sp": "Dan Schulman",
+       "text": "They're going to need backhaul, some combination of fiber, and maybe some satellite."
+      }
+     ]
+    },
+    {
+     "term": "media",
+     "n": 15,
+     "companies": 7,
+     "lift": 11.8,
+     "examples": [
+      {
+       "t": "OMC",
+       "co": "Omnicom",
+       "q": "Q3 '25",
+       "sp": "John Wren",
+       "text": "I mean, media is probably the strongest area within the industry."
+      },
+      {
+       "t": "CMCSA",
+       "co": "Comcast",
+       "q": "Q1 '25",
+       "sp": "Michael Cavanagh",
+       "text": "Hey, Ben, I'll start, and then maybe Dave can chime in on wireless, and Brian on Media."
+      },
+      {
+       "t": "TMUS",
+       "co": "T Mobile Us",
+       "q": "Q1 '25",
+       "sp": "Cathy Yao",
+       "text": "If you have any further questions, you may contact the Investor Relations or media departments."
+      }
+     ]
+    },
+    {
+     "term": "content",
+     "n": 18,
+     "companies": 7,
+     "lift": 8.7,
+     "examples": [
+      {
+       "t": "NFLX",
+       "co": "Netflix",
+       "q": "Q2 '25",
+       "sp": "Youtube Ted Sarandos",
+       "text": "And, Ted, maybe you want to comment on the creator and content type expansion."
+      },
+      {
+       "t": "DIS",
+       "co": "Disney",
+       "q": "Q2 '26",
+       "sp": "C F A",
+       "text": "Does Disney believe there is a secular shift towards short form and user-generated content?"
+      },
+      {
+       "t": "META",
+       "co": "Meta",
+       "q": "Q1 '26",
+       "sp": "Mark Elliot Zuckerberg",
+       "text": "I think there are going to be lots of different types of interactive and immersive content that become possible."
+      }
+     ]
+    },
+    {
+     "term": "experience",
+     "n": 19,
+     "companies": 7,
+     "lift": 3.3,
+     "examples": [
+      {
+       "t": "LYV",
+       "co": "Live Nation",
+       "q": "Q2 '26",
+       "sp": "Michael Rapino",
+       "text": "We believe there is a lot of opportunity in premium and a better experience."
+      },
+      {
+       "t": "GOOGL",
+       "co": "Alphabet",
+       "q": "Q3 '25",
+       "sp": "Ai Thanks Sundar Pichai",
+       "text": "You've seen early cases where people may get into it in a therapy-like experience."
+      },
+      {
+       "t": "TTWO",
+       "co": "Take Two Interactive Software",
+       "q": "Q1 '25",
+       "sp": "Strauss H Zelnick",
+       "text": "I think we are utterly focused on trying to present the very best possible experience."
+      }
+     ]
+    },
+    {
+     "term": "become",
+     "n": 15,
+     "companies": 7,
+     "lift": 3.4,
+     "examples": [
+      {
+       "t": "TTWO",
+       "co": "Take Two",
+       "q": "Q4 '25",
+       "sp": "Strauss Zelnick",
+       "text": "We don't have any reason to believe that those will ever become extinct."
+      },
+      {
+       "t": "META",
+       "co": "Meta",
+       "q": "Q1 '26",
+       "sp": "Mark Elliot Zuckerberg",
+       "text": "I think there are going to be lots of different types of interactive and immersive content that become possible."
+      },
+      {
+       "t": "MTCH",
+       "co": "Match Group",
+       "q": "Q3 '26",
+       "sp": "Steve Bailey",
+       "text": "Early in the year, around the May timeframe, we really wanted to push AI adoption and become a truly AI-native company."
+      }
+     ]
+    },
+    {
+     "term": "world",
+     "n": 29,
+     "companies": 14,
+     "lift": 2.6,
+     "examples": [
+      {
+       "t": "CMCSA",
+       "co": "Comcast",
+       "q": "Q3 '26",
+       "sp": "Jason Armstrong",
+       "text": "That could be poised to accelerate more in an agentic world."
+      },
+      {
+       "t": "LYV",
+       "co": "Live Nation",
+       "q": "Q3 '25",
+       "sp": "Michael Rapino",
+       "text": "It doesn't matter pretty much every country in the world, maybe less China."
+      },
+      {
+       "t": "NFLX",
+       "co": "Netflix",
+       "q": "Q2 '26",
+       "sp": "Gregory Peters",
+       "text": "They expanded what is possible for storytellers and audiences around the world."
+      }
+     ]
+    },
+    {
+     "term": "global",
+     "n": 16,
+     "companies": 7,
+     "lift": 3.0,
+     "examples": [
+      {
+       "t": "EA",
+       "co": "Electronic Arts",
+       "q": "Q1 '25",
+       "sp": "Stuart Canfield",
+       "text": "Third, let me walk through our assumptions for Global Football."
+      },
+      {
+       "t": "LYV",
+       "co": "Live Nation",
+       "q": "Q2 '26",
+       "sp": "Michael Rapino",
+       "text": "We are seeing great global supply and demand, as we predicted in our Investor Day, coming to life this year."
+      },
+      {
+       "t": "NFLX",
+       "co": "Netflix",
+       "q": "Q1 '26",
+       "sp": "Rich Spencer Wong",
+       "text": "In light of the global Sony pay one agreement and the pending WB transaction, can you talk about your film strategy looking ahead?"
+      }
+     ]
+    },
+    {
+     "term": "build",
+     "n": 25,
+     "companies": 10,
+     "lift": 2.4,
+     "examples": [
+      {
+       "t": "META",
+       "co": "Meta Platforms",
+       "q": "Q4 '25",
+       "sp": "Mark Zuckerberg",
+       "text": "And then know, that's, of course, one part of the story is the new things that will be possible to build."
+      },
+      {
+       "t": "NFLX",
+       "co": "Netflix",
+       "q": "Q3 '25",
+       "sp": "Greg Peters",
+       "text": "And then maybe just a point on why are why do we build this and launch this new experience the first place?"
+      },
+      {
+       "t": "EA",
+       "co": "Electronic Arts",
+       "q": "Q1 '25",
+       "sp": "Andrew P Wilson",
+       "text": "We continue to build momentum into FY '26 as we come off what we believe will be a record year for EA Sports."
+      }
+     ]
+    },
+    {
+     "term": "free",
+     "n": 12,
+     "companies": 6,
+     "lift": 3.0,
+     "examples": [
+      {
+       "t": "CMCSA",
+       "co": "Comcast",
+       "q": "Q1 '25",
+       "sp": "Jason Armstrong",
+       "text": "So let me round out free cash flow, maybe step back a little bit."
+      },
+      {
+       "t": "NFLX",
+       "co": "Netflix",
+       "q": "Q2 '25",
+       "sp": "Spencer Wang",
+       "text": "Should we assume most of the growing free cash flow is redeployed into share buybacks?"
+      },
+      {
+       "t": "TMUS",
+       "co": "T Mobile",
+       "q": "Q1 '26",
+       "sp": "Arpu Peter Osvaldik",
+       "text": "How much free cash flow you can generate out of service revenue is probably the best predictor."
+      }
+     ]
+    },
+    {
+     "term": "fully",
+     "n": 12,
+     "companies": 7,
+     "lift": 2.9,
+     "examples": [
+      {
+       "t": "NWSA",
+       "co": "News Corp",
+       "q": "Q1 '26",
+       "sp": "Robert Thomson",
+       "text": "I believe that our current value at the moment is not fully represented in the share price."
+      },
+      {
+       "t": "MTCH",
+       "co": "Match Group",
+       "q": "Q2 '26",
+       "sp": "Steven Bailey",
+       "text": "That is being nearly fully offset by Tinder strength\u2014that is really where it is coming from."
+      },
+      {
+       "t": "DIS",
+       "co": "Walt Disney Company (The)",
+       "q": "Q3 '26",
+       "sp": "Hugh Johnston",
+       "text": "We continue to believe in the strategic rationale behind the project, and we are fully committed to seeing it through."
+      }
+     ]
+    },
+    {
+     "term": "together",
+     "n": 17,
+     "companies": 9,
+     "lift": 2.5,
+     "examples": [
+      {
+       "t": "NFLX",
+       "co": "Netflix",
+       "q": "Q3 '26",
+       "sp": "Spencer Wang",
+       "text": "We have two questions that are somewhat related, so I will bunch them together."
+      },
+      {
+       "t": "CMCSA",
+       "co": "Comcast",
+       "q": "Q2 '26",
+       "sp": "Mike Cavanagh",
+       "text": "That's why what I paired together and the answer is streaming partnerships could be interesting."
+      },
+      {
+       "t": "CHTR",
+       "co": "Charter Communications",
+       "q": "Q1 '25",
+       "sp": "Chris Winfrey",
+       "text": "You could think about convergence as really the wireline and wireless capabilities together, but also with video."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2014Q2",
+     "z": 0.27,
+     "eps": 11.57,
+     "n": 17
+    },
+    {
+     "q": "2014Q3",
+     "z": -0.17,
+     "eps": 3.62,
+     "n": 17
+    },
+    {
+     "q": "2014Q4",
+     "z": -0.0,
+     "eps": 0.84,
+     "n": 17
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.47,
+     "eps": 10.1,
+     "n": 16
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.01,
+     "eps": 9.03,
+     "n": 17
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.55,
+     "eps": -2.62,
+     "n": 15
+    },
+    {
+     "q": "2015Q4",
+     "z": -0.27,
+     "eps": -2.13,
+     "n": 17
+    },
+    {
+     "q": "2016Q1",
+     "z": 0.71,
+     "eps": 2.52,
+     "n": 17
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.3,
+     "eps": 8.27,
+     "n": 17
+    },
+    {
+     "q": "2016Q3",
+     "z": 0.33,
+     "eps": 11.38,
+     "n": 18
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.37,
+     "eps": 7.2,
+     "n": 17
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.33,
+     "eps": 8.55,
+     "n": 17
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.2,
+     "eps": 5.84,
+     "n": 17
+    },
+    {
+     "q": "2017Q3",
+     "z": 0.39,
+     "eps": 10.39,
+     "n": 17
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.11,
+     "eps": 0.24,
+     "n": 16
+    },
+    {
+     "q": "2018Q1",
+     "z": -0.19,
+     "eps": 3.47,
+     "n": 17
+    },
+    {
+     "q": "2018Q2",
+     "z": 0.06,
+     "eps": 6.36,
+     "n": 17
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.06,
+     "eps": 7.64,
+     "n": 17
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.28,
+     "eps": 13.02,
+     "n": 16
+    },
+    {
+     "q": "2019Q1",
+     "z": 0.09,
+     "eps": 3.95,
+     "n": 16
+    },
+    {
+     "q": "2019Q2",
+     "z": -0.02,
+     "eps": 7.15,
+     "n": 17
+    },
+    {
+     "q": "2019Q3",
+     "z": -0.63,
+     "eps": 6.6,
+     "n": 18
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.29,
+     "eps": -3.49,
+     "n": 17
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.36,
+     "eps": 1.65,
+     "n": 19
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.45,
+     "eps": -9.91,
+     "n": 18
+    },
+    {
+     "q": "2020Q3",
+     "z": -0.0,
+     "eps": 1.67,
+     "n": 18
+    },
+    {
+     "q": "2020Q4",
+     "z": -0.05,
+     "eps": 2.97,
+     "n": 18
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.38,
+     "eps": 4.82,
+     "n": 19
+    },
+    {
+     "q": "2021Q2",
+     "z": -0.08,
+     "eps": 7.14,
+     "n": 18
+    },
+    {
+     "q": "2021Q3",
+     "z": -0.47,
+     "eps": 9.2,
+     "n": 18
+    },
+    {
+     "q": "2021Q4",
+     "z": -0.32,
+     "eps": 7.09,
+     "n": 18
+    },
+    {
+     "q": "2022Q1",
+     "z": -0.38,
+     "eps": 2.58,
+     "n": 18
+    },
+    {
+     "q": "2022Q2",
+     "z": 0.08,
+     "eps": -2.92,
+     "n": 17
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.48,
+     "eps": -5.43,
+     "n": 17
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.38,
+     "eps": -2.87,
+     "n": 18
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.28,
+     "eps": -0.67,
+     "n": 18
+    },
+    {
+     "q": "2023Q2",
+     "z": -0.31,
+     "eps": 2.87,
+     "n": 18
+    },
+    {
+     "q": "2023Q3",
+     "z": 0.21,
+     "eps": 8.04,
+     "n": 18
+    },
+    {
+     "q": "2023Q4",
+     "z": 0.5,
+     "eps": 7.77,
+     "n": 18
+    },
+    {
+     "q": "2024Q1",
+     "z": 0.2,
+     "eps": 3.53,
+     "n": 18
+    },
+    {
+     "q": "2024Q2",
+     "z": -0.1,
+     "eps": 4.36,
+     "n": 18
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.37,
+     "eps": 1.27,
+     "n": 18
+    },
+    {
+     "q": "2024Q4",
+     "z": 0.38,
+     "eps": null,
+     "n": 16
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.44,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2026Q1",
+     "z": -0.08,
+     "eps": null,
+     "n": 14
+    },
+    {
+     "q": "2026Q2",
+     "z": -0.14,
+     "eps": null,
+     "n": 15
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.6,
+     "eps": null,
+     "n": 11
+    }
+   ]
+  },
+  {
+   "name": "Consumer Discretionary",
+   "calls": 2044,
+   "companies": 49,
+   "epsHeavy": 4.01,
+   "epsCalm": 5.68,
+   "retHeavy": -0.78,
+   "retCalm": -1.41,
+   "medianDensity": 0.84,
+   "hedgedSentences": 4581,
+   "topics": [
+    {
+     "term": "hotels",
+     "n": 26,
+     "companies": 7,
+     "lift": 52.1,
+     "examples": [
+      {
+       "t": "ABNB",
+       "co": "Airbnb",
+       "q": "Q2 '26",
+       "sp": "Brian Chesky",
+       "text": "There are people who would book homes or hotels depending on the trip type."
+      },
+      {
+       "t": "HLT",
+       "co": "Hilton",
+       "q": "Q2 '26",
+       "sp": "Christopher Nassetta",
+       "text": "We've got a big presence of 300 hotels, but we think we could be easily 2x or 3x that size."
+      },
+      {
+       "t": "WYNN",
+       "co": "Wynn",
+       "q": "Q2 '26",
+       "sp": "Craig Billings",
+       "text": "As you all know, seasonality has an impact on gaming resorts, but not nearly the impact that it has on pure hotels."
+      }
+     ]
+    },
+    {
+     "term": "aur",
+     "n": 14,
+     "companies": 5,
+     "lift": 112.1,
+     "examples": [
+      {
+       "t": "ROST",
+       "co": "Ross Stores",
+       "q": "Q4 '26",
+       "sp": "James Conroy",
+       "text": "So you could surmise that AUR was just a modest increase as well."
+      },
+      {
+       "t": "ULTA",
+       "co": "Ulta Beauty",
+       "q": "Q3 '26",
+       "sp": "Kecia Steelman",
+       "text": "So I think that you could look for a consistent AUR going forward."
+      },
+      {
+       "t": "TPR",
+       "co": "Tapestry",
+       "q": "Q2 '26",
+       "sp": "Scott Roe",
+       "text": "And we've said that we believe that we can sustain over a long period of time, AUR growth of at least inflation plus a point."
+      }
+     ]
+    },
+    {
+     "term": "guests",
+     "n": 36,
+     "companies": 8,
+     "lift": 28.8,
+     "examples": [
+      {
+       "t": "NCLH",
+       "co": "Norwegian Cruise Line",
+       "q": "Q1 '25",
+       "sp": "Harry Sommer",
+       "text": "I believe we're scheduled to have just over 3 million guests next year."
+      },
+      {
+       "t": "DRI",
+       "co": "Darden",
+       "q": "Q1 '26",
+       "sp": "Rick Cardenas",
+       "text": "We believe that, a lot of guests come to our website directly and they want delivery."
+      },
+      {
+       "t": "ABNB",
+       "co": "Airbnb",
+       "q": "Q1 '25",
+       "sp": "Brian Chesky",
+       "text": "The majority of listings managed by co-hosts, I believe, our guests -- 85% helped manage a Guest Favorite."
+      }
+     ]
+    },
+    {
+     "term": "restaurants",
+     "n": 23,
+     "companies": 7,
+     "lift": 30.7,
+     "examples": [
+      {
+       "t": "DRI",
+       "co": "Darden Restaurants",
+       "q": "Q3 '26",
+       "sp": "Rick Cardenas",
+       "text": "I would say 80% of restaurants are operating great and maybe 20% have some room to improve."
+      },
+      {
+       "t": "MCD",
+       "co": "Mcdonalds",
+       "q": "Q1 '25",
+       "sp": "Ian Frederick Borden",
+       "text": "Globally, we plan to open approximately 2,200 restaurants this year, with about a quarter of these openings in our U."
+      },
+      {
+       "t": "CZR",
+       "co": "Caesars",
+       "q": "Q2 '26",
+       "sp": "Thomas Reeg",
+       "text": "There's an unusually broad spectrum of attractions in the market, entertainment, restaurants, shopping, golf that all feed into that."
+      }
+     ]
+    },
+    {
+     "term": "travel",
+     "n": 50,
+     "companies": 8,
+     "lift": 15.4,
+     "examples": [
+      {
+       "t": "ABNB",
+       "co": "Airbnb",
+       "q": "Q2 '26",
+       "sp": "Brian Chesky",
+       "text": "I believe it is by far the best AI self-solve in all of travel."
+      },
+      {
+       "t": "BKNG",
+       "co": "Booking Holdings",
+       "q": "Q1 '25",
+       "sp": "Ewout Steenbergen",
+       "text": "One choice could be, are they trying to figure out the complexity of travel themselves?"
+      },
+      {
+       "t": "CZR",
+       "co": "Caesars",
+       "q": "Q4 '25",
+       "sp": "Thomas Reeg",
+       "text": "But the value proposition in Vegas stacks up versus just about anywhere that you could want to travel and what you can do while you're in town the breadth of what's available, you cannot line that up with any city in the world."
+      }
+     ]
+    },
+    {
+     "term": "ticket",
+     "n": 29,
+     "companies": 11,
+     "lift": 21.1,
+     "examples": [
+      {
+       "t": "SBUX",
+       "co": "Starbucks",
+       "q": "Q2 '26",
+       "sp": "Brian Niccol",
+       "text": "So it's showing up in ticket a little bit to the tune of like 1 point roughly."
+      },
+      {
+       "t": "HD",
+       "co": "Home Depot (The)",
+       "q": "Q4 '26",
+       "sp": "Richard Mcphail",
+       "text": "And right now our guidance assumes negative transactions offsetting that ticket."
+      },
+      {
+       "t": "AZO",
+       "co": "Autozone",
+       "q": "Q1 '26",
+       "sp": "Philip Daniele",
+       "text": "Maintenance has a tendency to, sometime be in a higher elevated average ticket growth."
+      }
+     ]
+    },
+    {
+     "term": "menu",
+     "n": 15,
+     "companies": 5,
+     "lift": 40.0,
+     "examples": [
+      {
+       "t": "CMG",
+       "co": "Chipotle",
+       "q": "Q1 '26",
+       "sp": "Scott Boatwright",
+       "text": "We're just celebrating something that's on the menu that may have little awareness today."
+      },
+      {
+       "t": "DRI",
+       "co": "Darden",
+       "q": "Q4 '25",
+       "sp": "Rick Cardenas",
+       "text": "In regards to the lighter portion menu, still about you know, still somewhere one and a half percent."
+      },
+      {
+       "t": "SBUX",
+       "co": "Starbucks",
+       "q": "Q3 '25",
+       "sp": "I Brian Niccol",
+       "text": "Know, in some cases, it may mean we think differently about where that price falls within our menu architecture."
+      }
+     ]
+    },
+    {
+     "term": "store",
+     "n": 63,
+     "companies": 17,
+     "lift": 11.0,
+     "examples": [
+      {
+       "t": "DECK",
+       "co": "Deckers",
+       "q": "Q3 '25",
+       "sp": "Q Stefano Caroti",
+       "text": "We have stores coming in Germany, in Berlin, and thereafter, we'll probably be opening a store in Milan."
+      },
+      {
+       "t": "BBY",
+       "co": "Best Buy",
+       "q": "Q1 '25",
+       "sp": "Corie Sue Barry",
+       "text": "1 ranked shopping app position on the Apple App Store on Black Friday this year and saw almost 20% traffic growth."
+      },
+      {
+       "t": "ROST",
+       "co": "Ross Stores",
+       "q": "Q1 '26",
+       "sp": "Jim Conroy",
+       "text": "We have seen probably the most sequential improvement in the quadrant of the store that we would call center core."
+      }
+     ]
+    },
+    {
+     "term": "comp sales",
+     "n": 12,
+     "companies": 6,
+     "lift": 32.0,
+     "examples": [
+      {
+       "t": "HD",
+       "co": "Home Depot",
+       "q": "Q1 '25",
+       "sp": "Richard Mcphail",
+       "text": "8% and comp sales growth of approximately positive 1% compared to fiscal 2024."
+      },
+      {
+       "t": "TSCO",
+       "co": "Tractor Supply",
+       "q": "Q4 '25",
+       "sp": "Kurt Barton",
+       "text": "Transactions continue to be a core foundation for comp sales growth, and we anticipate that for 2026."
+      },
+      {
+       "t": "MCD",
+       "co": "Mcdonalds",
+       "q": "Q4 '25",
+       "sp": "Ian Frederick Borden",
+       "text": "I think we believe that our Q4 comp sales in each of our international segments may decelerate sequentially."
+      }
+     ]
+    },
+    {
+     "term": "booking",
+     "n": 24,
+     "companies": 9,
+     "lift": 12.0,
+     "examples": [
+      {
+       "t": "ABNB",
+       "co": "Airbnb",
+       "q": "Q4 '25",
+       "sp": "Brian Chesky",
+       "text": "We believe many of these people are opening other apps and booking hotels and other apps."
+      },
+      {
+       "t": "BKNG",
+       "co": "Booking Holdings",
+       "q": "Q3 '26",
+       "sp": "Ewout Steenbergen",
+       "text": "We see Agoda's AI Assistant users have an average booking value approximately 20% higher than non-users."
+      },
+      {
+       "t": "MGM",
+       "co": "MGM Resorts",
+       "q": "Q3 '26",
+       "sp": "Jonathan S. Halkyard",
+       "text": "All of this is combined with a somewhat shorter booking window than we have seen over the last year or so."
+      }
+     ]
+    },
+    {
+     "term": "openings",
+     "n": 14,
+     "companies": 8,
+     "lift": 16.0,
+     "examples": [
+      {
+       "t": "MCD",
+       "co": "Mcdonalds",
+       "q": "Q1 '25",
+       "sp": "Ian Frederick Borden",
+       "text": "I would say, of the quarter, about 70% of those openings would be in IOM and the rest roughly in the U."
+      },
+      {
+       "t": "CMG",
+       "co": "Chipotle Mexican Grill",
+       "q": "Q1 '25",
+       "sp": "Scott Boatwright",
+       "text": "We continue to anticipate between 315 and 345 new openings in 2025 with at least 80%, including a Chipotlane."
+      },
+      {
+       "t": "DECK",
+       "co": "Deckers Brands",
+       "q": "Q4 '26",
+       "sp": "Stefano Caroti",
+       "text": "We anticipate roughly 25 store openings per annum, which is what we have been doing over the past couple of years."
+      }
+     ]
+    },
+    {
+     "term": "homes",
+     "n": 19,
+     "companies": 8,
+     "lift": 11.7,
+     "examples": [
+      {
+       "t": "ABNB",
+       "co": "Airbnb",
+       "q": "Q2 '26",
+       "sp": "Brian Chesky",
+       "text": "There are people who would book homes or hotels depending on the trip type."
+      },
+      {
+       "t": "LEN",
+       "co": "Lennar",
+       "q": "Q1 '25",
+       "sp": "Stuart A Miller",
+       "text": "It might be three homes per month, four homes per month, but we are making that decision."
+      },
+      {
+       "t": "PHM",
+       "co": "Pultegroup",
+       "q": "Q1 '26",
+       "sp": "James Ossowski",
+       "text": "Really, we've seen it more on the other incentives, so primarily discounting on some of the speculative homes we had."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2013Q4",
+     "z": -0.46,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2014Q1",
+     "z": 0.29,
+     "eps": 3.08,
+     "n": 11
+    },
+    {
+     "q": "2014Q2",
+     "z": -0.06,
+     "eps": 4.13,
+     "n": 46
+    },
+    {
+     "q": "2014Q3",
+     "z": 0.18,
+     "eps": 3.16,
+     "n": 46
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.17,
+     "eps": 0.79,
+     "n": 46
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.11,
+     "eps": 3.24,
+     "n": 44
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.1,
+     "eps": 5.51,
+     "n": 44
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.4,
+     "eps": 6.69,
+     "n": 45
+    },
+    {
+     "q": "2015Q4",
+     "z": -0.04,
+     "eps": 5.08,
+     "n": 45
+    },
+    {
+     "q": "2016Q1",
+     "z": -0.03,
+     "eps": 6.44,
+     "n": 43
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.14,
+     "eps": 5.21,
+     "n": 45
+    },
+    {
+     "q": "2016Q3",
+     "z": 0.01,
+     "eps": 1.07,
+     "n": 45
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.04,
+     "eps": 0.36,
+     "n": 46
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.0,
+     "eps": 4.16,
+     "n": 46
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.09,
+     "eps": 4.03,
+     "n": 47
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.31,
+     "eps": 1.67,
+     "n": 46
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.4,
+     "eps": 3.76,
+     "n": 48
+    },
+    {
+     "q": "2018Q1",
+     "z": -0.13,
+     "eps": 8.28,
+     "n": 46
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.21,
+     "eps": 8.33,
+     "n": 48
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.07,
+     "eps": 6.88,
+     "n": 47
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.31,
+     "eps": 6.36,
+     "n": 48
+    },
+    {
+     "q": "2019Q1",
+     "z": -0.18,
+     "eps": 3.85,
+     "n": 48
+    },
+    {
+     "q": "2019Q2",
+     "z": -0.2,
+     "eps": -0.29,
+     "n": 48
+    },
+    {
+     "q": "2019Q3",
+     "z": 0.05,
+     "eps": -4.0,
+     "n": 47
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.13,
+     "eps": -2.91,
+     "n": 48
+    },
+    {
+     "q": "2020Q1",
+     "z": 0.11,
+     "eps": 6.52,
+     "n": 46
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.78,
+     "eps": -16.64,
+     "n": 47
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.29,
+     "eps": -0.65,
+     "n": 48
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.06,
+     "eps": -2.5,
+     "n": 46
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.09,
+     "eps": 17.53,
+     "n": 47
+    },
+    {
+     "q": "2021Q2",
+     "z": 0.05,
+     "eps": 18.29,
+     "n": 49
+    },
+    {
+     "q": "2021Q3",
+     "z": 0.04,
+     "eps": 17.8,
+     "n": 49
+    },
+    {
+     "q": "2021Q4",
+     "z": 0.0,
+     "eps": 14.26,
+     "n": 48
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.13,
+     "eps": 12.17,
+     "n": 47
+    },
+    {
+     "q": "2022Q2",
+     "z": -0.03,
+     "eps": 8.33,
+     "n": 49
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.15,
+     "eps": 6.95,
+     "n": 49
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.13,
+     "eps": 4.18,
+     "n": 47
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.2,
+     "eps": 8.38,
+     "n": 48
+    },
+    {
+     "q": "2023Q2",
+     "z": 0.1,
+     "eps": 14.44,
+     "n": 48
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.05,
+     "eps": 19.68,
+     "n": 47
+    },
+    {
+     "q": "2023Q4",
+     "z": 0.05,
+     "eps": 17.03,
+     "n": 49
+    },
+    {
+     "q": "2024Q1",
+     "z": 0.08,
+     "eps": 5.5,
+     "n": 48
+    },
+    {
+     "q": "2024Q2",
+     "z": 0.19,
+     "eps": 4.24,
+     "n": 49
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.13,
+     "eps": 1.02,
+     "n": 44
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.05,
+     "eps": null,
+     "n": 42
+    },
+    {
+     "q": "2025Q1",
+     "z": -0.13,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.2,
+     "eps": null,
+     "n": 20
+    },
+    {
+     "q": "2025Q4",
+     "z": 0.15,
+     "eps": null,
+     "n": 27
+    },
+    {
+     "q": "2026Q1",
+     "z": 0.04,
+     "eps": null,
+     "n": 43
+    },
+    {
+     "q": "2026Q2",
+     "z": 0.24,
+     "eps": null,
+     "n": 40
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.68,
+     "eps": null,
+     "n": 37
+    }
+   ]
+  },
+  {
+   "name": "Consumer Staples",
+   "calls": 1362,
+   "companies": 34,
+   "epsHeavy": 0.91,
+   "epsCalm": 2.06,
+   "retHeavy": -1.79,
+   "retCalm": -1.07,
+   "medianDensity": 0.84,
+   "hedgedSentences": 2943,
+   "topics": [
+    {
+     "term": "snacks",
+     "n": 23,
+     "companies": 6,
+     "lift": 299.5,
+     "examples": [
+      {
+       "t": "CPB",
+       "co": "Campbell",
+       "q": "Q1 '26",
+       "sp": "Megan Clap",
+       "text": "And maybe just one follow-up while you said on the stabilization in Snacks."
+      },
+      {
+       "t": "PEP",
+       "co": "Pepsico",
+       "q": "Q1 '25",
+       "sp": "Ramon Luis Laguarta",
+       "text": "In snacks, after five years of very fast growth and gaining almost 200 bps of share, 24% has been a slowdown."
+      },
+      {
+       "t": "ADM",
+       "co": "Adm",
+       "q": "Q1 '26",
+       "sp": "Juan Luciano",
+       "text": "But also shift a little bit what they consume, going more into proteins and maybe less savory snacks or sweet snacks."
+      }
+     ]
+    },
+    {
+     "term": "categories",
+     "n": 85,
+     "companies": 21,
+     "lift": 12.6,
+     "examples": [
+      {
+       "t": "CL",
+       "co": "Colgate Palmolive",
+       "q": "Q1 '26",
+       "sp": "Noel Wallace",
+       "text": ", it is unusual for everyday use categories to see the sluggish mish, obviously."
+      },
+      {
+       "t": "CLX",
+       "co": "Clorox",
+       "q": "Q4 '25",
+       "sp": "Chris Carey",
+       "text": "You called out certain categories that have been more volatile than what you wanted."
+      },
+      {
+       "t": "CHD",
+       "co": "Church Dwight",
+       "q": "Q1 '26",
+       "sp": "Richard Dierker",
+       "text": "All those things come together, and there are other categories that, that could apply to."
+      }
+     ]
+    },
+    {
+     "term": "category",
+     "n": 104,
+     "companies": 25,
+     "lift": 10.7,
+     "examples": [
+      {
+       "t": "KDP",
+       "co": "Keurig Dr Pepper",
+       "q": "Q1 '26",
+       "sp": "Tim Cofer",
+       "text": "And so, you know, we don't believe the category is overpriced."
+      },
+      {
+       "t": "CLX",
+       "co": "Clorox",
+       "q": "Q1 '26",
+       "sp": "Linda Rendle",
+       "text": "Know, wipes and our toilet business are tending to lead the category growth."
+      },
+      {
+       "t": "KR",
+       "co": "Kroger",
+       "q": "Q1 '25",
+       "sp": "Todd Foley",
+       "text": "And we're probably maybe a third or 40% of the way through those category deep dives."
+      }
+     ]
+    },
+    {
+     "term": "net sales",
+     "n": 14,
+     "companies": 8,
+     "lift": 36.5,
+     "examples": [
+      {
+       "t": "CPB",
+       "co": "Campbell Soup Company",
+       "q": "Q3 '26",
+       "sp": "Todd E. Cunfer",
+       "text": "So M&B from a net sales perspective, we are anticipating having a very solid Q4."
+      },
+      {
+       "t": "STZ",
+       "co": "Constellation Brands",
+       "q": "Q1 '25",
+       "sp": "Garth Hankinson",
+       "text": "Our full-year expectation for marketing expense as a percent of net sales remains approximately 8."
+      },
+      {
+       "t": "CAG",
+       "co": "Conagra Brands",
+       "q": "Q4 '26",
+       "sp": "Matthew Neisius",
+       "text": "Going forward, resiliency is a continued priority, so the 4% to 5% of net sales range probably feels right."
+      }
+     ]
+    },
+    {
+     "term": "brands",
+     "n": 54,
+     "companies": 18,
+     "lift": 9.6,
+     "examples": [
+      {
+       "t": "MDLZ",
+       "co": "Mondelez",
+       "q": "Q1 '26",
+       "sp": "Put",
+       "text": "We believe that we have to continue to invest in our brands."
+      },
+      {
+       "t": "KR",
+       "co": "Kroger",
+       "q": "Q1 '25",
+       "sp": "Todd Foley",
+       "text": "This year was not an unusual year for innovation and new items in Our Brands."
+      },
+      {
+       "t": "PG",
+       "co": "Pg",
+       "q": "Q4 '25",
+       "sp": "Andre Schulten",
+       "text": "And I do believe that it opens up new possibilities for brands to make themselves visible."
+      }
+     ]
+    },
+    {
+     "term": "stores",
+     "n": 51,
+     "companies": 11,
+     "lift": 9.0,
+     "examples": [
+      {
+       "t": "SYY",
+       "co": "Sysco",
+       "q": "Q2 '26",
+       "sp": "Kevin Hourican",
+       "text": "Could you look at more investments in stores to see the return?"
+      },
+      {
+       "t": "DLTR",
+       "co": "Dollar Tree",
+       "q": "Q1 '25",
+       "sp": "Mike Creedon",
+       "text": "There are roughly 1,000 combo stores that will go to the new owner."
+      },
+      {
+       "t": "DG",
+       "co": "Dollar General",
+       "q": "Q1 '25",
+       "sp": "Todd J Vasos",
+       "text": "I believe that we did exactly the right thing in taking a look at our full portfolio of stores."
+      }
+     ]
+    },
+    {
+     "term": "retailer",
+     "n": 12,
+     "companies": 8,
+     "lift": 26.0,
+     "examples": [
+      {
+       "t": "GIS",
+       "co": "General Mills",
+       "q": "Q1 '26",
+       "sp": "Dana Mcnabb",
+       "text": "We have definitely seen some quarter-to-quarter fluctuations as it relates to retailer inventories."
+      },
+      {
+       "t": "DLTR",
+       "co": "Dollar Tree",
+       "q": "Q1 '25",
+       "sp": "Mike Creedon",
+       "text": "As a large retailer and significant importer, we have years of experience dealing with global trade variability."
+      },
+      {
+       "t": "KR",
+       "co": "Kroger",
+       "q": "Q1 '25",
+       "sp": "Todd Foley",
+       "text": "As a domestic retailer, I think we have less exposure to some of the international tariffs that some of our peers will see."
+      }
+     ]
+    },
+    {
+     "term": "consumers",
+     "n": 61,
+     "companies": 24,
+     "lift": 6.5,
+     "examples": [
+      {
+       "t": "MKC",
+       "co": "McCormick & Company",
+       "q": "Q1 '25",
+       "sp": "Brendan Foley",
+       "text": "We believe that value is going to remain important for consumers."
+      },
+      {
+       "t": "MNST",
+       "co": "Monster Beverage",
+       "q": "Q1 '25",
+       "sp": "Hilton Hiller Schlosberg",
+       "text": "I think that's what you said about the spending consumers probably really accurate."
+      },
+      {
+       "t": "KDP",
+       "co": "Keurig Dr Pepper",
+       "q": "Q3 '25",
+       "sp": "Timothy Cofer",
+       "text": "No doubt consumers are looking for more functional attributes and the beverages and protein is part of that trend."
+      }
+     ]
+    },
+    {
+     "term": "consumption",
+     "n": 26,
+     "companies": 10,
+     "lift": 10.3,
+     "examples": [
+      {
+       "t": "CPB",
+       "co": "Campbell Soup Company",
+       "q": "Q4 '26",
+       "sp": "Mick J. Beekhuizen",
+       "text": "We are not anticipating, David, we will get to positive around consumption."
+      },
+      {
+       "t": "PG",
+       "co": "Pg",
+       "q": "Q4 '25",
+       "sp": "Andre Schulten",
+       "text": "But I do believe that for the next few quarters, the consumption will be around the 1."
+      },
+      {
+       "t": "CL",
+       "co": "Colgate Palmolive",
+       "q": "Q1 '26",
+       "sp": "Q Noel Wallace",
+       "text": "There's a gap in organic versus consumption, as you may have seen from some of the standard data."
+      }
+     ]
+    },
+    {
+     "term": "assortment",
+     "n": 15,
+     "companies": 6,
+     "lift": 13.0,
+     "examples": [
+      {
+       "t": "DLTR",
+       "co": "Dollar Tree",
+       "q": "Q1 '25",
+       "sp": "Mike Creedon",
+       "text": "We believe that you saw in Q4 the real power of our assortment in Christmas and in what we call harvest or Thanksgiving."
+      },
+      {
+       "t": "TGT",
+       "co": "Target",
+       "q": "Q1 '25",
+       "sp": "Brian C Cornell",
+       "text": "We've grown sales across all six categories of our assortment, resulting in overall growth of nearly $30 billion over the last five years."
+      },
+      {
+       "t": "WMT",
+       "co": "Walmart",
+       "q": "Q1 '25",
+       "sp": "C Douglas Mcmillon",
+       "text": "If I could change anything about how we're perceived today, it'd be that more people know about our breadth of assortment online and our increasing delivery speed."
+      }
+     ]
+    },
+    {
+     "term": "innovation",
+     "n": 47,
+     "companies": 14,
+     "lift": 6.2,
+     "examples": [
+      {
+       "t": "MKC",
+       "co": "McCormick & Company",
+       "q": "Q1 '25",
+       "sp": "Brendan Foley",
+       "text": "I believe that this is where innovation really drives the industry."
+      },
+      {
+       "t": "KR",
+       "co": "Kroger",
+       "q": "Q1 '25",
+       "sp": "Todd Foley",
+       "text": "This year was not an unusual year for innovation and new items in Our Brands."
+      },
+      {
+       "t": "GIS",
+       "co": "General Mills",
+       "q": "Q1 '25",
+       "sp": "Jeffrey L Harmening",
+       "text": "The first is that the types of innovation we have, we probably need to support more robustly."
+      }
+     ]
+    },
+    {
+     "term": "elasticity",
+     "n": 13,
+     "companies": 6,
+     "lift": 14.1,
+     "examples": [
+      {
+       "t": "CAG",
+       "co": "Conagra Brands",
+       "q": "Q4 '26",
+       "sp": "John Brase",
+       "text": "Regarding elasticity, we have been very prudent in our assumptions."
+      },
+      {
+       "t": "CPB",
+       "co": "Campbell Soup Company",
+       "q": "Q4 '26",
+       "sp": "Todd E. Cunfer",
+       "text": "We have tried to be prudent in how we built the elasticity assumptions."
+      },
+      {
+       "t": "MDLZ",
+       "co": "Mondelez",
+       "q": "Q4 '25",
+       "sp": "Putt",
+       "text": "Maybe looking at the volume, you might say that there is or it might look like there's a big elasticity effect."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2013Q4",
+     "z": 0.39,
+     "eps": 1.9,
+     "n": 12
+    },
+    {
+     "q": "2014Q1",
+     "z": -0.1,
+     "eps": 1.45,
+     "n": 15
+    },
+    {
+     "q": "2014Q2",
+     "z": -0.19,
+     "eps": 1.63,
+     "n": 32
+    },
+    {
+     "q": "2014Q3",
+     "z": -0.22,
+     "eps": 1.15,
+     "n": 30
+    },
+    {
+     "q": "2014Q4",
+     "z": -0.08,
+     "eps": 1.16,
+     "n": 33
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.19,
+     "eps": 2.6,
+     "n": 32
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.01,
+     "eps": 1.86,
+     "n": 29
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.21,
+     "eps": 1.18,
+     "n": 32
+    },
+    {
+     "q": "2015Q4",
+     "z": 0.07,
+     "eps": 0.11,
+     "n": 32
+    },
+    {
+     "q": "2016Q1",
+     "z": -0.33,
+     "eps": 2.33,
+     "n": 30
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.02,
+     "eps": 2.01,
+     "n": 33
+    },
+    {
+     "q": "2016Q3",
+     "z": -0.34,
+     "eps": 0.96,
+     "n": 31
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.23,
+     "eps": 4.21,
+     "n": 30
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.18,
+     "eps": 2.22,
+     "n": 32
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.3,
+     "eps": 2.1,
+     "n": 34
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.28,
+     "eps": 1.17,
+     "n": 31
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.34,
+     "eps": 1.69,
+     "n": 33
+    },
+    {
+     "q": "2018Q1",
+     "z": -0.2,
+     "eps": 2.18,
+     "n": 30
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.25,
+     "eps": 3.69,
+     "n": 33
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.21,
+     "eps": 3.36,
+     "n": 31
+    },
+    {
+     "q": "2018Q4",
+     "z": 0.02,
+     "eps": 0.44,
+     "n": 33
+    },
+    {
+     "q": "2019Q1",
+     "z": -0.01,
+     "eps": -0.15,
+     "n": 34
+    },
+    {
+     "q": "2019Q2",
+     "z": -0.18,
+     "eps": 0.67,
+     "n": 33
+    },
+    {
+     "q": "2019Q3",
+     "z": -0.06,
+     "eps": 1.74,
+     "n": 31
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.06,
+     "eps": -1.29,
+     "n": 34
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.16,
+     "eps": 2.37,
+     "n": 36
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.73,
+     "eps": -0.58,
+     "n": 35
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.56,
+     "eps": 3.35,
+     "n": 35
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.06,
+     "eps": 5.14,
+     "n": 35
+    },
+    {
+     "q": "2021Q1",
+     "z": -0.03,
+     "eps": 3.86,
+     "n": 35
+    },
+    {
+     "q": "2021Q2",
+     "z": 0.12,
+     "eps": 2.56,
+     "n": 32
+    },
+    {
+     "q": "2021Q3",
+     "z": 0.28,
+     "eps": 1.51,
+     "n": 33
+    },
+    {
+     "q": "2021Q4",
+     "z": 0.32,
+     "eps": 3.57,
+     "n": 32
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.25,
+     "eps": 2.44,
+     "n": 34
+    },
+    {
+     "q": "2022Q2",
+     "z": 0.33,
+     "eps": 1.14,
+     "n": 35
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.26,
+     "eps": 1.65,
+     "n": 32
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.11,
+     "eps": -0.02,
+     "n": 34
+    },
+    {
+     "q": "2023Q1",
+     "z": -0.15,
+     "eps": 0.55,
+     "n": 34
+    },
+    {
+     "q": "2023Q2",
+     "z": -0.23,
+     "eps": -0.66,
+     "n": 32
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.08,
+     "eps": 3.72,
+     "n": 30
+    },
+    {
+     "q": "2023Q4",
+     "z": 0.19,
+     "eps": 1.91,
+     "n": 36
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.11,
+     "eps": 1.22,
+     "n": 36
+    },
+    {
+     "q": "2024Q2",
+     "z": 0.22,
+     "eps": 0.48,
+     "n": 35
+    },
+    {
+     "q": "2024Q3",
+     "z": 0.16,
+     "eps": -0.38,
+     "n": 33
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.16,
+     "eps": null,
+     "n": 31
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.54,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2025Q4",
+     "z": 0.51,
+     "eps": null,
+     "n": 13
+    },
+    {
+     "q": "2026Q1",
+     "z": -0.0,
+     "eps": null,
+     "n": 29
+    },
+    {
+     "q": "2026Q2",
+     "z": 0.57,
+     "eps": null,
+     "n": 23
+    },
+    {
+     "q": "2026Q3",
+     "z": -0.63,
+     "eps": null,
+     "n": 11
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.63,
+     "eps": null,
+     "n": 21
+    }
+   ]
+  },
+  {
+   "name": "Energy",
+   "calls": 766,
+   "companies": 20,
+   "epsHeavy": 1.88,
+   "epsCalm": 4.67,
+   "retHeavy": -2.95,
+   "retCalm": -1.33,
+   "medianDensity": 0.94,
+   "hedgedSentences": 1831,
+   "topics": [
+    {
+     "term": "basin",
+     "n": 27,
+     "companies": 10,
+     "lift": 581.5,
+     "examples": [
+      {
+       "t": "DVN",
+       "co": "Devon Energy",
+       "q": "Q2 '26",
+       "sp": "Clay Gaspar",
+       "text": "I might ask John to add color on combining the Delaware Basin footprint."
+      },
+      {
+       "t": "TRGP",
+       "co": "Targa",
+       "q": "Q2 '26",
+       "sp": "Jennifer Kneale",
+       "text": "And of course, if there's unplanned maintenance, then that impacts the basin as well."
+      },
+      {
+       "t": "OKE",
+       "co": "Oneok",
+       "q": "Q1 '25",
+       "sp": "Sheridan C Swords",
+       "text": "In the Permian Basin, we expect natural gas processing volumes to average approximately 1."
+      }
+     ]
+    },
+    {
+     "term": "permian",
+     "n": 29,
+     "companies": 11,
+     "lift": 312.3,
+     "examples": [
+      {
+       "t": "OKE",
+       "co": "Oneok",
+       "q": "Q1 '25",
+       "sp": "Sheridan C Swords",
+       "text": "In the Permian Basin, we expect natural gas processing volumes to average approximately 1."
+      },
+      {
+       "t": "FANG",
+       "co": "Diamondback Energy",
+       "q": "Q1 '25",
+       "sp": "Kaes Van T Hof",
+       "text": "And I think it could be exciting for the Permian and exciting for Diamondback shareholders."
+      },
+      {
+       "t": "TRGP",
+       "co": "Targa Resources",
+       "q": "Q1 '26",
+       "sp": "Jennifer Kneale",
+       "text": "Maybe you see a little bit more this time with shut-ins that we have heard about in the Permian on other systems."
+      }
+     ]
+    },
+    {
+     "term": "barrels",
+     "n": 20,
+     "companies": 11,
+     "lift": 430.8,
+     "examples": [
+      {
+       "t": "VLO",
+       "co": "Valero Energy",
+       "q": "Q4 '25",
+       "sp": "Lane Riggs",
+       "text": "It is barrels do get committed and move west assuming those projects go through."
+      },
+      {
+       "t": "MPC",
+       "co": "Marathon Petroleum",
+       "q": "Q1 '25",
+       "sp": "Maryann T Mannen",
+       "text": "And then there's probably about 800,000 barrels a day that we think will be coming offline."
+      },
+      {
+       "t": "OKE",
+       "co": "Oneok",
+       "q": "Q1 '26",
+       "sp": "Sheridan C Swords",
+       "text": "We still have right now roughly around 300,000 barrels a day on our West Texas NGL pipeline."
+      }
+     ]
+    },
+    {
+     "term": "wells",
+     "n": 27,
+     "companies": 10,
+     "lift": 193.8,
+     "examples": [
+      {
+       "t": "DVN",
+       "co": "Devon",
+       "q": "Q1 '26",
+       "sp": "Clay M Gaspar",
+       "text": "I might turn to John and ask him his thoughts on the balance of new wells."
+      },
+      {
+       "t": "FANG",
+       "co": "Diamondback Energy",
+       "q": "Q1 '25",
+       "sp": "Kaes Van T Hof",
+       "text": "We're trying some things that might get us closer to 110, 120 wells per year."
+      },
+      {
+       "t": "COP",
+       "co": "ConocoPhillips",
+       "q": "Q3 '26",
+       "sp": "Kirk L. Johnson",
+       "text": "We have plans to drill roughly the same number of wells\u2014another four wells\u2014and do a bit more seismic."
+      }
+     ]
+    },
+    {
+     "term": "rigs",
+     "n": 17,
+     "companies": 8,
+     "lift": 366.2,
+     "examples": [
+      {
+       "t": "HAL",
+       "co": "Halliburton",
+       "q": "Q1 '25",
+       "sp": "Jeff Miller",
+       "text": "What we see are rigs that move from market-to-market, which is not too unusual."
+      },
+      {
+       "t": "FANG",
+       "co": "Diamondback",
+       "q": "Q2 '26",
+       "sp": "Kaes Van T Hof",
+       "text": "I think it probably makes sense that those rigs just focus on that type of development."
+      },
+      {
+       "t": "APA",
+       "co": "Apa",
+       "q": "Q1 '25",
+       "sp": "John J Christmann",
+       "text": "So we'll probably maintain the 12 rigs but we could run two to three rigs on the gas program."
+      }
+     ]
+    },
+    {
+     "term": "midstream",
+     "n": 21,
+     "companies": 7,
+     "lift": 226.2,
+     "examples": [
+      {
+       "t": "MPC",
+       "co": "Marathon Petroleum",
+       "q": "Q1 '25",
+       "sp": "Maryann T Mannen",
+       "text": "Over the last four years, on average, we have grown our midstream segment-adjusted EBITDA by almost 7% per year."
+      },
+      {
+       "t": "OXY",
+       "co": "Occidental Petroleum",
+       "q": "Q1 '25",
+       "sp": "Vicki A Hollub",
+       "text": "Our midstream team also successfully revised key domestic crude transportation contracts to further enhance future cash flows."
+      },
+      {
+       "t": "PSX",
+       "co": "Phillips 66",
+       "q": "Q1 '25",
+       "sp": "Mark Lashier",
+       "text": "We're growing the Midstream business to $4 billion of stable mid-cycle EBITDA with the anticipated close of EPIC later this year."
+      }
+     ]
+    },
+    {
+     "term": "drilling",
+     "n": 18,
+     "companies": 10,
+     "lift": 193.8,
+     "examples": [
+      {
+       "t": "DVN",
+       "co": "Devon Energy",
+       "q": "Q1 '25",
+       "sp": "Clay M Gaspar",
+       "text": "This is nearly a decade of drilling inventory at the current pace."
+      },
+      {
+       "t": "FANG",
+       "co": "Diamondback Energy",
+       "q": "Q3 '26",
+       "sp": "Kaes Van'T Hof",
+       "text": "So, I think we're probably still a long way from drilling for gas specifically."
+      },
+      {
+       "t": "EOG",
+       "co": "Eog Resources",
+       "q": "Q1 '25",
+       "sp": "Ezra Y Yacob",
+       "text": "And since we'll be focusing for the next few years really in drilling in the volatile oil window, that's where the focus of the leasing."
+      }
+     ]
+    },
+    {
+     "term": "bcf",
+     "n": 12,
+     "companies": 5,
+     "lift": 258.5,
+     "examples": [
+      {
+       "t": "EQT",
+       "co": "Eqt",
+       "q": "Q1 '26",
+       "sp": "Toby Rice",
+       "text": "But we believe that we have a productive capacity of about 12.5 Bcf a day."
+      },
+      {
+       "t": "OKE",
+       "co": "Oneok",
+       "q": "Q1 '25",
+       "sp": "Sheridan C Swords",
+       "text": "There's only about three -- somewhere between 3 Bcf and 6 Bcf demand that we think will come into play."
+      },
+      {
+       "t": "EOG",
+       "co": "Eog",
+       "q": "Q2 '26",
+       "sp": "Jeffrey R Leitzell",
+       "text": "On the international side, we have great exposure with our LNG agreements, as we have talked about, getting close to 1 Bcf a day."
+      }
+     ]
+    },
+    {
+     "term": "gulf coast",
+     "n": 16,
+     "companies": 10,
+     "lift": 86.2,
+     "examples": [
+      {
+       "t": "MPC",
+       "co": "Marathon Petroleum",
+       "q": "Q3 '26",
+       "sp": "Maryann T. Mannen",
+       "text": "So maybe let me start with capital allocation to the Gulf Coast."
+      },
+      {
+       "t": "OKE",
+       "co": "ONEOK",
+       "q": "Q3 '26",
+       "sp": "Sheridan C. Swords",
+       "text": "We could see some optimization opportunities or opportunities to increase our capacity between the Gulf Coast and the Mid-Continent."
+      },
+      {
+       "t": "OXY",
+       "co": "Occidental Petroleum",
+       "q": "Q1 '25",
+       "sp": "Sunil Mathew",
+       "text": "And on the gas marketing side, with the additional takeaway capacity now coming online from Permian, we're assuming lower differentials between Permian and Gulf Coast."
+      }
+     ]
+    },
+    {
+     "term": "exploration",
+     "n": 20,
+     "companies": 7,
+     "lift": 86.2,
+     "examples": [
+      {
+       "t": "CVX",
+       "co": "Chevron Corporation",
+       "q": "Q3 '26",
+       "sp": "Eimear Bonner",
+       "text": "Maybe Shale & Tight is the one to mention before I hand over to Mark to cover exploration."
+      },
+      {
+       "t": "SLB",
+       "co": "Schlumberger",
+       "q": "Q3 '26",
+       "sp": "Olivier Le Peuch",
+       "text": "Directionally, I believe, as we commented earlier, exploration will be very visible in Africa and the Americas."
+      },
+      {
+       "t": "APA",
+       "co": "Apa",
+       "q": "Q2 '26",
+       "sp": "John J Christmann",
+       "text": "We are in the process of assuming operations, and you will see us come back with an exploration well and an appraisal well."
+      }
+     ]
+    },
+    {
+     "term": "lng",
+     "n": 28,
+     "companies": 8,
+     "lift": 54.8,
+     "examples": [
+      {
+       "t": "COP",
+       "co": "Conocophillips",
+       "q": "Q1 '25",
+       "sp": "Andy O Brien",
+       "text": "What we look at sort of the situation with Europe, heavily dependent on LNG."
+      },
+      {
+       "t": "APA",
+       "co": "Apa",
+       "q": "Q2 '26",
+       "sp": "John J Christmann",
+       "text": "The beauty of today is we have commodity exposure to WTI, Brent, LNG, and Waha basis."
+      },
+      {
+       "t": "EOG",
+       "co": "EOG Resources",
+       "q": "Q3 '26",
+       "sp": "Jeffrey Hibbert",
+       "text": "As you saw, our LNG exposure and our gas realizations this quarter came out right at $3."
+      }
+     ]
+    },
+    {
+     "term": "crude",
+     "n": 23,
+     "companies": 9,
+     "lift": 61.9,
+     "examples": [
+      {
+       "t": "TRGP",
+       "co": "Targa Resources",
+       "q": "Q1 '26",
+       "sp": "William A Byers",
+       "text": "It would suggest if crude is growing X, gas is going to grow 4% higher than crude."
+      },
+      {
+       "t": "VLO",
+       "co": "Valero Energy",
+       "q": "Q3 '26",
+       "sp": "Gary K. Simmons",
+       "text": "If for some reason crude runs up, I do think that it could cause some compression of refinery cracks."
+      },
+      {
+       "t": "PSX",
+       "co": "Phillips 66",
+       "q": "Q2 '26",
+       "sp": "Kevin J Mitchell",
+       "text": "While markets still fluctuate, we have been in a $90 to $110 per barrel band on crude over that period."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2014Q2",
+     "z": -0.15,
+     "eps": 6.39,
+     "n": 20
+    },
+    {
+     "q": "2014Q3",
+     "z": 0.43,
+     "eps": 3.07,
+     "n": 20
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.49,
+     "eps": -1.87,
+     "n": 20
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.51,
+     "eps": -13.49,
+     "n": 20
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.28,
+     "eps": -15.33,
+     "n": 19
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.17,
+     "eps": -23.3,
+     "n": 19
+    },
+    {
+     "q": "2015Q4",
+     "z": 0.06,
+     "eps": -28.25,
+     "n": 19
+    },
+    {
+     "q": "2016Q1",
+     "z": -0.08,
+     "eps": -23.72,
+     "n": 19
+    },
+    {
+     "q": "2016Q2",
+     "z": 0.11,
+     "eps": -23.31,
+     "n": 18
+    },
+    {
+     "q": "2016Q3",
+     "z": 0.07,
+     "eps": -25.27,
+     "n": 19
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.06,
+     "eps": -32.28,
+     "n": 19
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.34,
+     "eps": 30.49,
+     "n": 19
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.29,
+     "eps": 42.1,
+     "n": 20
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.34,
+     "eps": 25.27,
+     "n": 18
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.32,
+     "eps": 37.37,
+     "n": 20
+    },
+    {
+     "q": "2018Q1",
+     "z": -0.57,
+     "eps": 31.15,
+     "n": 18
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.16,
+     "eps": 31.97,
+     "n": 18
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.24,
+     "eps": 19.7,
+     "n": 20
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.55,
+     "eps": 21.48,
+     "n": 20
+    },
+    {
+     "q": "2019Q1",
+     "z": -0.23,
+     "eps": -1.33,
+     "n": 20
+    },
+    {
+     "q": "2019Q2",
+     "z": 0.05,
+     "eps": -0.15,
+     "n": 20
+    },
+    {
+     "q": "2019Q3",
+     "z": 0.09,
+     "eps": -12.29,
+     "n": 20
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.06,
+     "eps": -16.8,
+     "n": 19
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.02,
+     "eps": -14.05,
+     "n": 20
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.97,
+     "eps": -43.98,
+     "n": 20
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.45,
+     "eps": -32.52,
+     "n": 20
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.05,
+     "eps": -31.19,
+     "n": 20
+    },
+    {
+     "q": "2021Q1",
+     "z": -0.08,
+     "eps": 41.87,
+     "n": 20
+    },
+    {
+     "q": "2021Q2",
+     "z": 0.05,
+     "eps": 61.26,
+     "n": 20
+    },
+    {
+     "q": "2021Q3",
+     "z": -0.05,
+     "eps": 59.29,
+     "n": 20
+    },
+    {
+     "q": "2021Q4",
+     "z": 0.21,
+     "eps": 63.76,
+     "n": 20
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.06,
+     "eps": 27.76,
+     "n": 19
+    },
+    {
+     "q": "2022Q2",
+     "z": 0.01,
+     "eps": 41.42,
+     "n": 19
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.07,
+     "eps": 27.62,
+     "n": 19
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.53,
+     "eps": 16.66,
+     "n": 20
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.32,
+     "eps": -2.18,
+     "n": 19
+    },
+    {
+     "q": "2023Q2",
+     "z": -0.15,
+     "eps": -4.93,
+     "n": 20
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.58,
+     "eps": -3.48,
+     "n": 20
+    },
+    {
+     "q": "2023Q4",
+     "z": -0.36,
+     "eps": -3.79,
+     "n": 19
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.06,
+     "eps": -3.55,
+     "n": 19
+    },
+    {
+     "q": "2024Q2",
+     "z": -0.33,
+     "eps": -0.25,
+     "n": 19
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.08,
+     "eps": -5.31,
+     "n": 21
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.08,
+     "eps": -9.85,
+     "n": 21
+    },
+    {
+     "q": "2025Q1",
+     "z": -0.56,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2025Q3",
+     "z": -0.19,
+     "eps": null,
+     "n": 9
+    },
+    {
+     "q": "2025Q4",
+     "z": 0.19,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2026Q1",
+     "z": 0.1,
+     "eps": null,
+     "n": 14
+    },
+    {
+     "q": "2026Q2",
+     "z": 0.06,
+     "eps": null,
+     "n": 18
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.81,
+     "eps": null,
+     "n": 19
+    }
+   ]
+  },
+  {
+   "name": "Financials",
+   "calls": 2703,
+   "companies": 67,
+   "epsHeavy": 1.54,
+   "epsCalm": 3.26,
+   "retHeavy": 1.43,
+   "retCalm": -0.11,
+   "medianDensity": 0.99,
+   "hedgedSentences": 6822,
+   "topics": [
+    {
+     "term": "reinsurance",
+     "n": 54,
+     "companies": 14,
+     "lift": 272.7,
+     "examples": [
+      {
+       "t": "PRU",
+       "co": "Prudential",
+       "q": "Q4 '25",
+       "sp": "Andrew Francis Sullivan",
+       "text": "Much of that will seek pension risk transfer and reinsurance."
+      },
+      {
+       "t": "CINF",
+       "co": "Cincinnati Financial",
+       "q": "Q1 '25",
+       "sp": "Steve Spray",
+       "text": "Maybe I'll start with just the reinsurance market to your question, Mike."
+      },
+      {
+       "t": "HIG",
+       "co": "Hartford (The)",
+       "q": "Q1 '25",
+       "sp": "Beth Costello",
+       "text": "So again, maybe to put it in context as you asked to our reinsurance program."
+      }
+     ]
+    },
+    {
+     "term": "deposits",
+     "n": 60,
+     "companies": 19,
+     "lift": 75.7,
+     "examples": [
+      {
+       "t": "HBAN",
+       "co": "Huntington",
+       "q": "Q2 '26",
+       "sp": "Zachary Wasserman",
+       "text": "Brant, maybe might tap on to that in terms of what we're seeing in deposits."
+      },
+      {
+       "t": "STT",
+       "co": "State Street",
+       "q": "Q2 '25",
+       "sp": "Mark Keating",
+       "text": "I mentioned that $240 is probably a better range for you to think about our client deposits."
+      },
+      {
+       "t": "MTB",
+       "co": "M&T Bank",
+       "q": "Q1 '25",
+       "sp": "Daryl Bible",
+       "text": "We still believe that we will have good repricing going down in our nonmaturity deposits successfully."
+      }
+     ]
+    },
+    {
+     "term": "fixed income",
+     "n": 26,
+     "companies": 13,
+     "lift": 131.3,
+     "examples": [
+      {
+       "t": "KKR",
+       "co": "KKR",
+       "q": "Q3 '26",
+       "sp": "Craig Larson",
+       "text": "Now to your question, we do get asked a lot about GA's exposure to private-originated fixed income."
+      },
+      {
+       "t": "MS",
+       "co": "Morgan Stanley",
+       "q": "Q3 '26",
+       "sp": "Ted Pick",
+       "text": "As you may recall, there was a time when fixed income was an Achilles heel of the Morgan Stanley Investment Bank, dating back 15 years."
+      },
+      {
+       "t": "BX",
+       "co": "Blackstone",
+       "q": "Q3 '25",
+       "sp": "Jonathan Gray",
+       "text": "How meaningful of an allocation could this be within the target date vehicle, not just for alts, but also considering fixed income replacement and other types."
+      }
+     ]
+    },
+    {
+     "term": "private credit",
+     "n": 30,
+     "companies": 17,
+     "lift": 75.7,
+     "examples": [
+      {
+       "t": "IVZ",
+       "co": "Invesco",
+       "q": "Q1 '25",
+       "sp": "Allison Dukes",
+       "text": "It is, we have some depth of private credit capabilities, but probably not the full suite we would like to have."
+      },
+      {
+       "t": "BEN",
+       "co": "Franklin",
+       "q": "Q2 '26",
+       "sp": "Jenny Johnson",
+       "text": "It's unclear whether it's going to be part of the real estate portfolio allocation or the private credit allocation."
+      },
+      {
+       "t": "JPM",
+       "co": "Jpmorgan",
+       "q": "Q2 '26",
+       "sp": "James Dimon",
+       "text": "But depending on how concerned they are, they going to raise their spreads and what they're charging for private credit."
+      }
+     ]
+    },
+    {
+     "term": "nii",
+     "n": 35,
+     "companies": 14,
+     "lift": 88.4,
+     "examples": [
+      {
+       "t": "USB",
+       "co": "Us Bancorp",
+       "q": "Q2 '26",
+       "sp": "Gunjan Kedia",
+       "text": "So we are staying with the 4% to 6% on NII given that uncertainty."
+      },
+      {
+       "t": "BK",
+       "co": "Bny Mellon",
+       "q": "Q1 '26",
+       "sp": "Robin Vince",
+       "text": "But we recognize that it could come a little bit more or less with NII."
+      },
+      {
+       "t": "BAC",
+       "co": "Bofa",
+       "q": "Q1 '26",
+       "sp": "Alastair Borthwick",
+       "text": "So embedded in our NII assumption is loan growth in the mid-single digits Matt."
+      }
+     ]
+    },
+    {
+     "term": "casualty",
+     "n": 32,
+     "companies": 10,
+     "lift": 80.8,
+     "examples": [
+      {
+       "t": "BRO",
+       "co": "Brown Brown",
+       "q": "Q2 '26",
+       "sp": "R Watts",
+       "text": "But it seems nobody talks about casualty continues to just keep going up, though."
+      },
+      {
+       "t": "WRB",
+       "co": "W R Berkley",
+       "q": "Q1 '26",
+       "sp": "W Berkley",
+       "text": "And casualty would appear to be one of them or a liability, including the professional."
+      },
+      {
+       "t": "AJG",
+       "co": "Arthur J. Gallagher & Co.",
+       "q": "Q1 '25",
+       "sp": "Doug Howell",
+       "text": "Yes, I think that estimate is not assuming that there's tailwinds produced by the fires or the casualty strengthening."
+      }
+     ]
+    },
+    {
+     "term": "banking",
+     "n": 43,
+     "companies": 22,
+     "lift": 54.3,
+     "examples": [
+      {
+       "t": "PNC",
+       "co": "Pnc",
+       "q": "Q3 '25",
+       "sp": "Bill Demchak",
+       "text": "We're probably halfway through now the rollout of a new online banking."
+      },
+      {
+       "t": "FIS",
+       "co": "Fidelity National Information",
+       "q": "Q4 '25",
+       "sp": "James Kehoe",
+       "text": "And I believe we gave the Q4 guide as well for M&A contribution in banking."
+      },
+      {
+       "t": "GS",
+       "co": "Goldman Sachs",
+       "q": "Q1 '26",
+       "sp": "David Solomon",
+       "text": "We've been able to grow global banking markets faster than we might have expected."
+      }
+     ]
+    },
+    {
+     "term": "nim",
+     "n": 21,
+     "companies": 10,
+     "lift": 106.0,
+     "examples": [
+      {
+       "t": "COF",
+       "co": "Capital One",
+       "q": "Q1 '25",
+       "sp": "Andrew Young",
+       "text": "And so that will drive a 15 basis point roughly decrease in NIM."
+      },
+      {
+       "t": "PNC",
+       "co": "Pnc",
+       "q": "Q1 '26",
+       "sp": "Bill Demchak",
+       "text": "You know, we probably have even upside downside on the NIM from here."
+      },
+      {
+       "t": "SCHW",
+       "co": "Charles Schwab Corporation",
+       "q": "Q3 '26",
+       "sp": "Mike Verdeschi",
+       "text": "Maybe just starting with the NIM, and then we'll unpack that cash point."
+      }
+     ]
+    },
+    {
+     "term": "investment portfolio",
+     "n": 17,
+     "companies": 11,
+     "lift": 85.8,
+     "examples": [
+      {
+       "t": "CINF",
+       "co": "Cincinnati Financial",
+       "q": "Q1 '25",
+       "sp": "Mike Sewell",
+       "text": "At the end of the fourth quarter, the total investment portfolio net appreciated value was approximately $6."
+      },
+      {
+       "t": "FITB",
+       "co": "Fifth Third Bancorp",
+       "q": "Q3 '26",
+       "sp": "Bryan D. Preston",
+       "text": "There is no doubt that as the capital rules are finalized, we will be using more HTM as part of our investment portfolio."
+      },
+      {
+       "t": "WRB",
+       "co": "W. R. Berkley Corporation",
+       "q": "Q1 '25",
+       "sp": "Rob Berkley",
+       "text": "Putting that aside as far as other areas of the alternative investment portfolio, I would suggest that one not leap to a conclusion."
+      }
+     ]
+    },
+    {
+     "term": "wealth",
+     "n": 48,
+     "companies": 23,
+     "lift": 34.6,
+     "examples": [
+      {
+       "t": "KKR",
+       "co": "Kkr",
+       "q": "Q1 '26",
+       "sp": "I Ll Craig Larson",
+       "text": "Again, given all of the volatility, that feels to us like a pretty good outcome on the wealth front."
+      },
+      {
+       "t": "BK",
+       "co": "Bny Mellon",
+       "q": "Q1 '26",
+       "sp": "Dermot Mcdonogh",
+       "text": "But in Investment and Wealth Management, where we've guided 25% and we finished last year at roughly 17%."
+      },
+      {
+       "t": "BX",
+       "co": "Blackstone",
+       "q": "Q1 '26",
+       "sp": "Jonathan Gray",
+       "text": "Yes, there may be a little less demand for these at the margin because of lower rates in the wealth channel."
+      }
+     ]
+    },
+    {
+     "term": "lending",
+     "n": 37,
+     "companies": 18,
+     "lift": 37.4,
+     "examples": [
+      {
+       "t": "MCO",
+       "co": "Moodys",
+       "q": "Q3 '25",
+       "sp": "Rob Fauber",
+       "text": "I think I said if I said lending, I might have said learning."
+      },
+      {
+       "t": "MS",
+       "co": "Morgan Stanley",
+       "q": "Q2 '26",
+       "sp": "Sharon Yeshaya",
+       "text": "So what type \u2014 what kinds of things might exist on the lending side for on-chain advice?"
+      },
+      {
+       "t": "SCHW",
+       "co": "Schwab",
+       "q": "Q1 '26",
+       "sp": "Richard Wurster",
+       "text": "I think there's still tremendous upside on our lending business, both with existing products and one we may consider in the future."
+      }
+     ]
+    },
+    {
+     "term": "loan",
+     "n": 87,
+     "companies": 20,
+     "lift": 18.3,
+     "examples": [
+      {
+       "t": "FITB",
+       "co": "Fifth Third Bancorp",
+       "q": "Q1 '25",
+       "sp": "Bryan Preston",
+       "text": "Beyond that, it's really going to be dependent on loan growth."
+      },
+      {
+       "t": "BAC",
+       "co": "Bofa",
+       "q": "Q1 '26",
+       "sp": "Alastair Borthwick",
+       "text": "So embedded in our NII assumption is loan growth in the mid-single digits Matt."
+      },
+      {
+       "t": "CFG",
+       "co": "Citizens",
+       "q": "Q3 '25",
+       "sp": "Bruce Van Saun",
+       "text": "That was probably about 75% of our loan growth in quarter with about 25% coming from C&I."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2014Q2",
+     "z": -0.04,
+     "eps": 1.48,
+     "n": 61
+    },
+    {
+     "q": "2014Q3",
+     "z": -0.13,
+     "eps": 0.94,
+     "n": 64
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.33,
+     "eps": 0.97,
+     "n": 65
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.21,
+     "eps": 2.99,
+     "n": 65
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.07,
+     "eps": 2.4,
+     "n": 63
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.19,
+     "eps": 2.73,
+     "n": 66
+    },
+    {
+     "q": "2015Q4",
+     "z": -0.15,
+     "eps": 0.06,
+     "n": 64
+    },
+    {
+     "q": "2016Q1",
+     "z": 0.29,
+     "eps": 0.48,
+     "n": 64
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.03,
+     "eps": 0.9,
+     "n": 65
+    },
+    {
+     "q": "2016Q3",
+     "z": -0.0,
+     "eps": 0.66,
+     "n": 67
+    },
+    {
+     "q": "2016Q4",
+     "z": 0.11,
+     "eps": 2.28,
+     "n": 69
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.19,
+     "eps": 4.95,
+     "n": 66
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.28,
+     "eps": 3.85,
+     "n": 67
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.21,
+     "eps": 3.85,
+     "n": 68
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.47,
+     "eps": 0.12,
+     "n": 67
+    },
+    {
+     "q": "2018Q1",
+     "z": -0.09,
+     "eps": 8.95,
+     "n": 66
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.11,
+     "eps": 6.63,
+     "n": 67
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.37,
+     "eps": 6.11,
+     "n": 68
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.0,
+     "eps": 3.9,
+     "n": 68
+    },
+    {
+     "q": "2019Q1",
+     "z": 0.11,
+     "eps": 0.43,
+     "n": 67
+    },
+    {
+     "q": "2019Q2",
+     "z": -0.12,
+     "eps": 3.58,
+     "n": 68
+    },
+    {
+     "q": "2019Q3",
+     "z": -0.14,
+     "eps": 3.08,
+     "n": 68
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.17,
+     "eps": 2.25,
+     "n": 68
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.29,
+     "eps": 0.78,
+     "n": 67
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.96,
+     "eps": -10.2,
+     "n": 66
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.21,
+     "eps": -3.94,
+     "n": 68
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.17,
+     "eps": 1.29,
+     "n": 65
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.06,
+     "eps": 15.05,
+     "n": 66
+    },
+    {
+     "q": "2021Q2",
+     "z": 0.04,
+     "eps": 13.98,
+     "n": 67
+    },
+    {
+     "q": "2021Q3",
+     "z": -0.24,
+     "eps": 14.01,
+     "n": 67
+    },
+    {
+     "q": "2021Q4",
+     "z": -0.31,
+     "eps": 9.88,
+     "n": 67
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.04,
+     "eps": 2.34,
+     "n": 66
+    },
+    {
+     "q": "2022Q2",
+     "z": 0.23,
+     "eps": 0.47,
+     "n": 68
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.15,
+     "eps": -1.48,
+     "n": 69
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.17,
+     "eps": -4.21,
+     "n": 68
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.08,
+     "eps": 1.94,
+     "n": 68
+    },
+    {
+     "q": "2023Q2",
+     "z": 0.19,
+     "eps": 0.19,
+     "n": 69
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.14,
+     "eps": 0.2,
+     "n": 67
+    },
+    {
+     "q": "2023Q4",
+     "z": 0.13,
+     "eps": 1.56,
+     "n": 69
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.0,
+     "eps": 4.91,
+     "n": 68
+    },
+    {
+     "q": "2024Q2",
+     "z": -0.12,
+     "eps": 3.94,
+     "n": 67
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.04,
+     "eps": 3.81,
+     "n": 67
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.15,
+     "eps": 3.67,
+     "n": 69
+    },
+    {
+     "q": "2025Q1",
+     "z": 0.03,
+     "eps": null,
+     "n": 39
+    },
+    {
+     "q": "2025Q3",
+     "z": -0.34,
+     "eps": null,
+     "n": 32
+    },
+    {
+     "q": "2025Q4",
+     "z": -0.25,
+     "eps": null,
+     "n": 12
+    },
+    {
+     "q": "2026Q1",
+     "z": -0.11,
+     "eps": null,
+     "n": 45
+    },
+    {
+     "q": "2026Q2",
+     "z": 0.19,
+     "eps": null,
+     "n": 57
+    },
+    {
+     "q": "2026Q3",
+     "z": -1.14,
+     "eps": null,
+     "n": 11
+    },
+    {
+     "q": "2026Q4",
+     "z": -1.08,
+     "eps": null,
+     "n": 63
+    }
+   ]
+  },
+  {
+   "name": "Health Care",
+   "calls": 2395,
+   "companies": 58,
+   "epsHeavy": 4.2,
+   "epsCalm": 3.63,
+   "retHeavy": -1.48,
+   "retCalm": -0.39,
+   "medianDensity": 0.95,
+   "hedgedSentences": 5435,
+   "topics": [
+    {
+     "term": "patients",
+     "n": 230,
+     "companies": 36,
+     "lift": 379.1,
+     "examples": [
+      {
+       "t": "AMGN",
+       "co": "Amgen",
+       "q": "Q1 '25",
+       "sp": "Murdo Gordon",
+       "text": "IMDELLTRA has treated approximately 2,000 patients since launch."
+      },
+      {
+       "t": "ABBV",
+       "co": "Abbvie",
+       "q": "Q1 '26",
+       "sp": "Roopal Thakkar",
+       "text": "And that almost led to a remission-like state in the majority of patients."
+      },
+      {
+       "t": "ALGN",
+       "co": "Align",
+       "q": "Q2 '26",
+       "sp": "John Morici",
+       "text": "And in success, when doctors start to see the benefits of it, their clinical confidence that they can treat patients even on complicated cases with no refinements or maybe one refinement, then they continue to do more and more."
+      }
+     ]
+    },
+    {
+     "term": "clinical",
+     "n": 74,
+     "companies": 34,
+     "lift": 243.9,
+     "examples": [
+      {
+       "t": "CRL",
+       "co": "Charles River",
+       "q": "Q2 '26",
+       "sp": "Birgit Girshick",
+       "text": "So you might see more of in-sourcing in the really early or even in the clinical trials."
+      },
+      {
+       "t": "ABBV",
+       "co": "Abbvie",
+       "q": "Q2 '26",
+       "sp": "Roopal Thakkar",
+       "text": "And also, you could have clinical scenarios that may necessitate switching therapies prior to full washout."
+      },
+      {
+       "t": "ABT",
+       "co": "Abbott",
+       "q": "Q3 '25",
+       "sp": "Robert Ford",
+       "text": "So we've done a lot of clinical work, approximately five different trials to be able to support its submission."
+      }
+     ]
+    },
+    {
+     "term": "therapy",
+     "n": 41,
+     "companies": 19,
+     "lift": 270.3,
+     "examples": [
+      {
+       "t": "LLY",
+       "co": "Eli Lilly",
+       "q": "Q1 '26",
+       "sp": "David Ricks",
+       "text": "Probably benefit most, at least in the short term, from GLP-1 therapy."
+      },
+      {
+       "t": "INCY",
+       "co": "Incyte",
+       "q": "Q4 '25",
+       "sp": "Bill William Meury",
+       "text": "ET mCALR patients, roughly half of them are resistant or intolerant to therapy."
+      },
+      {
+       "t": "DHR",
+       "co": "Danaher",
+       "q": "Q3 '25",
+       "sp": "Rainer Blair",
+       "text": "So AAV-based gene therapy, as you were just suggesting, is really in the early innings, Puneet."
+      }
+     ]
+    },
+    {
+     "term": "disease",
+     "n": 51,
+     "companies": 18,
+     "lift": 84.1,
+     "examples": [
+      {
+       "t": "AMGN",
+       "co": "Amgen",
+       "q": "Q1 '25",
+       "sp": "Murdo Gordon",
+       "text": "There are roughly 100,000 patients suffering from thyroid eye disease in the U."
+      },
+      {
+       "t": "LLY",
+       "co": "Eli Lilly",
+       "q": "Q4 '25",
+       "sp": "Daniel M Skovronsky",
+       "text": "Indications that could be inclusive of Alzheimer's disease, although we haven't laid out any plans there yet."
+      },
+      {
+       "t": "DGX",
+       "co": "Quest",
+       "q": "Q1 '26",
+       "sp": "James Davis",
+       "text": "Those include the AB 42/40, several p-tau markers, as well as our algorithms that assess the likelihood of disease."
+      }
+     ]
+    },
+    {
+     "term": "trial",
+     "n": 45,
+     "companies": 16,
+     "lift": 74.2,
+     "examples": [
+      {
+       "t": "MRNA",
+       "co": "Moderna",
+       "q": "Q1 '26",
+       "sp": "Stephen Hoge",
+       "text": "It is an event-driven trial, and so it depends upon the accrual of those events."
+      },
+      {
+       "t": "MRK",
+       "co": "Merck",
+       "q": "Q1 '25",
+       "sp": "Dean Y Li",
+       "text": "And I also believe it's the first PAH trial ever stopped early for overwhelming efficacy."
+      },
+      {
+       "t": "ABT",
+       "co": "Abbott",
+       "q": "Q3 '25",
+       "sp": "Robert Ford",
+       "text": "Competitor has been investing in a trial that could potentially expand the market, so are we."
+      }
+     ]
+    },
+    {
+     "term": "enrollment",
+     "n": 23,
+     "companies": 10,
+     "lift": 151.6,
+     "examples": [
+      {
+       "t": "CNC",
+       "co": "Centene",
+       "q": "Q1 '25",
+       "sp": "Sarah M London",
+       "text": "According to CMS, enrollment across the ACA market grew roughly 13%."
+      },
+      {
+       "t": "LH",
+       "co": "Labcorp",
+       "q": "Q1 '26",
+       "sp": "Julia A Wang",
+       "text": "It is also worth noting that the reporting enrollment this year has been slightly better than anticipated."
+      },
+      {
+       "t": "DVA",
+       "co": "Davita",
+       "q": "Q4 '25",
+       "sp": "Javier Rodriguez",
+       "text": "On the other hand, you do have different enrollment, and you're seeing a lot of payers talk about their volatility in their enrollment."
+      }
+     ]
+    },
+    {
+     "term": "treatment",
+     "n": 46,
+     "companies": 17,
+     "lift": 50.5,
+     "examples": [
+      {
+       "t": "GILD",
+       "co": "Gilead Sciences",
+       "q": "Q1 '25",
+       "sp": "Dietmar Berger",
+       "text": "Lenacapavir's unique profile could similarly transform HIV treatment."
+      },
+      {
+       "t": "DVA",
+       "co": "Davita",
+       "q": "Q4 '25",
+       "sp": "Joel Ackerman",
+       "text": "And on treatment volume, it would be growth of somewhere around 20 or 30 bps."
+      },
+      {
+       "t": "INCY",
+       "co": "Incyte",
+       "q": "Q2 '26",
+       "sp": "William Meury",
+       "text": "So I believe that a systemic option like povorcitinib is going to have a place in the treatment paradigm for HS."
+      }
+     ]
+    },
+    {
+     "term": "efficacy",
+     "n": 48,
+     "companies": 12,
+     "lift": 45.2,
+     "examples": [
+      {
+       "t": "ABBV",
+       "co": "Abbvie",
+       "q": "Q2 '26",
+       "sp": "Roopal Thakkar",
+       "text": "So there's a potential that the efficacy could go even higher."
+      },
+      {
+       "t": "MRNA",
+       "co": "Moderna",
+       "q": "Q1 '25",
+       "sp": "Stephen Hoge",
+       "text": "Demonstration of efficacy for the flu component may ultimately be required for approval."
+      },
+      {
+       "t": "MRK",
+       "co": "Merck",
+       "q": "Q1 '25",
+       "sp": "Dean Y Li",
+       "text": "And I also believe it's the first PAH trial ever stopped early for overwhelming efficacy."
+      }
+     ]
+    },
+    {
+     "term": "medicaid",
+     "n": 35,
+     "companies": 10,
+     "lift": 57.7,
+     "examples": [
+      {
+       "t": "DGX",
+       "co": "Quest",
+       "q": "Q3 '25",
+       "sp": "Sam Samad",
+       "text": "For the Medicaid impact, we don't believe there's a material impact."
+      },
+      {
+       "t": "ELV",
+       "co": "Elevance Health",
+       "q": "Q1 '25",
+       "sp": "Mark Kaye",
+       "text": "Maybe let me start with the fourth quarter Medicaid trend in a little bit more detail."
+      },
+      {
+       "t": "HCA",
+       "co": "Hca",
+       "q": "Q3 '25",
+       "sp": "Mike Marks",
+       "text": "And still, almost entirely driven by Medicaid and self-pay and a bit of a drop in lower acuity cases."
+      }
+     ]
+    },
+    {
+     "term": "medicines",
+     "n": 19,
+     "companies": 10,
+     "lift": 125.3,
+     "examples": [
+      {
+       "t": "LLY",
+       "co": "Eli Lilly",
+       "q": "Q4 '25",
+       "sp": "David A Ricks",
+       "text": "And probably both weight loss and clinical value will be quite different between these medicines."
+      },
+      {
+       "t": "MRNA",
+       "co": "Moderna",
+       "q": "Q1 '25",
+       "sp": "Stephane V Bancel",
+       "text": "We will continue to focus on delivering the greatest possible impact to people through mRNA medicines."
+      },
+      {
+       "t": "VRTX",
+       "co": "Vertex Pharmaceuticals",
+       "q": "Q1 '25",
+       "sp": "Reshma Kewalramani",
+       "text": "But based on the approved medicines, I think you could look at a range from 3% to 14% as what would be important."
+      }
+     ]
+    },
+    {
+     "term": "cardiovascular",
+     "n": 25,
+     "companies": 8,
+     "lift": 82.4,
+     "examples": [
+      {
+       "t": "AMGN",
+       "co": "Amgen",
+       "q": "Q2 '26",
+       "sp": "Murdo Gordon",
+       "text": "They have recommended that everyone who is at risk of cardiovascular disease be tested."
+      },
+      {
+       "t": "ABT",
+       "co": "Abbott",
+       "q": "Q3 '25",
+       "sp": "Robert Ford",
+       "text": "These are great drugs that offer a lot of cardiovascular benefits, but they come with a DKA risk."
+      },
+      {
+       "t": "REGN",
+       "co": "Regeneron",
+       "q": "Q1 '26",
+       "sp": "George Yancopoulos",
+       "text": "Because we understand that so many people who suffer from obesity also suffer from cardiovascular risk."
+      }
+     ]
+    },
+    {
+     "term": "study",
+     "n": 64,
+     "companies": 19,
+     "lift": 30.1,
+     "examples": [
+      {
+       "t": "INCY",
+       "co": "Incyte",
+       "q": "Q1 '26",
+       "sp": "Pablo Cagnoni",
+       "text": "Now we are conducting a well-designed randomized phase two study."
+      },
+      {
+       "t": "MRNA",
+       "co": "Moderna",
+       "q": "Q4 '25",
+       "sp": "Stephen Hoge",
+       "text": "As you may remember, mRNA-1283 had a successful efficacy study in -- that we announced last year."
+      },
+      {
+       "t": "CRL",
+       "co": "Charles River",
+       "q": "Q2 '26",
+       "sp": "Birgit Girshick",
+       "text": "And as you can see, you'll probably see that we already have more and more animals on our safety study."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2014Q1",
+     "z": 0.33,
+     "eps": 2.55,
+     "n": 10
+    },
+    {
+     "q": "2014Q2",
+     "z": 0.18,
+     "eps": 4.6,
+     "n": 57
+    },
+    {
+     "q": "2014Q3",
+     "z": 0.14,
+     "eps": 5.05,
+     "n": 54
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.16,
+     "eps": 2.36,
+     "n": 56
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.51,
+     "eps": 2.79,
+     "n": 57
+    },
+    {
+     "q": "2015Q2",
+     "z": -0.08,
+     "eps": 3.46,
+     "n": 55
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.03,
+     "eps": 1.97,
+     "n": 53
+    },
+    {
+     "q": "2015Q4",
+     "z": 0.03,
+     "eps": 2.46,
+     "n": 54
+    },
+    {
+     "q": "2016Q1",
+     "z": 0.0,
+     "eps": 7.09,
+     "n": 54
+    },
+    {
+     "q": "2016Q2",
+     "z": 0.19,
+     "eps": 2.94,
+     "n": 55
+    },
+    {
+     "q": "2016Q3",
+     "z": -0.03,
+     "eps": 3.93,
+     "n": 55
+    },
+    {
+     "q": "2016Q4",
+     "z": 0.03,
+     "eps": 5.37,
+     "n": 57
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.27,
+     "eps": 1.02,
+     "n": 56
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.16,
+     "eps": 2.51,
+     "n": 58
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.17,
+     "eps": 1.08,
+     "n": 56
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.22,
+     "eps": 2.18,
+     "n": 57
+    },
+    {
+     "q": "2018Q1",
+     "z": -0.3,
+     "eps": 3.71,
+     "n": 58
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.27,
+     "eps": 7.05,
+     "n": 57
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.26,
+     "eps": 8.61,
+     "n": 58
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.23,
+     "eps": 10.01,
+     "n": 58
+    },
+    {
+     "q": "2019Q1",
+     "z": 0.14,
+     "eps": 6.47,
+     "n": 58
+    },
+    {
+     "q": "2019Q2",
+     "z": -0.15,
+     "eps": 4.38,
+     "n": 58
+    },
+    {
+     "q": "2019Q3",
+     "z": -0.27,
+     "eps": 4.1,
+     "n": 59
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.15,
+     "eps": 4.25,
+     "n": 58
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.06,
+     "eps": 4.97,
+     "n": 57
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.49,
+     "eps": -3.4,
+     "n": 58
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.43,
+     "eps": 7.67,
+     "n": 58
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.27,
+     "eps": 7.38,
+     "n": 58
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.28,
+     "eps": 9.13,
+     "n": 58
+    },
+    {
+     "q": "2021Q2",
+     "z": -0.01,
+     "eps": 8.96,
+     "n": 58
+    },
+    {
+     "q": "2021Q3",
+     "z": 0.08,
+     "eps": 7.53,
+     "n": 56
+    },
+    {
+     "q": "2021Q4",
+     "z": 0.06,
+     "eps": 6.33,
+     "n": 58
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.04,
+     "eps": 3.17,
+     "n": 57
+    },
+    {
+     "q": "2022Q2",
+     "z": -0.06,
+     "eps": 1.09,
+     "n": 59
+    },
+    {
+     "q": "2022Q3",
+     "z": -0.03,
+     "eps": -1.49,
+     "n": 58
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.2,
+     "eps": -2.2,
+     "n": 57
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.17,
+     "eps": 2.37,
+     "n": 59
+    },
+    {
+     "q": "2023Q2",
+     "z": -0.08,
+     "eps": 1.15,
+     "n": 57
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.17,
+     "eps": -0.48,
+     "n": 59
+    },
+    {
+     "q": "2023Q4",
+     "z": -0.42,
+     "eps": -2.49,
+     "n": 58
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.08,
+     "eps": 5.1,
+     "n": 59
+    },
+    {
+     "q": "2024Q2",
+     "z": -0.23,
+     "eps": 2.15,
+     "n": 56
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.18,
+     "eps": -0.81,
+     "n": 57
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.15,
+     "eps": 0.87,
+     "n": 56
+    },
+    {
+     "q": "2025Q1",
+     "z": 0.07,
+     "eps": null,
+     "n": 13
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.05,
+     "eps": null,
+     "n": 15
+    },
+    {
+     "q": "2025Q4",
+     "z": 0.09,
+     "eps": null,
+     "n": 22
+    },
+    {
+     "q": "2026Q1",
+     "z": -0.04,
+     "eps": null,
+     "n": 49
+    },
+    {
+     "q": "2026Q2",
+     "z": -0.15,
+     "eps": null,
+     "n": 53
+    },
+    {
+     "q": "2026Q3",
+     "z": -1.01,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2026Q4",
+     "z": -1.19,
+     "eps": null,
+     "n": 51
+    }
+   ]
+  },
+  {
+   "name": "Industrials",
+   "calls": 2975,
+   "companies": 76,
+   "epsHeavy": 1.88,
+   "epsCalm": 3.46,
+   "retHeavy": 0.55,
+   "retCalm": 1.61,
+   "medianDensity": 0.9,
+   "hedgedSentences": 6629,
+   "topics": [
+    {
+     "term": "incrementals",
+     "n": 17,
+     "companies": 12,
+     "lift": 88.8,
+     "examples": [
+      {
+       "t": "CTAS",
+       "co": "Cintas",
+       "q": "Q4 '26",
+       "sp": "Todd Schneider",
+       "text": "Q4 and the year were strong, and incrementals will vary quarter to quarter."
+      },
+      {
+       "t": "DOV",
+       "co": "Dover",
+       "q": "Q3 '25",
+       "sp": "Richard J Tobin",
+       "text": "Maybe just some rough guidance around your what you would expect for total segment incrementals this year?"
+      },
+      {
+       "t": "XYL",
+       "co": "Xylem Inc.",
+       "q": "Q3 '26",
+       "sp": "Andrea Van Der Berg",
+       "text": "Mix will be the biggest driver or variable for our 2027 margin because of the strong incrementals in water."
+      }
+     ]
+    },
+    {
+     "term": "aircraft",
+     "n": 25,
+     "companies": 13,
+     "lift": 26.1,
+     "examples": [
+      {
+       "t": "LUV",
+       "co": "Southwest Airlines",
+       "q": "Q3 '26",
+       "sp": "Tom Doxey",
+       "text": "Maybe first and foremost, I think aircraft sales are a cash story."
+      },
+      {
+       "t": "UAL",
+       "co": "United Airlines Holdings",
+       "q": "Q1 '25",
+       "sp": "Andrew Nocella",
+       "text": "And that's probably still 150 aircraft behind our nearest competitor and as we said over and over again."
+      },
+      {
+       "t": "LHX",
+       "co": "L3Harris",
+       "q": "Q2 '26",
+       "sp": "Christopher E Kubasik",
+       "text": "And airborne aircraft by modifying a commercial plane seems to be the best, quickest way to get that capability."
+      }
+     ]
+    },
+    {
+     "term": "price cost",
+     "n": 15,
+     "companies": 11,
+     "lift": 26.1,
+     "examples": [
+      {
+       "t": "ITW",
+       "co": "Illinois Tool Works",
+       "q": "Q3 '26",
+       "sp": "Michael Larsen",
+       "text": "We are being a little cautious around price/cost, just given how quickly those can move around."
+      },
+      {
+       "t": "DOV",
+       "co": "Dover",
+       "q": "Q3 '25",
+       "sp": "Richard J Tobin",
+       "text": "So we expect some accretion in terms of the margin unless something unknown pops up in terms of price cost."
+      },
+      {
+       "t": "FAST",
+       "co": "Fastenal",
+       "q": "Q4 '25",
+       "sp": "Daniel Florness",
+       "text": "And perhaps you're seeing some of that but we will never be comfortable with price cost being anything but neutral."
+      }
+     ]
+    },
+    {
+     "term": "aerospace",
+     "n": 26,
+     "companies": 9,
+     "lift": 15.1,
+     "examples": [
+      {
+       "t": "ETN",
+       "co": "Eaton",
+       "q": "Q4 '25",
+       "sp": "Paulo Ruiz Sternadt",
+       "text": "And it's almost like the same behavior we have in the aerospace selling."
+      },
+      {
+       "t": "HON",
+       "co": "Honeywell",
+       "q": "Q1 '26",
+       "sp": "Mike Stepniak",
+       "text": "On the short cycle side, probably mid single digits, for BA and, and aerospace."
+      },
+      {
+       "t": "PH",
+       "co": "Parker Hannifin",
+       "q": "Q4 '26",
+       "sp": "Todd Leombruno",
+       "text": "And again, I can't deemphasize enough, 10% of the industrial business has aerospace and defense end market exposure."
+      }
+     ]
+    },
+    {
+     "term": "backlog",
+     "n": 78,
+     "companies": 26,
+     "lift": 6.9,
+     "examples": [
+      {
+       "t": "ETN",
+       "co": "Eaton",
+       "q": "Q4 '25",
+       "sp": "Olivier C Leonetti",
+       "text": "The 12% revenue guide for the year we'd also assume a backlog growth."
+      },
+      {
+       "t": "GNRC",
+       "co": "Generac",
+       "q": "Q1 '26",
+       "sp": "Aaron P Jagdfeld",
+       "text": "And at $400 million of backlog, could you argue that is that 30% of the market."
+      },
+      {
+       "t": "JCI",
+       "co": "Johnson Controls",
+       "q": "Q4 '25",
+       "sp": "Joakim Weidemanis",
+       "text": "We have an ingoing backlog of almost $15 billion going into this year, record backlog."
+      }
+     ]
+    },
+    {
+     "term": "verticals",
+     "n": 24,
+     "companies": 10,
+     "lift": 12.5,
+     "examples": [
+      {
+       "t": "CARR",
+       "co": "Carrier",
+       "q": "Q4 '25",
+       "sp": "David Gitlin",
+       "text": "I would say, overall, the verticals of strength vary by region a bit."
+      },
+      {
+       "t": "TT",
+       "co": "Trane Technologies",
+       "q": "Q1 '25",
+       "sp": "Dave Regnery",
+       "text": "But look, our - we saw a growth in, like I said, at almost all verticals."
+      },
+      {
+       "t": "MMM",
+       "co": "3M",
+       "q": "Q1 '26",
+       "sp": "Bill Brown",
+       "text": "Now probably 80% of what we spend on R&D is aligned to NPI in the priority verticals."
+      }
+     ]
+    },
+    {
+     "term": "truck",
+     "n": 19,
+     "companies": 10,
+     "lift": 11.0,
+     "examples": [
+      {
+       "t": "ODFL",
+       "co": "Old Dominion",
+       "q": "Q4 '25",
+       "sp": "Adam Satterfield",
+       "text": "It was converted to truck as soon as possible in the supply chain."
+      },
+      {
+       "t": "PCAR",
+       "co": "Paccar",
+       "q": "Q3 '26",
+       "sp": "R. Preston Feight",
+       "text": "We are seeing great truck pricing, but there is just that uncertainty there."
+      },
+      {
+       "t": "NSC",
+       "co": "Norfolk Southern Railway",
+       "q": "Q1 '25",
+       "sp": "Mark R George",
+       "text": "So -- and we're hoping that we'll start to see that maybe come up with a stronger truck market."
+      }
+     ]
+    },
+    {
+     "term": "engine",
+     "n": 32,
+     "companies": 14,
+     "lift": 7.3,
+     "examples": [
+      {
+       "t": "HWM",
+       "co": "Howmet",
+       "q": "Q4 '25",
+       "sp": "John Plant",
+       "text": "And similarly, and maybe even a higher area in for those V2500 and the GTF engine."
+      },
+      {
+       "t": "ETN",
+       "co": "Eaton Corporation",
+       "q": "Q1 '25",
+       "sp": "Paulo Ruiz",
+       "text": "And then our Internal Combustion Engine business could benefit on the programs in the long run."
+      },
+      {
+       "t": "CMI",
+       "co": "Cummins",
+       "q": "Q4 '25",
+       "sp": "Timothy W Thein",
+       "text": "On engine margins as you start to neutralize tariffs, even though volumes could still be down sequentially."
+      }
+     ]
+    },
+    {
+     "term": "fleet",
+     "n": 34,
+     "companies": 17,
+     "lift": 6.8,
+     "examples": [
+      {
+       "t": "UBER",
+       "co": "Uber Technologies",
+       "q": "Q1 '25",
+       "sp": "Dara Khosrowshahi",
+       "text": "Our fleet partners will put up some balance sheet risk over a period of time."
+      },
+      {
+       "t": "ODFL",
+       "co": "Old Dominion",
+       "q": "Q1 '26",
+       "sp": "Adam Satterfield",
+       "text": "That would been heavy with our fleet, but probably not at that same type of level."
+      },
+      {
+       "t": "ROL",
+       "co": "Rollins",
+       "q": "Q1 '25",
+       "sp": "Kenneth D Krause",
+       "text": "We -- I mentioned earlier, the one area that we see outsized inflation maybe is in the fleet area."
+      }
+     ]
+    },
+    {
+     "term": "orders",
+     "n": 59,
+     "companies": 26,
+     "lift": 4.7,
+     "examples": [
+      {
+       "t": "DOV",
+       "co": "Dover",
+       "q": "Q1 '26",
+       "sp": "Richard J Tobin",
+       "text": "If I look at the velocity of orders coming in, you could roll forward and see."
+      },
+      {
+       "t": "AOS",
+       "co": "A. O. Smith",
+       "q": "Q1 '25",
+       "sp": "Chuck Lauber",
+       "text": "So as our customers are probably in a better, normal position, they did increase orders."
+      },
+      {
+       "t": "EMR",
+       "co": "Emerson",
+       "q": "Q2 '26",
+       "sp": "Surendralal Karsanbhai",
+       "text": "Maybe just a little more color on the near-term demand environment and orders moving forward."
+      }
+     ]
+    },
+    {
+     "term": "water",
+     "n": 32,
+     "companies": 11,
+     "lift": 5.4,
+     "examples": [
+      {
+       "t": "AOS",
+       "co": "A O Smith",
+       "q": "Q2 '26",
+       "sp": "Stephen M Shafer",
+       "text": "The water treatment business is just over $250 million, roughly."
+      },
+      {
+       "t": "J",
+       "co": "Jacobs",
+       "q": "Q1 '26",
+       "sp": "Bob Pragada",
+       "text": "I'd say that gestation period of the work probably is going faster within water."
+      },
+      {
+       "t": "PNR",
+       "co": "Pentair",
+       "q": "Q1 '26",
+       "sp": "John Stauch",
+       "text": "These businesses come together, form a roughly a billion dollar, what we call water quality management business."
+      }
+     ]
+    },
+    {
+     "term": "repair",
+     "n": 19,
+     "companies": 10,
+     "lift": 7.1,
+     "examples": [
+      {
+       "t": "LII",
+       "co": "Lennox",
+       "q": "Q1 '26",
+       "sp": "Alok Maskara",
+       "text": "That could, like, you know, drive repair versus replace or trade downs."
+      },
+      {
+       "t": "OTIS",
+       "co": "Otis",
+       "q": "Q2 '26",
+       "sp": "Judy Marks",
+       "text": "We keep anticipating Repair to come to normalize, so like a point above Maintenance."
+      },
+      {
+       "t": "CARR",
+       "co": "Carrier",
+       "q": "Q1 '26",
+       "sp": "David Gitlin",
+       "text": "So that decrease in existing home sales has put probably more pressure on repair versus replace."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2013Q4",
+     "z": -0.01,
+     "eps": 4.72,
+     "n": 9
+    },
+    {
+     "q": "2014Q1",
+     "z": 0.07,
+     "eps": 1.94,
+     "n": 17
+    },
+    {
+     "q": "2014Q2",
+     "z": -0.15,
+     "eps": 3.99,
+     "n": 62
+    },
+    {
+     "q": "2014Q3",
+     "z": -0.09,
+     "eps": 3.74,
+     "n": 62
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.17,
+     "eps": 2.47,
+     "n": 63
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.42,
+     "eps": 3.49,
+     "n": 65
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.12,
+     "eps": 1.02,
+     "n": 58
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.01,
+     "eps": 2.71,
+     "n": 63
+    },
+    {
+     "q": "2015Q4",
+     "z": -0.2,
+     "eps": 1.2,
+     "n": 64
+    },
+    {
+     "q": "2016Q1",
+     "z": -0.01,
+     "eps": 1.89,
+     "n": 64
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.14,
+     "eps": 2.6,
+     "n": 62
+    },
+    {
+     "q": "2016Q3",
+     "z": -0.21,
+     "eps": 2.93,
+     "n": 63
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.32,
+     "eps": 1.99,
+     "n": 65
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.17,
+     "eps": 2.73,
+     "n": 65
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.03,
+     "eps": 2.71,
+     "n": 66
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.04,
+     "eps": 4.13,
+     "n": 67
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.24,
+     "eps": 2.97,
+     "n": 68
+    },
+    {
+     "q": "2018Q1",
+     "z": 0.17,
+     "eps": 8.81,
+     "n": 65
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.32,
+     "eps": 6.08,
+     "n": 66
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.35,
+     "eps": 6.92,
+     "n": 67
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.22,
+     "eps": 5.75,
+     "n": 68
+    },
+    {
+     "q": "2019Q1",
+     "z": 0.13,
+     "eps": 1.93,
+     "n": 70
+    },
+    {
+     "q": "2019Q2",
+     "z": -0.18,
+     "eps": 2.75,
+     "n": 67
+    },
+    {
+     "q": "2019Q3",
+     "z": -0.07,
+     "eps": 1.46,
+     "n": 68
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.09,
+     "eps": 0.8,
+     "n": 69
+    },
+    {
+     "q": "2020Q1",
+     "z": 0.0,
+     "eps": -1.49,
+     "n": 69
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.7,
+     "eps": -11.63,
+     "n": 71
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.2,
+     "eps": -2.16,
+     "n": 71
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.04,
+     "eps": 1.25,
+     "n": 72
+    },
+    {
+     "q": "2021Q1",
+     "z": -0.02,
+     "eps": 7.93,
+     "n": 73
+    },
+    {
+     "q": "2021Q2",
+     "z": 0.05,
+     "eps": 8.48,
+     "n": 72
+    },
+    {
+     "q": "2021Q3",
+     "z": -0.26,
+     "eps": 8.93,
+     "n": 72
+    },
+    {
+     "q": "2021Q4",
+     "z": 0.09,
+     "eps": 7.57,
+     "n": 71
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.25,
+     "eps": 4.52,
+     "n": 70
+    },
+    {
+     "q": "2022Q2",
+     "z": 0.13,
+     "eps": 5.71,
+     "n": 69
+    },
+    {
+     "q": "2022Q3",
+     "z": -0.01,
+     "eps": 6.82,
+     "n": 73
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.14,
+     "eps": 5.77,
+     "n": 72
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.15,
+     "eps": 3.72,
+     "n": 73
+    },
+    {
+     "q": "2023Q2",
+     "z": -0.01,
+     "eps": 3.86,
+     "n": 72
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.25,
+     "eps": 4.17,
+     "n": 73
+    },
+    {
+     "q": "2023Q4",
+     "z": 0.06,
+     "eps": 3.04,
+     "n": 75
+    },
+    {
+     "q": "2024Q1",
+     "z": 0.21,
+     "eps": 5.62,
+     "n": 73
+    },
+    {
+     "q": "2024Q2",
+     "z": -0.18,
+     "eps": 1.67,
+     "n": 75
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.07,
+     "eps": 0.58,
+     "n": 73
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.02,
+     "eps": 0.21,
+     "n": 74
+    },
+    {
+     "q": "2025Q1",
+     "z": 0.43,
+     "eps": null,
+     "n": 29
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.38,
+     "eps": null,
+     "n": 26
+    },
+    {
+     "q": "2025Q4",
+     "z": 0.13,
+     "eps": null,
+     "n": 32
+    },
+    {
+     "q": "2026Q1",
+     "z": 0.0,
+     "eps": null,
+     "n": 60
+    },
+    {
+     "q": "2026Q2",
+     "z": 0.17,
+     "eps": null,
+     "n": 62
+    },
+    {
+     "q": "2026Q3",
+     "z": -0.7,
+     "eps": null,
+     "n": 12
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.84,
+     "eps": null,
+     "n": 68
+    }
+   ]
+  },
+  {
+   "name": "Information Technology",
+   "calls": 2763,
+   "companies": 67,
+   "epsHeavy": 3.27,
+   "epsCalm": 6.62,
+   "retHeavy": 2.27,
+   "retCalm": 2.06,
+   "medianDensity": 0.84,
+   "hedgedSentences": 5430,
+   "topics": [
+    {
+     "term": "networking",
+     "n": 23,
+     "companies": 8,
+     "lift": 151.8,
+     "examples": [
+      {
+       "t": "JBL",
+       "co": "Jabil",
+       "q": "Q4 '26",
+       "sp": "Matt Crowley",
+       "text": "On the networking side, we're actually growing roughly 45% to 50%."
+      },
+      {
+       "t": "CSCO",
+       "co": "Cisco",
+       "q": "Q4 '26",
+       "sp": "Mark Patterson",
+       "text": "The second part of your question was, could networking grow even faster?"
+      },
+      {
+       "t": "FTNT",
+       "co": "Fortinet",
+       "q": "Q1 '25",
+       "sp": "Ken Xie",
+       "text": "Industry forecasts predict that secure networking will surpass traditional networking by 2026 as the No."
+      }
+     ]
+    },
+    {
+     "term": "nand",
+     "n": 18,
+     "companies": 7,
+     "lift": 118.8,
+     "examples": [
+      {
+       "t": "LRCX",
+       "co": "Lam Research",
+       "q": "Q2 '26",
+       "sp": "Tim Archer",
+       "text": "One is we believe NAND has been in a very prolonged down cycle."
+      },
+      {
+       "t": "DELL",
+       "co": "Dell Technologies",
+       "q": "Q4 '26",
+       "sp": "Jeffrey W. Clarke",
+       "text": "NAND is about $0.20 per gigabyte, up nearly four times in six months."
+      },
+      {
+       "t": "WDC",
+       "co": "Western Digital",
+       "q": "Q1 '25",
+       "sp": "David V Goeckeler",
+       "text": "We talked about the new era of NAND that maybe be more about 12% as we go forward over the next several years."
+      }
+     ]
+    },
+    {
+     "term": "cloud",
+     "n": 75,
+     "companies": 25,
+     "lift": 24.7,
+     "examples": [
+      {
+       "t": "CRM",
+       "co": "Salesforce",
+       "q": "Q1 '25",
+       "sp": "Brian Millham",
+       "text": "Nearly half of the Fortune 100 are both AI and Data Cloud customers."
+      },
+      {
+       "t": "FFIV",
+       "co": "F5",
+       "q": "Q4 '25",
+       "sp": "Cooper Werner",
+       "text": "You know, the number of SaaS customers this year grew almost six distributed cloud customers today."
+      },
+      {
+       "t": "AMD",
+       "co": "Advanced Micro Devices",
+       "q": "Q1 '25",
+       "sp": "Lisa T Su",
+       "text": "This capped off a strong year of growth as enterprise consumption of EPYC in the cloud nearly tripled from 2023."
+      }
+     ]
+    },
+    {
+     "term": "memory",
+     "n": 65,
+     "companies": 28,
+     "lift": 26.8,
+     "examples": [
+      {
+       "t": "FTNT",
+       "co": "Fortinet",
+       "q": "Q1 '26",
+       "sp": "Ken Xie",
+       "text": "There's a lot of -- this ham probably more related to memory."
+      },
+      {
+       "t": "HPQ",
+       "co": "Hp",
+       "q": "Q4 '25",
+       "sp": "Enrique Lores",
+       "text": "And maybe let me add a couple of comments on the memory side."
+      },
+      {
+       "t": "CDNS",
+       "co": "Cadence",
+       "q": "Q3 '25",
+       "sp": "Anirudh Devgan",
+       "text": "I mean, at least in the memory market, there seems to be in the mixed signal."
+      }
+     ]
+    },
+    {
+     "term": "wafer",
+     "n": 17,
+     "companies": 8,
+     "lift": 112.2,
+     "examples": [
+      {
+       "t": "INTC",
+       "co": "Intel",
+       "q": "Q1 '26",
+       "sp": "David Zinsner",
+       "text": "And we will be increasing our wafer starts as aggressively as possible on those nodes."
+      },
+      {
+       "t": "AMAT",
+       "co": "Applied Materials",
+       "q": "Q3 '26",
+       "sp": "Gary E. Dickerson",
+       "text": "We said that is approximately 80% of the growth in wafer fab equipment spending this year."
+      },
+      {
+       "t": "JBL",
+       "co": "Jabil",
+       "q": "Q1 '26",
+       "sp": "Michael Meheryar Dastoor",
+       "text": "On the wafer fab equipment, just being a little bit more prudent, it appears a little lumpy."
+      }
+     ]
+    },
+    {
+     "term": "dram",
+     "n": 26,
+     "companies": 7,
+     "lift": 57.2,
+     "examples": [
+      {
+       "t": "KLAC",
+       "co": "Kla",
+       "q": "Q1 '26",
+       "sp": "Bren Higgins",
+       "text": "And that the DRAM part of the market is probably 15% to 20%."
+      },
+      {
+       "t": "IBM",
+       "co": "Ibm",
+       "q": "Q1 '26",
+       "sp": "Arvind Krishna",
+       "text": "And if I remember correctly, it takes about four maybe eight times the capacity of DRAM to do HBM."
+      },
+      {
+       "t": "DELL",
+       "co": "Dell",
+       "q": "Q1 '26",
+       "sp": "Jeffrey W Clarke",
+       "text": "I mean, the spot market for a gigabit of DRAM over the last six months is up nearly five and a half times at $2."
+      }
+     ]
+    },
+    {
+     "term": "hbm",
+     "n": 14,
+     "companies": 7,
+     "lift": 92.4,
+     "examples": [
+      {
+       "t": "IBM",
+       "co": "Ibm",
+       "q": "Q1 '26",
+       "sp": "Arvind Krishna",
+       "text": "And if I remember correctly, it takes about four maybe eight times the capacity of DRAM to do HBM."
+      },
+      {
+       "t": "TER",
+       "co": "Teradyne",
+       "q": "Q3 '26",
+       "sp": "Gregory S. Smith",
+       "text": "We would say that this year HBM was probably the biggest thing that drove the growth of the memory TAM."
+      },
+      {
+       "t": "MU",
+       "co": "Micron Technology",
+       "q": "Q4 '26",
+       "sp": "Manish Bhatia",
+       "text": "I'll take the first question, and then maybe Scott can take HBM4E since he is driving that product development."
+      }
+     ]
+    },
+    {
+     "term": "foundry",
+     "n": 12,
+     "companies": 6,
+     "lift": 79.2,
+     "examples": [
+      {
+       "t": "KLAC",
+       "co": "KLA Corporation",
+       "q": "Q3 '26",
+       "sp": "Brent Higgins",
+       "text": "Logic foundry remains broad-based and legacy is pretty weak this year but could have upside into next year."
+      },
+      {
+       "t": "LRCX",
+       "co": "Lam Research",
+       "q": "Q1 '25",
+       "sp": "Timothy M Archer",
+       "text": "Since nearly all leading-edge foundry logic right now is driving and being driven by the advanced packaging capabilities."
+      },
+      {
+       "t": "CDNS",
+       "co": "Cadence",
+       "q": "Q2 '26",
+       "sp": "Anirudh Devgan",
+       "text": "And sometimes, they may like do -- like I've seen in a few cases, the customers, for example, may do multiple foundries or nodes to make sure there is capacity at a particular node or foundry."
+      }
+     ]
+    },
+    {
+     "term": "nodes",
+     "n": 15,
+     "companies": 6,
+     "lift": 49.5,
+     "examples": [
+      {
+       "t": "INTC",
+       "co": "Intel",
+       "q": "Q1 '26",
+       "sp": "David Zinsner",
+       "text": "And we will be increasing our wafer starts as aggressively as possible on those nodes."
+      },
+      {
+       "t": "LRCX",
+       "co": "Lam Research",
+       "q": "Q2 '26",
+       "sp": "Tim Archer",
+       "text": "We believe there is a need both technically and economically to move those forward to more advanced nodes."
+      },
+      {
+       "t": "MCHP",
+       "co": "Microchip",
+       "q": "Q2 '26",
+       "sp": "Steve Sanghi",
+       "text": "Our foundries\u2014all major foundries we do business with\u2014probably 70% to 80% of the process technology nodes are constrained."
+      }
+     ]
+    },
+    {
+     "term": "arr",
+     "n": 29,
+     "companies": 8,
+     "lift": 23.9,
+     "examples": [
+      {
+       "t": "PANW",
+       "co": "Palo Alto Networks",
+       "q": "Q1 '25",
+       "sp": "Nikesh Arora",
+       "text": "And we still believe we are on track to get to $15 billion on NGS ARR."
+      },
+      {
+       "t": "PTC",
+       "co": "Ptc",
+       "q": "Q1 '25",
+       "sp": "Kristian P Talvitie",
+       "text": "It's not unusual to see quarterly volatility in our sequential net new ARR results."
+      },
+      {
+       "t": "TRMB",
+       "co": "Trimble",
+       "q": "Q1 '26",
+       "sp": "Rob Painter",
+       "text": "The bookings were right at or probably actually slightly above the level of the ARR growth in the quarter."
+      }
+     ]
+    },
+    {
+     "term": "security",
+     "n": 58,
+     "companies": 16,
+     "lift": 12.8,
+     "examples": [
+      {
+       "t": "FFIV",
+       "co": "F5",
+       "q": "Q4 '25",
+       "sp": "Francois Locoh Donou",
+       "text": "And that will be and where possible consolidate spend on our application delivery and security platform."
+      },
+      {
+       "t": "FTNT",
+       "co": "Fortinet",
+       "q": "Q2 '26",
+       "sp": "Ken Xie",
+       "text": "is probably the only company where, for every major new demand for network security, we in-house develop a solution, including SASE."
+      },
+      {
+       "t": "NOW",
+       "co": "Servicenow",
+       "q": "Q3 '25",
+       "sp": "Bill Mcdermott",
+       "text": "And all of the supporting functions from customer support to IT support to risk compliance, security, most of this is now over 80% being done by agents."
+      }
+     ]
+    },
+    {
+     "term": "gpu",
+     "n": 16,
+     "companies": 13,
+     "lift": 35.2,
+     "examples": [
+      {
+       "t": "ORCL",
+       "co": "Oracle",
+       "q": "Q1 '25",
+       "sp": "Safra Ada Catz",
+       "text": "GPU consumption revenue is now nearly three and a half times the size of last year's."
+      },
+      {
+       "t": "SWKS",
+       "co": "Skyworks",
+       "q": "Q1 '26",
+       "sp": "Philip Brace",
+       "text": "Because you can imagine if you put four or 800 volt DC, a GPU, that's probably not gonna last very long."
+      },
+      {
+       "t": "MPWR",
+       "co": "Monolithic Power Systems",
+       "q": "Q3 '26",
+       "sp": "Michael R. Hsing",
+       "text": "In the last few years, all of a sudden the GPU market happened, or the optical market, and the revenue happened."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2013Q3",
+     "z": 0.36,
+     "eps": 18.93,
+     "n": 8
+    },
+    {
+     "q": "2013Q4",
+     "z": 0.19,
+     "eps": 4.37,
+     "n": 19
+    },
+    {
+     "q": "2014Q1",
+     "z": 0.08,
+     "eps": 3.99,
+     "n": 28
+    },
+    {
+     "q": "2014Q2",
+     "z": 0.15,
+     "eps": 4.16,
+     "n": 62
+    },
+    {
+     "q": "2014Q3",
+     "z": -0.0,
+     "eps": 3.52,
+     "n": 61
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.06,
+     "eps": 4.7,
+     "n": 60
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.23,
+     "eps": 2.71,
+     "n": 64
+    },
+    {
+     "q": "2015Q2",
+     "z": -0.06,
+     "eps": 1.57,
+     "n": 60
+    },
+    {
+     "q": "2015Q3",
+     "z": 0.04,
+     "eps": 1.69,
+     "n": 62
+    },
+    {
+     "q": "2015Q4",
+     "z": 0.12,
+     "eps": 0.73,
+     "n": 64
+    },
+    {
+     "q": "2016Q1",
+     "z": 0.01,
+     "eps": 3.83,
+     "n": 64
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.14,
+     "eps": 3.99,
+     "n": 64
+    },
+    {
+     "q": "2016Q3",
+     "z": -0.05,
+     "eps": 4.93,
+     "n": 63
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.11,
+     "eps": 9.59,
+     "n": 66
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.12,
+     "eps": 6.92,
+     "n": 63
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.06,
+     "eps": 8.95,
+     "n": 64
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.22,
+     "eps": 10.67,
+     "n": 62
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.23,
+     "eps": 9.92,
+     "n": 64
+    },
+    {
+     "q": "2018Q1",
+     "z": -0.05,
+     "eps": 6.48,
+     "n": 65
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.19,
+     "eps": 5.08,
+     "n": 63
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.23,
+     "eps": 5.0,
+     "n": 64
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.41,
+     "eps": 4.12,
+     "n": 65
+    },
+    {
+     "q": "2019Q1",
+     "z": 0.23,
+     "eps": 3.24,
+     "n": 65
+    },
+    {
+     "q": "2019Q2",
+     "z": -0.12,
+     "eps": 2.87,
+     "n": 65
+    },
+    {
+     "q": "2019Q3",
+     "z": 0.02,
+     "eps": 4.58,
+     "n": 65
+    },
+    {
+     "q": "2019Q4",
+     "z": 0.0,
+     "eps": 5.87,
+     "n": 65
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.04,
+     "eps": 2.83,
+     "n": 66
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.57,
+     "eps": 1.43,
+     "n": 67
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.02,
+     "eps": 5.12,
+     "n": 67
+    },
+    {
+     "q": "2020Q4",
+     "z": -0.05,
+     "eps": 7.0,
+     "n": 65
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.04,
+     "eps": 11.19,
+     "n": 67
+    },
+    {
+     "q": "2021Q2",
+     "z": -0.15,
+     "eps": 8.42,
+     "n": 66
+    },
+    {
+     "q": "2021Q3",
+     "z": -0.22,
+     "eps": 8.5,
+     "n": 66
+    },
+    {
+     "q": "2021Q4",
+     "z": -0.07,
+     "eps": 8.44,
+     "n": 68
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.06,
+     "eps": 4.04,
+     "n": 68
+    },
+    {
+     "q": "2022Q2",
+     "z": -0.04,
+     "eps": 2.85,
+     "n": 68
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.16,
+     "eps": 0.61,
+     "n": 67
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.46,
+     "eps": -1.27,
+     "n": 65
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.29,
+     "eps": 5.73,
+     "n": 67
+    },
+    {
+     "q": "2023Q2",
+     "z": 0.18,
+     "eps": 3.04,
+     "n": 62
+    },
+    {
+     "q": "2023Q3",
+     "z": 0.06,
+     "eps": 5.47,
+     "n": 68
+    },
+    {
+     "q": "2023Q4",
+     "z": -0.16,
+     "eps": 5.93,
+     "n": 67
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.12,
+     "eps": 8.85,
+     "n": 67
+    },
+    {
+     "q": "2024Q2",
+     "z": -0.09,
+     "eps": 5.41,
+     "n": 64
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.28,
+     "eps": 1.2,
+     "n": 59
+    },
+    {
+     "q": "2024Q4",
+     "z": 0.08,
+     "eps": -4.76,
+     "n": 57
+    },
+    {
+     "q": "2025Q1",
+     "z": 0.17,
+     "eps": null,
+     "n": 12
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.45,
+     "eps": null,
+     "n": 19
+    },
+    {
+     "q": "2025Q4",
+     "z": 0.25,
+     "eps": null,
+     "n": 33
+    },
+    {
+     "q": "2026Q1",
+     "z": 0.24,
+     "eps": null,
+     "n": 54
+    },
+    {
+     "q": "2026Q2",
+     "z": -0.12,
+     "eps": null,
+     "n": 51
+    },
+    {
+     "q": "2026Q3",
+     "z": -0.82,
+     "eps": null,
+     "n": 27
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.76,
+     "eps": null,
+     "n": 40
+    }
+   ]
+  },
+  {
+   "name": "Materials",
+   "calls": 1111,
+   "companies": 27,
+   "epsHeavy": 3.11,
+   "epsCalm": 2.08,
+   "retHeavy": -0.23,
+   "retCalm": -2.37,
+   "medianDensity": 0.87,
+   "hedgedSentences": 2275,
+   "topics": [
+    {
+     "term": "tons",
+     "n": 31,
+     "companies": 7,
+     "lift": 177.1,
+     "examples": [
+      {
+       "t": "PKG",
+       "co": "Pca",
+       "q": "Q2 '26",
+       "sp": "Kent Kent Pflederer",
+       "text": "We were maybe 10,000 tons above where we'd forecasted finishing up the year."
+      },
+      {
+       "t": "CF",
+       "co": "CF Industries",
+       "q": "Q3 '26",
+       "sp": "Bert Frost",
+       "text": "Export authorizations now total almost nine million tons, so that is higher."
+      },
+      {
+       "t": "MOS",
+       "co": "Mosaic",
+       "q": "Q4 '25",
+       "sp": "Luciano Ciani Perez",
+       "text": "4 to an 8 million tons rate, theoretically, EBITDA could improve by more than 50%."
+      }
+     ]
+    },
+    {
+     "term": "mill",
+     "n": 15,
+     "companies": 5,
+     "lift": 51.4,
+     "examples": [
+      {
+       "t": "NUE",
+       "co": "Nucor",
+       "q": "Q3 '25",
+       "sp": "Leon Topalian",
+       "text": "We're running roughly 85% of utilization rates across the steel mill segment."
+      },
+      {
+       "t": "FCX",
+       "co": "Freeport-McMoRan",
+       "q": "Q3 '26",
+       "sp": "Kathleen Quirk",
+       "text": "The Safford opportunity we're pursuing\u2014we're pursuing a mill\u2014but that could change the flowsheet some as well."
+      },
+      {
+       "t": "STLD",
+       "co": "Steel Dynamics",
+       "q": "Q3 '26",
+       "sp": "Mark Millett",
+       "text": "I assume that the new steel mill is the Essar project that was announced\u2014or suggested, let me put it that way\u2014a week or two ago."
+      }
+     ]
+    },
+    {
+     "term": "plant",
+     "n": 23,
+     "companies": 13,
+     "lift": 14.1,
+     "examples": [
+      {
+       "t": "PKG",
+       "co": "Packaging Corporation of America",
+       "q": "Q3 '26",
+       "sp": "Mark W. Kowlzan",
+       "text": "The Ashland box plant is probably 40 miles away from Massillon."
+      },
+      {
+       "t": "BALL",
+       "co": "Ball",
+       "q": "Q2 '26",
+       "sp": "Ron Lewis",
+       "text": "So maybe someday, we'd love to take you to a plant and show it to you,"
+      },
+      {
+       "t": "APD",
+       "co": "Air Products",
+       "q": "Q3 '26",
+       "sp": "Eduardo Menezes",
+       "text": "So you cannot take the risk of shutting down the plant because you have a tank full event, right?"
+      }
+     ]
+    },
+    {
+     "term": "brazil",
+     "n": 19,
+     "companies": 5,
+     "lift": 11.6,
+     "examples": [
+      {
+       "t": "CTVA",
+       "co": "Corteva",
+       "q": "Q3 '26",
+       "sp": "Jeffrey Rudolph",
+       "text": "So obviously, pricing in Brazil is still one of the uncertainties we're watching."
+      },
+      {
+       "t": "MOS",
+       "co": "Mosaic",
+       "q": "Q4 '25",
+       "sp": "Bruce Bodine",
+       "text": "But the credit situation in Brazil is definitely driving some risks in buying in Brazil."
+      },
+      {
+       "t": "CF",
+       "co": "CF Industries",
+       "q": "Q3 '26",
+       "sp": "Bert Frost",
+       "text": "So our estimates today are that urea demand in Brazil would be down probably one million tons compared with 2025."
+      }
+     ]
+    },
+    {
+     "term": "materials",
+     "n": 20,
+     "companies": 8,
+     "lift": 7.1,
+     "examples": [
+      {
+       "t": "AVY",
+       "co": "Avery Dennison",
+       "q": "Q1 '26",
+       "sp": "Dion Stander",
+       "text": "They vary by individual ones across materials and solutions."
+      },
+      {
+       "t": "EMN",
+       "co": "Eastman Chemical Company",
+       "q": "Q1 '25",
+       "sp": "Unidentified Analyst",
+       "text": "Which raw materials do you anticipate to be inflationary in 1Q?"
+      },
+      {
+       "t": "CE",
+       "co": "Celanese",
+       "q": "Q3 '26",
+       "sp": "Scott A. Richardson",
+       "text": "Look, we believe we have really enabling capabilities in our Engineered Materials business."
+      }
+     ]
+    },
+    {
+     "term": "raw",
+     "n": 12,
+     "companies": 5,
+     "lift": 8.9,
+     "examples": [
+      {
+       "t": "EMN",
+       "co": "Eastman Chemical Company",
+       "q": "Q1 '25",
+       "sp": "Unidentified Analyst",
+       "text": "Which raw materials do you anticipate to be inflationary in 1Q?"
+      },
+      {
+       "t": "MOS",
+       "co": "Mosaic",
+       "q": "Q4 '25",
+       "sp": "Bruce Bodine",
+       "text": "So Jenny, maybe you wanna comment a little bit more on what you're hearing on the raw material side."
+      },
+      {
+       "t": "AVY",
+       "co": "Avery Dennison",
+       "q": "Q3 '26",
+       "sp": "Gregory Lovins",
+       "text": "And while we expect a relatively stable raw material basket right now from Q3 to Q4, there's still a lot of uncertainty there."
+      }
+     ]
+    },
+    {
+     "term": "price increases",
+     "n": 13,
+     "companies": 9,
+     "lift": 5.4,
+     "examples": [
+      {
+       "t": "DOW",
+       "co": "Dow Inc.",
+       "q": "Q3 '26",
+       "sp": "Karen S. Carter",
+       "text": "That assumes the September price increases averaged throughout the quarter."
+      },
+      {
+       "t": "MLM",
+       "co": "Martin Marietta",
+       "q": "Q2 '26",
+       "sp": "C Howard Nye",
+       "text": "That is very specifically one of the areas in which we anticipate midyear price increases."
+      },
+      {
+       "t": "AVY",
+       "co": "Avery Dennison",
+       "q": "Q2 '26",
+       "sp": "Gregory S Lovins",
+       "text": "We are continuing to see inflation increase as we move here into April and early May, so we are continuing to do price increases."
+      }
+     ]
+    },
+    {
+     "term": "ebitda",
+     "n": 26,
+     "companies": 11,
+     "lift": 4.6,
+     "examples": [
+      {
+       "t": "MOS",
+       "co": "Mosaic",
+       "q": "Q4 '25",
+       "sp": "Luciano Ciani Perez",
+       "text": "4 to an 8 million tons rate, theoretically, EBITDA could improve by more than 50%."
+      },
+      {
+       "t": "FMC",
+       "co": "FMC Corporation",
+       "q": "Q3 '26",
+       "sp": "Andrew Sandifer",
+       "text": "So it's nearly a $100 million reduction in the EBITDA outlook for the full year on an underlying basis."
+      },
+      {
+       "t": "CE",
+       "co": "Celanese",
+       "q": "Q3 '26",
+       "sp": "Chuck Kyrish",
+       "text": "We also expect functional costs to normalize somewhat in 2027, call it $20 million or so, that is EBITDA."
+      }
+     ]
+    },
+    {
+     "term": "volumes",
+     "n": 29,
+     "companies": 13,
+     "lift": 3.7,
+     "examples": [
+      {
+       "t": "ALB",
+       "co": "Albemarle Corporation",
+       "q": "Q3 '26",
+       "sp": "Neal Sheorey",
+       "text": "Maybe I'll start with volumes, particularly in Energy Storage."
+      },
+      {
+       "t": "AMCR",
+       "co": "Amcor",
+       "q": "Q1 '26",
+       "sp": "Peter Konieczny",
+       "text": "And then there could also be in this quarter a bit of phasing of volumes between quarters."
+      },
+      {
+       "t": "NUE",
+       "co": "Nucor",
+       "q": "Q2 '26",
+       "sp": "Leon Topalian",
+       "text": "I think maybe the -- our earnings call in Q3 and 4, I actually shared some volumes in our structural backlogs."
+      }
+     ]
+    },
+    {
+     "term": "situation",
+     "n": 26,
+     "companies": 10,
+     "lift": 3.6,
+     "examples": [
+      {
+       "t": "APD",
+       "co": "Air Products",
+       "q": "Q3 '26",
+       "sp": "Eduardo Menezes",
+       "text": "It's very hard to predict when the situation in Qatar will improve."
+      },
+      {
+       "t": "FCX",
+       "co": "Freeport",
+       "q": "Q2 '26",
+       "sp": "Kathleen Lynne Quirk",
+       "text": "But we could have a situation where the material becomes drier as material is mined."
+      },
+      {
+       "t": "MOS",
+       "co": "Mosaic",
+       "q": "Q4 '25",
+       "sp": "Bruce Bodine",
+       "text": "But the credit situation in Brazil is definitely driving some risks in buying in Brazil."
+      }
+     ]
+    },
+    {
+     "term": "project",
+     "n": 28,
+     "companies": 11,
+     "lift": 3.4,
+     "examples": [
+      {
+       "t": "NEM",
+       "co": "Newmont",
+       "q": "Q3 '25",
+       "sp": "Tom Palmer",
+       "text": "Commissioning a new project has some risk associated with it."
+      },
+      {
+       "t": "APD",
+       "co": "Air Products",
+       "q": "Q3 '26",
+       "sp": "Eduardo Menezes",
+       "text": "This is a project we started probably six or seven years ago."
+      },
+      {
+       "t": "MOS",
+       "co": "Mosaic",
+       "q": "Q4 '25",
+       "sp": "Bruce Bodine",
+       "text": "A little bit out of EuroChem, and, maybe BPC with Dasinski project near the tail end of this year."
+      }
+     ]
+    },
+    {
+     "term": "inflation",
+     "n": 38,
+     "companies": 12,
+     "lift": 2.9,
+     "examples": [
+      {
+       "t": "AMCR",
+       "co": "Amcor",
+       "q": "Q4 '26",
+       "sp": "Stephen Scherger",
+       "text": "But our assumption remains that our pricing will offset that inflation."
+      },
+      {
+       "t": "EMN",
+       "co": "Eastman",
+       "q": "Q2 '26",
+       "sp": "Mark Costa",
+       "text": "There's obviously end market risk with inflation that has to be all sort of weighed together."
+      },
+      {
+       "t": "AVY",
+       "co": "Avery Dennison",
+       "q": "Q3 '26",
+       "sp": "Gregory Lovins",
+       "text": "I think that was probably low single-digit inflation, I should say, from Q2 to Q3, largely from paper."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2014Q2",
+     "z": -0.15,
+     "eps": 6.28,
+     "n": 25
+    },
+    {
+     "q": "2014Q3",
+     "z": -0.25,
+     "eps": 4.0,
+     "n": 25
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.41,
+     "eps": 2.57,
+     "n": 25
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.37,
+     "eps": 4.36,
+     "n": 24
+    },
+    {
+     "q": "2015Q2",
+     "z": -0.03,
+     "eps": 1.74,
+     "n": 23
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.16,
+     "eps": -1.31,
+     "n": 23
+    },
+    {
+     "q": "2015Q4",
+     "z": -0.3,
+     "eps": -4.63,
+     "n": 25
+    },
+    {
+     "q": "2016Q1",
+     "z": 0.18,
+     "eps": 4.25,
+     "n": 25
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.29,
+     "eps": 9.07,
+     "n": 25
+    },
+    {
+     "q": "2016Q3",
+     "z": -0.19,
+     "eps": 4.35,
+     "n": 25
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.41,
+     "eps": -5.15,
+     "n": 25
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.16,
+     "eps": 3.73,
+     "n": 25
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.18,
+     "eps": 3.27,
+     "n": 25
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.33,
+     "eps": 0.24,
+     "n": 25
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.02,
+     "eps": 4.58,
+     "n": 24
+    },
+    {
+     "q": "2018Q1",
+     "z": 0.18,
+     "eps": 13.51,
+     "n": 24
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.41,
+     "eps": 13.07,
+     "n": 23
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.45,
+     "eps": 12.71,
+     "n": 24
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.01,
+     "eps": 7.29,
+     "n": 24
+    },
+    {
+     "q": "2019Q1",
+     "z": -0.01,
+     "eps": 0.21,
+     "n": 24
+    },
+    {
+     "q": "2019Q2",
+     "z": 0.12,
+     "eps": -2.45,
+     "n": 25
+    },
+    {
+     "q": "2019Q3",
+     "z": -0.17,
+     "eps": -4.22,
+     "n": 27
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.15,
+     "eps": -6.82,
+     "n": 27
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.06,
+     "eps": 2.33,
+     "n": 27
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.53,
+     "eps": -12.08,
+     "n": 27
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.65,
+     "eps": 2.25,
+     "n": 27
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.15,
+     "eps": 6.6,
+     "n": 26
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.22,
+     "eps": 20.79,
+     "n": 27
+    },
+    {
+     "q": "2021Q2",
+     "z": 0.38,
+     "eps": 24.58,
+     "n": 26
+    },
+    {
+     "q": "2021Q3",
+     "z": -0.05,
+     "eps": 22.45,
+     "n": 27
+    },
+    {
+     "q": "2021Q4",
+     "z": 0.05,
+     "eps": 10.73,
+     "n": 25
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.27,
+     "eps": 4.36,
+     "n": 27
+    },
+    {
+     "q": "2022Q2",
+     "z": -0.02,
+     "eps": 10.81,
+     "n": 26
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.33,
+     "eps": 4.98,
+     "n": 27
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.27,
+     "eps": -3.09,
+     "n": 26
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.25,
+     "eps": -1.36,
+     "n": 27
+    },
+    {
+     "q": "2023Q2",
+     "z": 0.12,
+     "eps": -2.47,
+     "n": 27
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.2,
+     "eps": -6.64,
+     "n": 27
+    },
+    {
+     "q": "2023Q4",
+     "z": -0.24,
+     "eps": -8.96,
+     "n": 27
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.04,
+     "eps": 0.73,
+     "n": 26
+    },
+    {
+     "q": "2024Q2",
+     "z": -0.2,
+     "eps": 0.6,
+     "n": 27
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.29,
+     "eps": -3.57,
+     "n": 27
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.02,
+     "eps": -8.16,
+     "n": 26
+    },
+    {
+     "q": "2025Q1",
+     "z": -0.42,
+     "eps": null,
+     "n": 11
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.38,
+     "eps": null,
+     "n": 9
+    },
+    {
+     "q": "2026Q1",
+     "z": -0.04,
+     "eps": null,
+     "n": 18
+    },
+    {
+     "q": "2026Q2",
+     "z": 0.56,
+     "eps": null,
+     "n": 24
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.49,
+     "eps": null,
+     "n": 26
+    }
+   ]
+  },
+  {
+   "name": "Real Estate",
+   "calls": 1202,
+   "companies": 29,
+   "epsHeavy": 3.52,
+   "epsCalm": 6.0,
+   "retHeavy": 0.12,
+   "retCalm": -0.89,
+   "medianDensity": 0.96,
+   "hedgedSentences": 2604,
+   "topics": [
+    {
+     "term": "rent",
+     "n": 36,
+     "companies": 17,
+     "lift": 89.1,
+     "examples": [
+      {
+       "t": "ARE",
+       "co": "Alexandria",
+       "q": "Q2 '26",
+       "sp": "Joel S Marcus",
+       "text": "Two tenants really make up maybe 25% of the rent roll there."
+      },
+      {
+       "t": "O",
+       "co": "Realty Income",
+       "q": "Q1 '25",
+       "sp": "Sumit Roy",
+       "text": "4%, generating approximately $52 million in new annualized cash rent."
+      },
+      {
+       "t": "BXP",
+       "co": "Bxp",
+       "q": "Q1 '26",
+       "sp": "Owen David Thomas",
+       "text": "And the average rent roughly throughout the property is in the low 200s."
+      }
+     ]
+    },
+    {
+     "term": "cap rates",
+     "n": 15,
+     "companies": 8,
+     "lift": 222.7,
+     "examples": [
+      {
+       "t": "CPT",
+       "co": "Camden Property Trust",
+       "q": "Q1 '25",
+       "sp": "Richard J Campo",
+       "text": "Cap rates are in the -- depending on the property in the mid-fours to high fours plus or minus."
+      },
+      {
+       "t": "UDR",
+       "co": "Udr",
+       "q": "Q1 '26",
+       "sp": "Dave Bragg",
+       "text": "Cap rates vary widely based on the quality of asset and location, but they generally center around a 5% cap."
+      },
+      {
+       "t": "PLD",
+       "co": "Prologis",
+       "q": "Q3 '26",
+       "sp": "Dan Letter",
+       "text": "We already build in expansion in these cap rates over time and take into account risk associated with delivering this."
+      }
+     ]
+    },
+    {
+     "term": "occupancy",
+     "n": 42,
+     "companies": 16,
+     "lift": 69.3,
+     "examples": [
+      {
+       "t": "DOC",
+       "co": "Healthpeak",
+       "q": "Q3 '25",
+       "sp": "Scott Brinker",
+       "text": "But we probably will see a bit more occupancy deterioration through year-end,"
+      },
+      {
+       "t": "EXR",
+       "co": "Extra Space",
+       "q": "Q1 '26",
+       "sp": "Joseph Margolis",
+       "text": "It is why we have a higher occupancy rate, I believe, at higher rents than our competitors."
+      },
+      {
+       "t": "ARE",
+       "co": "Alexandria",
+       "q": "Q2 '26",
+       "sp": "Marc E Binda",
+       "text": "So we ended up changing some of the assumptions to other assets that have more stabilized occupancy."
+      }
+     ]
+    },
+    {
+     "term": "leasing",
+     "n": 37,
+     "companies": 18,
+     "lift": 78.5,
+     "examples": [
+      {
+       "t": "ARE",
+       "co": "Alexandria",
+       "q": "Q2 '26",
+       "sp": "Joel S Marcus",
+       "text": "In general, the mix is very dependent upon traction of leasing."
+      },
+      {
+       "t": "CBRE",
+       "co": "Cbre",
+       "q": "Q2 '26",
+       "sp": "Robert E Sulentic",
+       "text": "Office leasing is strong around the world, maybe a little less so in Europe."
+      },
+      {
+       "t": "EXR",
+       "co": "Extra Space Storage",
+       "q": "Q2 '26",
+       "sp": "Jeff Norman",
+       "text": "It's approximately 96% already, and we haven't even started the leasing season."
+      }
+     ]
+    },
+    {
+     "term": "affo",
+     "n": 16,
+     "companies": 6,
+     "lift": 237.6,
+     "examples": [
+      {
+       "t": "IRM",
+       "co": "Iron Mountain",
+       "q": "Q1 '25",
+       "sp": "Barry A Hytinen",
+       "text": "AFFO of approximately $342 million and AFFO per share of approximately $1."
+      },
+      {
+       "t": "O",
+       "co": "Realty Income",
+       "q": "Q1 '25",
+       "sp": "Sumit Roy",
+       "text": "02 AFFO benefit to 2024 that we do not assume repeats in our current 2025 forecast."
+      },
+      {
+       "t": "AMT",
+       "co": "American Tower",
+       "q": "Q2 '26",
+       "sp": "Rodney Smith",
+       "text": "On your AFFO question, on Slide 11, we're showing a revised outlook that's about $10."
+      }
+     ]
+    },
+    {
+     "term": "sunbelt",
+     "n": 16,
+     "companies": 5,
+     "lift": 237.6,
+     "examples": [
+      {
+       "t": "UDR",
+       "co": "Udr",
+       "q": "Q1 '26",
+       "sp": "Mike Lacey",
+       "text": "Our expectations are Sunbelt will start to see an inflection and maybe see, call it, zero to 50 basis points this year."
+      },
+      {
+       "t": "CPT",
+       "co": "Camden",
+       "q": "Q4 '25",
+       "sp": "Alexander Jessett",
+       "text": "Let me add to that, that there's probably been there's definitely been more sales on the coasts than there have been in the Sunbelt."
+      },
+      {
+       "t": "PSA",
+       "co": "Public Storage",
+       "q": "Q3 '26",
+       "sp": "H. Thomas Boyle",
+       "text": "As we look at the markets you highlighted, they may be zigging when the rest of the Sunbelt is going in a different direction, and that is okay."
+      }
+     ]
+    },
+    {
+     "term": "tenant",
+     "n": 22,
+     "companies": 8,
+     "lift": 108.9,
+     "examples": [
+      {
+       "t": "FRT",
+       "co": "Federal Realty",
+       "q": "Q1 '26",
+       "sp": "Daniel Guglielmone",
+       "text": "The 60 to 85\u2014we do not have a lot of exposure to tenant credit issues."
+      },
+      {
+       "t": "O",
+       "co": "Realty Income",
+       "q": "Q4 '25",
+       "sp": "Sumit Roy",
+       "text": "So I believe Family Dollar represents circa 2% of our tenant registry."
+      },
+      {
+       "t": "ARE",
+       "co": "Alexandria",
+       "q": "Q4 '25",
+       "sp": "Joel Marcus",
+       "text": "UCSF is a big tenant on campus and sometimes their needs flex between lab and office."
+      }
+     ]
+    },
+    {
+     "term": "lease",
+     "n": 36,
+     "companies": 12,
+     "lift": 41.1,
+     "examples": [
+      {
+       "t": "CPT",
+       "co": "Camden Property Trust",
+       "q": "Q1 '25",
+       "sp": "Alexander J K Jessett",
+       "text": "We are anticipating blended lease trade-outs for the first quarter to be relatively flat."
+      },
+      {
+       "t": "O",
+       "co": "Realty Income",
+       "q": "Q1 '25",
+       "sp": "Sumit Roy",
+       "text": "4% weighted average initial cash yield and weighted average lease term of approximately 14 years."
+      },
+      {
+       "t": "ARE",
+       "co": "Alexandria",
+       "q": "Q2 '26",
+       "sp": "Marc E Binda",
+       "text": "We do not know what is going to happen there; it will depend on demand and how quickly we can lease up that project."
+      }
+     ]
+    },
+    {
+     "term": "noi",
+     "n": 16,
+     "companies": 11,
+     "lift": 79.2,
+     "examples": [
+      {
+       "t": "WELL",
+       "co": "Welltower",
+       "q": "Q1 '26",
+       "sp": "Shankh Mitra",
+       "text": "We said that we believe that we'll be able to drive double-digit NOI growth for a long period of time."
+      },
+      {
+       "t": "FRT",
+       "co": "Federal Realty",
+       "q": "Q1 '26",
+       "sp": "Donald C Wood",
+       "text": "Maybe\u2014and I know that in the past, your comp NOI as a percentage of overall NOI was actually pretty robust and pretty high."
+      },
+      {
+       "t": "UDR",
+       "co": "Udr",
+       "q": "Q4 '25",
+       "sp": "Michael D Lacy",
+       "text": "I think first, maybe specific to DC, just to give a little bit of color here, 15% of our NOI, we are 40% urban, 60% suburban."
+      }
+     ]
+    },
+    {
+     "term": "ffo",
+     "n": 19,
+     "companies": 10,
+     "lift": 56.4,
+     "examples": [
+      {
+       "t": "CPT",
+       "co": "Camden Property Trust",
+       "q": "Q1 '25",
+       "sp": "Alexander J K Jessett",
+       "text": "07 cumulative increase in anticipated core FFO per share is offset by a $0."
+      },
+      {
+       "t": "PLD",
+       "co": "Prologis",
+       "q": "Q1 '25",
+       "sp": "Tim Arndt",
+       "text": "We see probably $0.10 to $0.14 of overall FFO contribution from the three businesses, solar."
+      },
+      {
+       "t": "SPG",
+       "co": "Simon Property Group",
+       "q": "Q1 '25",
+       "sp": "David E Simon",
+       "text": "So they're -- and again, they're neither -- FFO is probably the wrong way to look at those investments."
+      }
+     ]
+    },
+    {
+     "term": "leased",
+     "n": 13,
+     "companies": 8,
+     "lift": 96.5,
+     "examples": [
+      {
+       "t": "REG",
+       "co": "Regency Centers",
+       "q": "Q3 '25",
+       "sp": "Lisa Palmer",
+       "text": "And I do believe that the percent leased is highly correlated with the quality of a portfolio."
+      },
+      {
+       "t": "ARE",
+       "co": "Alexandria Real Estate Equities",
+       "q": "Q3 '26",
+       "sp": "Marc Binda",
+       "text": "I think, combined over the last two quarters, we've leased almost 800,000 square feet of that type of leasing."
+      },
+      {
+       "t": "IRM",
+       "co": "Iron Mountain",
+       "q": "Q3 '26",
+       "sp": "Barry Hytinen",
+       "text": "And some may remember that was an asset that we originally had leased, and it was a unique situation where we let a client shift to Chicago."
+      }
+     ]
+    },
+    {
+     "term": "san",
+     "n": 14,
+     "companies": 6,
+     "lift": 34.6,
+     "examples": [
+      {
+       "t": "BXP",
+       "co": "BXP, Inc.",
+       "q": "Q1 '25",
+       "sp": "Doug Linde",
+       "text": "And Rod, you may want to comment on what you're seeing in the South San Francisco market."
+      },
+      {
+       "t": "HST",
+       "co": "Host Hotels & Resorts",
+       "q": "Q3 '26",
+       "sp": "James F. Risoleo",
+       "text": "For San Francisco, a statistic that might be helpful is that fourth-quarter group pace is 14%."
+      },
+      {
+       "t": "ESS",
+       "co": "Essex",
+       "q": "Q2 '26",
+       "sp": "Angela Kleiman",
+       "text": "We are finally at a point where San Francisco as a market is somewhere around 9% above pre-COVID level."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2014Q2",
+     "z": -0.19,
+     "eps": 3.01,
+     "n": 28
+    },
+    {
+     "q": "2014Q3",
+     "z": -0.12,
+     "eps": 5.61,
+     "n": 29
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.16,
+     "eps": 8.02,
+     "n": 29
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.22,
+     "eps": 9.53,
+     "n": 29
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.36,
+     "eps": 4.48,
+     "n": 28
+    },
+    {
+     "q": "2015Q3",
+     "z": 0.14,
+     "eps": 11.57,
+     "n": 28
+    },
+    {
+     "q": "2015Q4",
+     "z": 0.14,
+     "eps": 1.57,
+     "n": 28
+    },
+    {
+     "q": "2016Q1",
+     "z": 0.05,
+     "eps": 2.81,
+     "n": 26
+    },
+    {
+     "q": "2016Q2",
+     "z": 0.07,
+     "eps": 7.56,
+     "n": 29
+    },
+    {
+     "q": "2016Q3",
+     "z": 0.16,
+     "eps": 6.59,
+     "n": 29
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.22,
+     "eps": 5.0,
+     "n": 29
+    },
+    {
+     "q": "2017Q1",
+     "z": 0.68,
+     "eps": 10.53,
+     "n": 29
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.35,
+     "eps": 1.84,
+     "n": 30
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.2,
+     "eps": -0.76,
+     "n": 28
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.02,
+     "eps": 1.95,
+     "n": 29
+    },
+    {
+     "q": "2018Q1",
+     "z": 0.02,
+     "eps": 4.11,
+     "n": 29
+    },
+    {
+     "q": "2018Q2",
+     "z": 0.02,
+     "eps": 4.23,
+     "n": 30
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.03,
+     "eps": 2.61,
+     "n": 31
+    },
+    {
+     "q": "2018Q4",
+     "z": 0.09,
+     "eps": 5.89,
+     "n": 31
+    },
+    {
+     "q": "2019Q1",
+     "z": 0.22,
+     "eps": 9.59,
+     "n": 30
+    },
+    {
+     "q": "2019Q2",
+     "z": 0.08,
+     "eps": 2.61,
+     "n": 31
+    },
+    {
+     "q": "2019Q3",
+     "z": 0.0,
+     "eps": 4.27,
+     "n": 31
+    },
+    {
+     "q": "2019Q4",
+     "z": -0.22,
+     "eps": -0.01,
+     "n": 30
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.15,
+     "eps": 9.03,
+     "n": 30
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.7,
+     "eps": -4.6,
+     "n": 29
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.05,
+     "eps": -0.29,
+     "n": 31
+    },
+    {
+     "q": "2020Q4",
+     "z": -0.24,
+     "eps": -5.35,
+     "n": 30
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.17,
+     "eps": 9.09,
+     "n": 31
+    },
+    {
+     "q": "2021Q2",
+     "z": -0.58,
+     "eps": 7.1,
+     "n": 30
+    },
+    {
+     "q": "2021Q3",
+     "z": -0.15,
+     "eps": 14.1,
+     "n": 30
+    },
+    {
+     "q": "2021Q4",
+     "z": -0.09,
+     "eps": 7.96,
+     "n": 31
+    },
+    {
+     "q": "2022Q1",
+     "z": -0.19,
+     "eps": 14.21,
+     "n": 31
+    },
+    {
+     "q": "2022Q2",
+     "z": -0.1,
+     "eps": 3.01,
+     "n": 31
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.0,
+     "eps": 3.64,
+     "n": 29
+    },
+    {
+     "q": "2022Q4",
+     "z": -0.05,
+     "eps": 4.58,
+     "n": 31
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.16,
+     "eps": -2.29,
+     "n": 31
+    },
+    {
+     "q": "2023Q2",
+     "z": -0.11,
+     "eps": 3.87,
+     "n": 30
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.43,
+     "eps": 5.63,
+     "n": 31
+    },
+    {
+     "q": "2023Q4",
+     "z": -0.11,
+     "eps": -3.04,
+     "n": 28
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.03,
+     "eps": -1.55,
+     "n": 31
+    },
+    {
+     "q": "2024Q2",
+     "z": 0.16,
+     "eps": 5.37,
+     "n": 31
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.13,
+     "eps": -3.06,
+     "n": 31
+    },
+    {
+     "q": "2024Q4",
+     "z": 0.13,
+     "eps": null,
+     "n": 30
+    },
+    {
+     "q": "2025Q3",
+     "z": 0.26,
+     "eps": null,
+     "n": 8
+    },
+    {
+     "q": "2025Q4",
+     "z": 0.1,
+     "eps": null,
+     "n": 15
+    },
+    {
+     "q": "2026Q1",
+     "z": -0.25,
+     "eps": null,
+     "n": 14
+    },
+    {
+     "q": "2026Q2",
+     "z": -0.15,
+     "eps": null,
+     "n": 27
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.9,
+     "eps": null,
+     "n": 26
+    }
+   ]
+  },
+  {
+   "name": "Utilities",
+   "calls": 1144,
+   "companies": 29,
+   "epsHeavy": 1.89,
+   "epsCalm": 2.07,
+   "retHeavy": 0.92,
+   "retCalm": 1.35,
+   "medianDensity": 0.97,
+   "hedgedSentences": 1536,
+   "topics": [
+    {
+     "term": "pjm",
+     "n": 19,
+     "companies": 10,
+     "lift": 491.5,
+     "examples": [
+      {
+       "t": "ES",
+       "co": "Eversource",
+       "q": "Q2 '26",
+       "sp": "Joseph R Nolan",
+       "text": "ISO New England is not a very volatile market compared to PJM."
+      },
+      {
+       "t": "NRG",
+       "co": "Nrg",
+       "q": "Q2 '26",
+       "sp": "Lawrence Coben",
+       "text": "But I think that we would focus in PJM on the 1 gig of uprates and probably the other 5.4 outside of"
+      },
+      {
+       "t": "EXC",
+       "co": "Exelon",
+       "q": "Q3 '26",
+       "sp": "Colette Honorable",
+       "text": "As Calvin referenced yesterday, PJM put forward a revised reliability backstop procurement proposal."
+      }
+     ]
+    },
+    {
+     "term": "rate case",
+     "n": 16,
+     "companies": 7,
+     "lift": 413.9,
+     "examples": [
+      {
+       "t": "PNW",
+       "co": "Pinnacle West",
+       "q": "Q4 '25",
+       "sp": "Andrew Cooper",
+       "text": "We have not made any assumptions for rate case conclusion that's informed 2026 guidance."
+      },
+      {
+       "t": "ES",
+       "co": "Eversource Energy",
+       "q": "Q3 '26",
+       "sp": "John Moreira",
+       "text": "So the rate case decision has a draft decision date of May and a final decision date of June."
+      },
+      {
+       "t": "PPL",
+       "co": "Ppl",
+       "q": "Q1 '26",
+       "sp": "Vince Sorgi",
+       "text": "Maybe we will start with the rate case and then maybe more broadly about Governor Shapiro\u2019s comments."
+      }
+     ]
+    },
+    {
+     "term": "transmission",
+     "n": 30,
+     "companies": 13,
+     "lift": 110.9,
+     "examples": [
+      {
+       "t": "EXC",
+       "co": "Exelon",
+       "q": "Q1 '26",
+       "sp": "Jeanne M Jones",
+       "text": "But then I think what you might be missing is the AFUDC associated with transmission capital."
+      },
+      {
+       "t": "PNW",
+       "co": "Pinnacle West",
+       "q": "Q3 '26",
+       "sp": "Theodore Geisler",
+       "text": "It's difficult to detail out because it just simply depends on what the need of that incremental transmission is."
+      },
+      {
+       "t": "FE",
+       "co": "Firstenergy",
+       "q": "Q2 '26",
+       "sp": "Brian Tierney",
+       "text": "The specific part that I was talking about with Steve was the PJM transmission open window component that's pending."
+      }
+     ]
+    },
+    {
+     "term": "capital plan",
+     "n": 16,
+     "companies": 6,
+     "lift": 138.0,
+     "examples": [
+      {
+       "t": "WEC",
+       "co": "Wec Energy",
+       "q": "Q3 '25",
+       "sp": "Scott Lauber",
+       "text": "And we're fine-tuning those assumptions as we roll out the fall capital plan."
+      },
+      {
+       "t": "AEP",
+       "co": "Aep",
+       "q": "Q4 '25",
+       "sp": "Trevor Ian Mihalik",
+       "text": "And so when we laid out the $18 billion increase in the capital plan, this is roughly, call it 33% of growth equity."
+      },
+      {
+       "t": "SRE",
+       "co": "Sempra",
+       "q": "Q3 '25",
+       "sp": "Jeff Martin",
+       "text": "They articulated an opportunity in 2027, '28, and '29 for an improvement to that capital plan by roughly $12 billion."
+      }
+     ]
+    },
+    {
+     "term": "large load",
+     "n": 12,
+     "companies": 7,
+     "lift": 155.2,
+     "examples": [
+      {
+       "t": "PNW",
+       "co": "Pinnacle West",
+       "q": "Q4 '25",
+       "sp": "Andrew Cooper",
+       "text": "So it really is the year-to-year variability in some of our large load customers."
+      },
+      {
+       "t": "PPL",
+       "co": "Ppl",
+       "q": "Q2 '26",
+       "sp": "Vincent Sorgi",
+       "text": "Large load customers ask whether we have DLR on our lines that would support them and whether we could add it if not currently in place."
+      },
+      {
+       "t": "XEL",
+       "co": "Xcel Energy",
+       "q": "Q1 '26",
+       "sp": "Bob Frenzel",
+       "text": "I may miss the state in there, but our goal is to get large load tariffs and then sign contracts underneath those tariffs that resemble those."
+      }
+     ]
+    },
+    {
+     "term": "gigawatts",
+     "n": 35,
+     "companies": 17,
+     "lift": 34.8,
+     "examples": [
+      {
+       "t": "D",
+       "co": "Dominion Energy",
+       "q": "Q1 '25",
+       "sp": "Robert M Blue",
+       "text": "5 gigawatts as of this year's estimate, an increase of nearly 60%."
+      },
+      {
+       "t": "CNP",
+       "co": "Centerpoint",
+       "q": "Q2 '26",
+       "sp": "Jason Wells",
+       "text": "For us, we have existing capacity on our system of roughly 10 gigawatts."
+      },
+      {
+       "t": "NI",
+       "co": "Nisource",
+       "q": "Q2 '26",
+       "sp": "Lloyd M Yates",
+       "text": "Today, we have signed approximately 4 gigawatts of capacity for data centers."
+      }
+     ]
+    },
+    {
+     "term": "generation",
+     "n": 52,
+     "companies": 16,
+     "lift": 16.6,
+     "examples": [
+      {
+       "t": "CNP",
+       "co": "Centerpoint",
+       "q": "Q2 '26",
+       "sp": "Jason Wells",
+       "text": "So we believe that strongly the generation is going to be there for this growth."
+      },
+      {
+       "t": "AEE",
+       "co": "Ameren",
+       "q": "Q2 '26",
+       "sp": "Martin J Lyons",
+       "text": "So again, some generation buildout to serve above that initial sales growth assumption."
+      },
+      {
+       "t": "PEG",
+       "co": "Pseg",
+       "q": "Q4 '25",
+       "sp": "Ralph A Larossa",
+       "text": "We know we absolutely think that we could provide some solutions for gas generation that's in a regulated manner."
+      }
+     ]
+    },
+    {
+     "term": "nuclear",
+     "n": 14,
+     "companies": 8,
+     "lift": 60.4,
+     "examples": [
+      {
+       "t": "ETR",
+       "co": "Entergy",
+       "q": "Q2 '26",
+       "sp": "Andrew S Marsh",
+       "text": "Certainly, new nuclear is something that we believe we will need when we look out into the long term."
+      },
+      {
+       "t": "PNW",
+       "co": "Pinnacle West",
+       "q": "Q2 '26",
+       "sp": "Theodore N Geisler",
+       "text": "We have said before, specific to nuclear, that we are not in a position to put the utility balance sheet at risk."
+      },
+      {
+       "t": "NEE",
+       "co": "Nextera Energy",
+       "q": "Q3 '25",
+       "sp": "John Ketchum",
+       "text": "You know, we are also, you know, very active in the development of small modular reactors and the potential that nuclear could provide going forward."
+      }
+     ]
+    },
+    {
+     "term": "filing",
+     "n": 17,
+     "companies": 9,
+     "lift": 40.0,
+     "examples": [
+      {
+       "t": "PEG",
+       "co": "Public Service Enterprise Group",
+       "q": "Q3 '26",
+       "sp": "Ralph A. Larossa",
+       "text": "We think there might be an opportunity here in a filing to do just that, stay aligned, and still address the regulatory lag that exists."
+      },
+      {
+       "t": "XEL",
+       "co": "Xcel Energy",
+       "q": "Q2 '26",
+       "sp": "Brian Van Abel",
+       "text": "On the riders and opportunity, there is an opportunity to have a longer-term path to not filing rate cases maybe every year as we have been."
+      },
+      {
+       "t": "ATO",
+       "co": "Atmos Energy",
+       "q": "Q4 '26",
+       "sp": "Christopher Forsythe",
+       "text": "And as I also mentioned, nearly 98% of what we anticipate recovering through regulatory mechanisms is coming through annual filing mechanisms."
+      }
+     ]
+    },
+    {
+     "term": "five-year",
+     "n": 19,
+     "companies": 11,
+     "lift": 28.9,
+     "examples": [
+      {
+       "t": "AEE",
+       "co": "Ameren",
+       "q": "Q2 '26",
+       "sp": "Martin J Lyons",
+       "text": "You could see some movement in terms of sales associated with those during this five-year period."
+      },
+      {
+       "t": "CMS",
+       "co": "Cms Energy",
+       "q": "Q4 '25",
+       "sp": "Garrick J Rochow",
+       "text": "So I would anticipate battery storage and as well as natural gas capacity will start to filter into that five-year plan."
+      },
+      {
+       "t": "DTE",
+       "co": "Dte Energy",
+       "q": "Q3 '25",
+       "sp": "Joi Harris",
+       "text": "That we've gotta reconcile, and it's too early, for us to say the definitively what we might look like beyond our five-year plan."
+      }
+     ]
+    },
+    {
+     "term": "commission",
+     "n": 15,
+     "companies": 10,
+     "lift": 25.9,
+     "examples": [
+      {
+       "t": "PCG",
+       "co": "Pge",
+       "q": "Q4 '25",
+       "sp": "Patricia Kessler Poppe",
+       "text": "We'll be working with the commission on the time, you know, depending on their timing."
+      },
+      {
+       "t": "ES",
+       "co": "Eversource",
+       "q": "Q3 '25",
+       "sp": "John Marreira",
+       "text": "We would like to see some more constructive data points coming out of the commission before we reassess our capital redeployment."
+      },
+      {
+       "t": "PNW",
+       "co": "Pinnacle West",
+       "q": "Q1 '26",
+       "sp": "Ted Geisler",
+       "text": "And so that is a big part of what the workshop was about yesterday, and we really appreciate the commission taking time to learn and explore what these opportunities could be."
+      }
+     ]
+    },
+    {
+     "term": "utility",
+     "n": 20,
+     "companies": 11,
+     "lift": 16.7,
+     "examples": [
+      {
+       "t": "PPL",
+       "co": "PPL Corporation",
+       "q": "Q3 '26",
+       "sp": "Vincent Sorgi",
+       "text": "So maybe talk about the delta between this and, say, a regulated utility."
+      },
+      {
+       "t": "AES",
+       "co": "The Aes",
+       "q": "Q4 '25",
+       "sp": "Steve Coughlin",
+       "text": "And the other driver is utility rate base growth, which at roughly 11% as we have guided to."
+      },
+      {
+       "t": "CEG",
+       "co": "Constellation Energy",
+       "q": "Q3 '26",
+       "sp": "Joseph Dominguez",
+       "text": "It could be utility customers like in New York and some other things that we've been talking about."
+      }
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "q": "2014Q2",
+     "z": 0.4,
+     "eps": 5.19,
+     "n": 26
+    },
+    {
+     "q": "2014Q3",
+     "z": 0.37,
+     "eps": 4.97,
+     "n": 26
+    },
+    {
+     "q": "2014Q4",
+     "z": 0.25,
+     "eps": 4.26,
+     "n": 26
+    },
+    {
+     "q": "2015Q1",
+     "z": 0.03,
+     "eps": -0.91,
+     "n": 25
+    },
+    {
+     "q": "2015Q2",
+     "z": 0.2,
+     "eps": 0.44,
+     "n": 26
+    },
+    {
+     "q": "2015Q3",
+     "z": -0.43,
+     "eps": 0.16,
+     "n": 26
+    },
+    {
+     "q": "2015Q4",
+     "z": -0.18,
+     "eps": -1.93,
+     "n": 27
+    },
+    {
+     "q": "2016Q1",
+     "z": -0.47,
+     "eps": -2.32,
+     "n": 26
+    },
+    {
+     "q": "2016Q2",
+     "z": -0.09,
+     "eps": 4.67,
+     "n": 26
+    },
+    {
+     "q": "2016Q3",
+     "z": -0.32,
+     "eps": 3.93,
+     "n": 25
+    },
+    {
+     "q": "2016Q4",
+     "z": -0.49,
+     "eps": 4.81,
+     "n": 25
+    },
+    {
+     "q": "2017Q1",
+     "z": -0.36,
+     "eps": -1.26,
+     "n": 27
+    },
+    {
+     "q": "2017Q2",
+     "z": -0.43,
+     "eps": 1.66,
+     "n": 27
+    },
+    {
+     "q": "2017Q3",
+     "z": -0.5,
+     "eps": -0.02,
+     "n": 27
+    },
+    {
+     "q": "2017Q4",
+     "z": -0.21,
+     "eps": 5.56,
+     "n": 23
+    },
+    {
+     "q": "2018Q1",
+     "z": 0.51,
+     "eps": 5.14,
+     "n": 28
+    },
+    {
+     "q": "2018Q2",
+     "z": -0.05,
+     "eps": 4.8,
+     "n": 25
+    },
+    {
+     "q": "2018Q3",
+     "z": -0.03,
+     "eps": 2.15,
+     "n": 28
+    },
+    {
+     "q": "2018Q4",
+     "z": -0.03,
+     "eps": -0.22,
+     "n": 28
+    },
+    {
+     "q": "2019Q1",
+     "z": -0.09,
+     "eps": 0.03,
+     "n": 28
+    },
+    {
+     "q": "2019Q2",
+     "z": 0.01,
+     "eps": 5.31,
+     "n": 28
+    },
+    {
+     "q": "2019Q3",
+     "z": -0.21,
+     "eps": 4.45,
+     "n": 28
+    },
+    {
+     "q": "2019Q4",
+     "z": 0.12,
+     "eps": 2.88,
+     "n": 27
+    },
+    {
+     "q": "2020Q1",
+     "z": -0.1,
+     "eps": 1.5,
+     "n": 27
+    },
+    {
+     "q": "2020Q2",
+     "z": 0.48,
+     "eps": 0.05,
+     "n": 28
+    },
+    {
+     "q": "2020Q3",
+     "z": 0.05,
+     "eps": -1.03,
+     "n": 29
+    },
+    {
+     "q": "2020Q4",
+     "z": 0.29,
+     "eps": 0.88,
+     "n": 29
+    },
+    {
+     "q": "2021Q1",
+     "z": 0.29,
+     "eps": 0.02,
+     "n": 28
+    },
+    {
+     "q": "2021Q2",
+     "z": 0.26,
+     "eps": -1.16,
+     "n": 26
+    },
+    {
+     "q": "2021Q3",
+     "z": 0.11,
+     "eps": -0.63,
+     "n": 29
+    },
+    {
+     "q": "2021Q4",
+     "z": 0.17,
+     "eps": 4.12,
+     "n": 27
+    },
+    {
+     "q": "2022Q1",
+     "z": 0.15,
+     "eps": 1.83,
+     "n": 28
+    },
+    {
+     "q": "2022Q2",
+     "z": 0.22,
+     "eps": 4.99,
+     "n": 30
+    },
+    {
+     "q": "2022Q3",
+     "z": 0.16,
+     "eps": 7.28,
+     "n": 30
+    },
+    {
+     "q": "2022Q4",
+     "z": 0.18,
+     "eps": 1.78,
+     "n": 29
+    },
+    {
+     "q": "2023Q1",
+     "z": 0.19,
+     "eps": -1.75,
+     "n": 29
+    },
+    {
+     "q": "2023Q2",
+     "z": -0.1,
+     "eps": 7.5,
+     "n": 28
+    },
+    {
+     "q": "2023Q3",
+     "z": -0.05,
+     "eps": 7.55,
+     "n": 30
+    },
+    {
+     "q": "2023Q4",
+     "z": -0.18,
+     "eps": 3.85,
+     "n": 30
+    },
+    {
+     "q": "2024Q1",
+     "z": -0.22,
+     "eps": -1.28,
+     "n": 30
+    },
+    {
+     "q": "2024Q2",
+     "z": 0.31,
+     "eps": 6.17,
+     "n": 29
+    },
+    {
+     "q": "2024Q3",
+     "z": -0.29,
+     "eps": 4.81,
+     "n": 30
+    },
+    {
+     "q": "2024Q4",
+     "z": -0.04,
+     "eps": null,
+     "n": 30
+    },
+    {
+     "q": "2025Q4",
+     "z": -0.07,
+     "eps": null,
+     "n": 15
+    },
+    {
+     "q": "2026Q1",
+     "z": -0.27,
+     "eps": null,
+     "n": 21
+    },
+    {
+     "q": "2026Q2",
+     "z": -0.19,
+     "eps": null,
+     "n": 25
+    },
+    {
+     "q": "2026Q4",
+     "z": -0.68,
+     "eps": null,
+     "n": 29
+    }
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "term": "geopolitical",
+   "n": 91,
+   "hedgeRate": 0.53,
+   "examples": [
+    {
+     "t": "ETR",
+     "co": "Entergy",
+     "q": "Q2 '26",
+     "sp": "Andrew S Marsh",
+     "text": "Over the last few years, we have seen a lot of interest in onshoring because of geopolitical uncertainty."
+    },
+    {
+     "t": "AME",
+     "co": "Ametek",
+     "q": "Q2 '26",
+     "sp": "David Zapico",
+     "text": "But there's obviously some ongoing geopolitical uncertainty, and we're remaining prudent with our guidance."
+    },
+    {
+     "t": "AVY",
+     "co": "Avery Dennison",
+     "q": "Q1 '25",
+     "sp": "Deon Stander",
+     "text": "And no matter where there are policy changes, geopolitical risk, we tend to have scenarios planned out for those."
+    }
+   ]
+  },
+  {
+   "term": "conservative",
+   "n": 115,
+   "hedgeRate": 0.33,
+   "examples": [
+    {
+     "t": "APA",
+     "co": "Apa",
+     "q": "Q1 '25",
+     "sp": "Stephen J Riney",
+     "text": "We do believe that the $350 million is probably on the conservative end."
+    },
+    {
+     "t": "ALB",
+     "co": "Albemarle",
+     "q": "Q2 '26",
+     "sp": "Neal Sheorey",
+     "text": "And we are on purpose taking a conservative stance right now just because of the volatility we've seen in general."
+    },
+    {
+     "t": "IRM",
+     "co": "Iron Mountain",
+     "q": "Q1 '25",
+     "sp": "Barry A Hytinen",
+     "text": "And that that may be proved conservative, but we'd rather just plan that way and let you know that we see a lot of volume coming in 2025, thanks to our pipeline."
+    }
+   ]
+  },
+  {
+   "term": "macro",
+   "n": 244,
+   "hedgeRate": 0.28,
+   "examples": [
+    {
+     "t": "ARE",
+     "co": "Alexandria",
+     "q": "Q2 '26",
+     "sp": "Marc E Binda",
+     "text": "A lot will depend on where the industry goes and these macro factors."
+    },
+    {
+     "t": "CAG",
+     "co": "Conagra",
+     "q": "Q2 '26",
+     "sp": "Sean Connolly",
+     "text": "Sometimes the macro environment can make it challenging to do both at the same time."
+    },
+    {
+     "t": "COP",
+     "co": "Conocophillips",
+     "q": "Q1 '25",
+     "sp": "Ryan M Lance",
+     "text": "And I think the point you're getting at is it is in a macro that's growing maybe 1%, 1."
+    }
+   ]
+  },
+  {
+   "term": "range",
+   "n": 778,
+   "hedgeRate": 0.22,
+   "examples": [
+    {
+     "t": "AAPL",
+     "co": "Apple",
+     "q": "Q1 '26",
+     "sp": "Kevan Parekh",
+     "text": "And we landed roughly in that range, you know, at that level."
+    },
+    {
+     "t": "EA",
+     "co": "Electronic Arts",
+     "q": "Q1 '25",
+     "sp": "Stuart Canfield",
+     "text": "These changes to our underlying assumptions have shaped our revised guidance range, which we shared on January 22."
+    },
+    {
+     "t": "AJG",
+     "co": "Arthur J. Gallagher & Co.",
+     "q": "Q1 '25",
+     "sp": "Doug Howell",
+     "text": "So the difference of the $7 million, I'd put it up in the upper 7% range, somewhere pretty close to the base contingency."
+    }
+   ]
+  },
+  {
+   "term": "flat",
+   "n": 315,
+   "hedgeRate": 0.25,
+   "examples": [
+    {
+     "t": "ALLE",
+     "co": "Allegion",
+     "q": "Q3 '25",
+     "sp": "Mike Wagnes",
+     "text": "And at the beginning of the year and still expect full year to be roughly around that flat organic outlook."
+    },
+    {
+     "t": "APA",
+     "co": "Apa",
+     "q": "Q1 '25",
+     "sp": "Stephen J Riney",
+     "text": "Is that Permian roughly holds flat through that time period, and we're very confident we can do that and probably beyond 2029."
+    },
+    {
+     "t": "ALB",
+     "co": "Albemarle",
+     "q": "Q1 '25",
+     "sp": "Neal Sheorey",
+     "text": "All three scenarios reflect the results of assumed flat market pricing across the year in conjunction with energy storage's current book of business."
+    }
+   ]
+  },
+  {
+   "term": "estimate",
+   "n": 121,
+   "hedgeRate": 0.29,
+   "examples": [
+    {
+     "t": "ADM",
+     "co": "Adm",
+     "q": "Q1 '26",
+     "sp": "Juan Luciano",
+     "text": "We think when we put in our estimate, we think that it could be a $100 million."
+    },
+    {
+     "t": "FRT",
+     "co": "Federal Realty",
+     "q": "Q1 '26",
+     "sp": "Donald C Wood",
+     "text": "I would estimate that kind of what is in the comparable pool is probably 85%, 90%."
+    },
+    {
+     "t": "PSX",
+     "co": "Phillips 66",
+     "q": "Q2 '26",
+     "sp": "Kevin J Mitchell",
+     "text": "We said approximately $900 million at that point; that was our best estimate at that time."
+    }
+   ]
+  },
+  {
+   "term": "timing",
+   "n": 416,
+   "hedgeRate": 0.23,
+   "examples": [
+    {
+     "t": "AJG",
+     "co": "Arthur J. Gallagher & Co.",
+     "q": "Q1 '25",
+     "sp": "Doug Howell",
+     "text": "Right now, we've assumed that's just the timing of the deal."
+    },
+    {
+     "t": "AEE",
+     "co": "Ameren",
+     "q": "Q2 '26",
+     "sp": "Martin J Lyons",
+     "text": "But the timing of that relative to solar, I would say, is somewhat adjustable."
+    },
+    {
+     "t": "AMCR",
+     "co": "Amcor",
+     "q": "Q2 '26",
+     "sp": "Stephen Scherger",
+     "text": "The timing of that, of course, will be dependent upon when we actually see that occur."
+    }
+   ]
+  },
+  {
+   "term": "prudent",
+   "n": 138,
+   "hedgeRate": 0.28,
+   "examples": [
+    {
+     "t": "AMCR",
+     "co": "Amcor",
+     "q": "Q2 '26",
+     "sp": "Peter Konieczny",
+     "text": "I think it will be prudent to assume that it will happen over time."
+    },
+    {
+     "t": "EBAY",
+     "co": "Ebay",
+     "q": "Q1 '26",
+     "sp": "Jamie Iannone",
+     "text": "And we've been prudent about our go-forward assumption in those areas."
+    },
+    {
+     "t": "AME",
+     "co": "Ametek",
+     "q": "Q1 '26",
+     "sp": "Dave Zapico",
+     "text": "So I think what you might be seeing there is the guide's a little bit prudent."
+    }
+   ]
+  },
+  {
+   "term": "policy",
+   "n": 151,
+   "hedgeRate": 0.27,
+   "examples": [
+    {
+     "t": "ABBV",
+     "co": "Abbvie",
+     "q": "Q3 '25",
+     "sp": "Rob Michael",
+     "text": "But look, without policy details, we're not gonna speculate on the longer-term impact."
+    },
+    {
+     "t": "AME",
+     "co": "Ametek",
+     "q": "Q2 '26",
+     "sp": "David Zapico",
+     "text": "AMETEK policy is not to comment on market rumors or speculation related to M&A activity."
+    },
+    {
+     "t": "PPL",
+     "co": "Ppl",
+     "q": "Q4 '25",
+     "sp": "Vince Sorgi",
+     "text": "I would throw Reggie into the mix as well that seems to be a gating issue for energy policy discussions."
+    }
+   ]
+  },
+  {
+   "term": "reasonable",
+   "n": 100,
+   "hedgeRate": 0.29,
+   "examples": [
+    {
+     "t": "BA",
+     "co": "Boeing",
+     "q": "Q3 '25",
+     "sp": "Brian West",
+     "text": "I think the $3 billion net is the right reasonable assumption right now."
+    },
+    {
+     "t": "DXCM",
+     "co": "Dexcom",
+     "q": "Q1 '25",
+     "sp": "Jereme M Sylvain",
+     "text": "But I think that's a reasonable assumption to take a start into the year."
+    },
+    {
+     "t": "AON",
+     "co": "Aon",
+     "q": "Q1 '25",
+     "sp": "Edmund Reese",
+     "text": "I think it's a reasonable assumption to have that it would be zero to two points impact this year here."
+    }
+   ]
+  },
+  {
+   "term": "potential",
+   "n": 400,
+   "hedgeRate": 0.21,
+   "examples": [
+    {
+     "t": "AME",
+     "co": "Ametek",
+     "q": "Q2 '26",
+     "sp": "Deane Dray",
+     "text": "There were some unconfirmed media reports about a potential sizable deal you all are looking at."
+    },
+    {
+     "t": "AEE",
+     "co": "Ameren",
+     "q": "Q1 '26",
+     "sp": "Martin J Lyons",
+     "text": "And I would say, depending upon the ramp rates, gives us the potential to even achieve above that."
+    },
+    {
+     "t": "ADSK",
+     "co": "Autodesk",
+     "q": "Q1 '25",
+     "sp": "Janesh Moorjani",
+     "text": "And then, we did factor in some level of risk potential associated with the restructuring plans and the CRO transition."
+    }
+   ]
+  },
+  {
+   "term": "tariffs",
+   "n": 315,
+   "hedgeRate": 0.22,
+   "examples": [
+    {
+     "t": "D",
+     "co": "Dominion Energy",
+     "q": "Q1 '25",
+     "sp": "Robert M Blue",
+     "text": "You know, it's really too early to say how potential tariffs might affect this project."
+    },
+    {
+     "t": "OMC",
+     "co": "Omnicom",
+     "q": "Q3 '25",
+     "sp": "Phil Angelastro",
+     "text": "Some of them certainly probably paused a little bit when the first round of tariffs came out in early April."
+    },
+    {
+     "t": "CAG",
+     "co": "Conagra",
+     "q": "Q2 '26",
+     "sp": "Dave Marberger",
+     "text": "There has been some volatility, obviously, with the IEEP tariffs, but then we have the new tariffs that have come in."
+    }
+   ]
+  }
+ ]
+}
