@@ -5,15 +5,20 @@ two horizons (earnings_signals/price_drift.py) into
 data/processed/price_outcomes.parquet.
 
 The provider is pluggable (earnings_signals/price_providers.py):
-- FMP_API_KEY set          -> Financial Modeling Prep (bulk; one run does the
-                              whole panel in minutes).
-- ALPHAVANTAGE_API_KEY set -> Alpha Vantage (use when that is your key). The
-                              free tier is ~25 requests/day, so runs are
-                              RESUMABLE: each run skips tickers already in the
-                              parquet and stops cleanly when the daily limit is
-                              hit, so coverage accumulates over several days.
-PRICE_PROVIDER (auto/fmp/alphavantage, default auto) forces the choice;
+- FMP_API_KEY set -> Financial Modeling Prep (bulk; one run does the whole
+  panel in minutes; needs a plan with historical-chart access).
+- otherwise      -> Stooq (keyless CSV, split/dividend-adjusted closes;
+  IP-rate-limited, so runs are RESUMABLE and stop cleanly at the cap).
+- ALPHAVANTAGE_API_KEY is honored only when forced with
+  PRICE_PROVIDER=alphavantage: its free-tier cap is per-IP as well as per-key,
+  so it never works from shared CI runners, and its free closes are unadjusted.
+PRICE_PROVIDER (auto/fmp/stooq/alphavantage, default auto) forces the choice;
 PRICE_MAX_TICKERS caps tickers per run (0 = no cap).
+
+Resume semantics: a ticker is re-fetched when it has panel/recent calls not
+yet in the parquet, or outcome rows still null although the full forward
+window has since passed — so the same workflow both backfills and refreshes
+new quarters as they complete.
 
 Runs where there is a key and open egress — the price-outcomes GitHub Actions
 workflow — not the restricted sandbox. The drift math and the provider parsing
@@ -33,16 +38,23 @@ from earnings_signals.price_providers import (
     ALPHAVANTAGE_URL,
     FMP_URL,
     FROM_DATE,
+    STOOQ_URL,
     PremiumRequired,
     RateLimited,
     parse_alphavantage,
     parse_fmp,
+    parse_stooq,
     resolve_provider,
+    stooq_symbol,
 )
 
 PANEL = "data/processed/sp500_uncertainty_features.parquet"
+RECENT = "data/processed/recent_uncertainty_signals.parquet"
 OUT = "data/processed/price_outcomes.parquet"
-SLEEP_S = {"fmp": 0.2, "alphavantage": 1.0}
+SLEEP_S = {"fmp": 0.2, "stooq": 0.6, "alphavantage": 1.0}
+# A 63-trading-day window needs ~92 calendar days; past this, a null outcome
+# means the fetch was incomplete, not that the window hasn't closed yet.
+WINDOW_DONE_DAYS = 100
 
 
 def fetch_fmp(ticker: str, api_key: str, to_date: str) -> tuple[list[str], list[float]]:
@@ -81,6 +93,28 @@ def fetch_alphavantage(ticker: str, api_key: str) -> tuple[list[str], list[float
         return parse_alphavantage(_call("TIME_SERIES_DAILY"))
 
 
+def fetch_stooq(ticker: str, to_date: str) -> tuple[list[str], list[float]]:
+    """Ascending (dates, closes) for one ticker from Stooq's keyless daily CSV.
+
+    Short timeouts on purpose: Stooq tar-pits connections from IPs it
+    dislikes (datacenter ranges included) — it accepts and then sends
+    nothing — so a generous timeout turns a blocked run into hours of
+    hanging instead of a quick, resumable failure.
+    """
+    r = requests.get(
+        STOOQ_URL,
+        params={
+            "s": stooq_symbol(ticker),
+            "i": "d",
+            "d1": FROM_DATE.replace("-", ""),
+            "d2": to_date.replace("-", ""),
+        },
+        timeout=(5, 15),
+    )
+    r.raise_for_status()
+    return parse_stooq(r.text)
+
+
 def main() -> None:
     fmp_key = os.environ.get("FMP_API_KEY")
     av_key = os.environ.get("ALPHAVANTAGE_API_KEY")
@@ -94,19 +128,38 @@ def main() -> None:
     print(f"provider: {provider}")
 
     panel = pd.read_parquet(PANEL)
-    calls = panel.dropna(subset=["earnings_date"])[
-        ["ticker", "datacqtr", "year", "quarter", "earnings_date"]
-    ].drop_duplicates()
-    to_date = str(pd.Timestamp.utcnow().date() + pd.Timedelta(days=1))
+    cols = ["ticker", "datacqtr", "year", "quarter", "earnings_date"]
+    calls = panel.dropna(subset=["earnings_date"])[cols].drop_duplicates()
+    if os.path.exists(RECENT):  # calibrated live layer: newest quarters
+        recent = pd.read_parquet(RECENT).dropna(subset=["earnings_date"])[cols]
+        calls = pd.concat([calls, recent], ignore_index=True).drop_duplicates(
+            ["ticker", "datacqtr"], keep="first"
+        )
+    today = pd.Timestamp.utcnow().date()
+    to_date = str(today + pd.Timedelta(days=1))
 
-    # Resume: skip tickers already fetched (matters for the AV free-tier daily
-    # cap — coverage builds up across runs instead of restarting each time).
+    # Resume + refresh: a ticker needs fetching when it has calls not yet in
+    # the parquet, or rows still null although the forward window has closed
+    # (the fetch ran before the window finished). Fully-covered tickers are
+    # skipped, so coverage accumulates across rate-limited runs and new
+    # quarters refresh as they complete.
     existing = pd.read_parquet(OUT) if os.path.exists(OUT) else None
-    done = set(existing["ticker"].unique()) if existing is not None else set()
-    if done:
-        print(f"resuming: {len(done)} tickers already in {OUT}")
-
-    todo = [t for t in calls["ticker"].unique() if t not in done]
+    if existing is not None:
+        have = set(zip(existing["ticker"], existing["datacqtr"], strict=True))
+        missing = {
+            t for t, q in zip(calls["ticker"], calls["datacqtr"], strict=True) if (t, q) not in have
+        }
+        window_done = pd.to_datetime(existing["earnings_date"]).dt.date < today - pd.Timedelta(
+            days=WINDOW_DONE_DAYS
+        )
+        incomplete = set(existing.loc[existing["ret_fwd_q"].isna() & window_done, "ticker"])
+        todo = sorted(missing | incomplete)
+        print(
+            f"resuming: {existing['ticker'].nunique()} tickers in {OUT}; "
+            f"{len(missing)} with new calls, {len(incomplete)} with stale null outcomes"
+        )
+    else:
+        todo = sorted(calls["ticker"].unique())
     if max_tickers:
         todo = todo[:max_tickers]
 
@@ -117,6 +170,8 @@ def main() -> None:
         try:
             if provider == "fmp":
                 dates, closes = fetch_fmp(ticker, fmp_key, to_date)
+            elif provider == "stooq":
+                dates, closes = fetch_stooq(ticker, to_date)
             else:
                 dates, closes = fetch_alphavantage(ticker, av_key)
         except RateLimited as e:
