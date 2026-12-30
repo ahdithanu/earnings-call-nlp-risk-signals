@@ -1,0 +1,11 @@
+merged calls with both a price outcome and Q&A density: 19096 (472 tickers)
+
+=== 5-day post-call reaction: ret_5d ~ density_z + FE (SE clustered by ticker) ===
+n = 18670
+  ticker FE: coef on density_z = -0.018 % per 1 SD (t=-0.33, p=0.741)
+  ticker + quarter FE: coef on density_z = -0.094 % per 1 SD (t=-1.72, p=0.085)
+
+=== next-quarter drift (~63 trading days): ret_fwd_q ~ density_z + FE (SE clustered by ticker) ===
+n = 18670
+  ticker FE: coef on density_z = +0.381 % per 1 SD (t=+2.49, p=0.013)
+  ticker + quarter FE: coef on density_z = -0.002 % per 1 SD (t=-0.02, p=0.986)
