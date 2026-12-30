@@ -2,6 +2,8 @@ name: Price outcomes (post-call drift)
 
 # Builds the price-drift outcomes the restricted dev sandbox can't fetch.
 # auto = FMP when FMP_API_KEY is set (bulk; needs chart access on the plan),
+# then Massive when MASSIVE_API_KEY is set (adjusted bars; free tier is
+# 5 req/min with a two-year window — fine for refreshing open windows),
 # else keyless Stooq. Alpha Vantage runs only when forced: its free-tier cap
 # is per-IP and GitHub's shared runner IPs have usually spent it already.
 # Runs are resumable — rerun to accumulate coverage if a rate limit stops one.
@@ -13,7 +15,7 @@ on:
       provider:
         description: "Price provider"
         type: choice
-        options: [auto, fmp, stooq, alphavantage]
+        options: [auto, fmp, massive, stooq, alphavantage]
         default: auto
       max_tickers:
         description: "Cap tickers this run (0 = all; use for AV free tier)"
@@ -49,6 +51,7 @@ jobs:
       - name: Fetch prices and analyze drift
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
           ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
           PRICE_PROVIDER: ${{ inputs.provider }}
           PRICE_MAX_TICKERS: ${{ inputs.max_tickers }}

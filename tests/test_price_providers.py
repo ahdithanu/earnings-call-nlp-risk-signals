@@ -111,3 +111,50 @@ def test_parse_stooq_no_data_and_html():
 def test_parse_stooq_daily_cap_is_rate_limit():
     with pytest.raises(RateLimited):
         parse_stooq("Exceeded the daily hits limit")
+
+
+def test_parse_massive_bars_and_order():
+    from earnings_signals.price_providers import parse_massive
+
+    # t is ms-epoch; rows deliberately out of order
+    payload = {
+        "status": "DELAYED",
+        "results": [
+            {"t": 1767052800000, "c": 101.5},  # 2025-12-30
+            {"t": 1766966400000, "c": 100.0},  # 2025-12-29
+        ],
+    }
+    dates, closes = parse_massive(payload)
+    assert dates == sorted(dates)
+    assert closes[dates.index(max(dates))] == 101.5
+
+
+def test_parse_massive_entitlement_and_rate_errors():
+    import pytest
+
+    from earnings_signals.price_providers import PremiumRequired, RateLimited, parse_massive
+
+    with pytest.raises(PremiumRequired):
+        parse_massive({"status": "NOT_AUTHORIZED", "message": "upgrade your plan"})
+    with pytest.raises(RateLimited):
+        parse_massive({"status": "ERROR", "error": "exceeded the maximum requests per minute"})
+    assert parse_massive({"status": "OK", "results": []}) == ([], [])
+    assert parse_massive("junk") == ([], [])
+
+
+def test_massive_from_date_clamps_to_two_years():
+    from earnings_signals.price_providers import FROM_DATE, massive_from_date
+
+    assert massive_from_date("2026-12-30") == "2025-02-08"  # 690 days back
+    assert massive_from_date("2014-01-01") == FROM_DATE  # never before the panel start
+
+
+def test_resolve_provider_massive():
+    from earnings_signals.price_providers import resolve_provider
+
+    # forced: allowed even with no visible key (proxy-injected in cloud sessions)
+    assert resolve_provider("massive", False, False) == "massive"
+    # auto: fmp first, then massive when available, else stooq
+    assert resolve_provider("auto", True, False, massive_ok=True) == "fmp"
+    assert resolve_provider("auto", False, False, massive_ok=True) == "massive"
+    assert resolve_provider("auto", False, False, massive_ok=False) == "stooq"
