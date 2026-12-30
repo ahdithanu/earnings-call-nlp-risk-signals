@@ -129,6 +129,49 @@
       <p style="margin: 16px 0 0; color: #5b6478; font-size: 13px; max-width: 72ch; text-wrap: pretty;">A high reading is a prompt to read the transcript, not a forecast — the panel effect is real but modest, and any single company's number is noisy.</p>
     </section>
 
+    <!-- ============ SCREENER ============ -->
+    <section id="screenerSect" style="padding: 56px 0 8px; border-top: 1px solid #232937;" hidden>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5b6478; margin-bottom: 8px;">SCREENER — SLICE THE LATEST CALLS</div>
+      <p style="margin: 0 0 20px; color: #a7aec0; font-size: 14px; max-width: 64ch; text-wrap: pretty;">Every covered company's most recent scored call. Filter by sector, signal level, and direction of change; click a column to sort, click a row to open the company's chart and readout.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px;">
+        <select id="scrSector" style="background: #151926; border: 1px solid #2b3345; color: #e8eaf0; font: inherit; padding: 8px 10px;"></select>
+        <select id="scrSignal" style="background: #151926; border: 1px solid #2b3345; color: #e8eaf0; font: inherit; padding: 8px 10px;">
+          <option value="all">Any signal</option>
+          <option value="hi2">Elevated ≥ +2 SD</option>
+          <option value="hi1">Elevated ≥ +1 SD</option>
+          <option value="mid">Normal ±1 SD</option>
+          <option value="lo1">Subdued ≤ −1 SD</option>
+        </select>
+        <select id="scrChange" style="background: #151926; border: 1px solid #2b3345; color: #e8eaf0; font: inherit; padding: 8px 10px;">
+          <option value="all">Any change</option>
+          <option value="up">Rising vs prev call</option>
+          <option value="down">Falling vs prev call</option>
+        </select>
+        <label style="display: flex; align-items: center; gap: 7px; color: #a7aec0; cursor: pointer;">
+          <input id="scrFresh" type="checkbox" checked style="accent-color: #e8b04b;"> fresh calls only
+        </label>
+        <span id="scrCount" style="color: #5b6478; margin-left: auto;"></span>
+      </div>
+      <div style="border: 1px solid #2b3345; background: #131725; overflow-x: auto;">
+        <table id="scrTable" style="width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px;">
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+      <p style="margin: 16px 0 0; color: #5b6478; font-size: 13px; max-width: 72ch; text-wrap: pretty;">Z is the latest call against that company's own prior calls (out-of-sample). “Fresh” = within one quarter of the newest call in the corpus; stale rows are a lagging source, not a live signal.</p>
+    </section>
+
+    <!-- ============ REPORT CARD ============ -->
+    <section id="reportCardSect" style="padding: 56px 0 8px; border-top: 1px solid #232937;" hidden>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5b6478; margin-bottom: 8px;">REPORT CARD — WHAT ACTUALLY HAPPENED AFTER THE CALLS</div>
+      <p style="margin: 0 0 20px; color: #a7aec0; font-size: 14px; max-width: 66ch; text-wrap: pretty;">Every scored call since 2013, bucketed into deciles of hedging intensity (z vs that company's own history), against what followed. The honest two-sided result: heavy hedging precedes weaker <em>fundamentals</em> — next-quarter EPS growth sags in the top deciles — but once you compare within the same calendar quarter, it does <em>not</em> predict the <em>stock</em>. The market prices the call; the signal's value is knowing which filings to read first.</p>
+      <div style="border: 1px solid #2b3345; background: #131725; overflow-x: auto;">
+        <table id="rcTable" style="width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px;">
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+      <p style="margin: 16px 0 0; color: #5b6478; font-size: 13px; max-width: 76ch; text-wrap: pretty;">n = <span id="rcN"></span> calls, <span id="rcTickers"></span> tickers with both a scored Q&amp;A and a price history. Returns are split- and dividend-adjusted daily closes (single retail source; 21 of 494 panel tickers unavailable), winsorized 1/99, shown relative to the same-quarter average across covered calls — the descriptive analog of the regression's quarter fixed effects. 5-day = immediate reaction; 63 trading days ≈ one quarter. Measured, not promised; nothing here is investment advice.</p>
+    </section>
+
     <!-- ============ LIVE SCORER ============ -->
     <section id="scorer" style="padding: 56px 0 8px; border-top: 1px solid #232937;" hidden>
       <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5b6478; margin-bottom: 8px;">TRY IT — SCORE YOUR OWN TEXT</div>
@@ -427,6 +470,129 @@ function renderWatchlist() {
   });
 }
 
+// ---------- screener ----------
+const SCREENER = DATA.screener || [];
+const scrState = { sort: "z", dir: -1 };
+const SCR_COLS = [
+  { key: "t", label: "TICKER" },
+  { key: "co", label: "COMPANY" },
+  { key: "sec", label: "SECTOR" },
+  { key: "q", label: "QTR" },
+  { key: "dens", label: "DENSITY", num: true },
+  { key: "z", label: "Z VS OWN HISTORY", num: true },
+  { key: "pct", label: "PCTILE", num: true },
+  { key: "chg", label: "Δ PREV", num: true },
+];
+function fmtSigned(v, dp) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(dp); }
+function screenerRows() {
+  const sec = $("scrSector").value, sig = $("scrSignal").value, chg = $("scrChange").value;
+  const fresh = $("scrFresh").checked;
+  let rows = SCREENER.filter((r) =>
+    (sec === "all" || r.sec === sec) &&
+    (sig === "all" || (sig === "hi2" ? r.z >= 2 : sig === "hi1" ? r.z >= 1 : sig === "lo1" ? r.z <= -1 : Math.abs(r.z) < 1)) &&
+    (chg === "all" || (chg === "up" ? r.chg > 0 : r.chg < 0)) &&
+    (!fresh || r.behind <= 1));
+  const k = scrState.sort, d = scrState.dir;
+  rows.sort((a, b) => {
+    const av = a[k], bv = b[k];
+    return (typeof av === "number" ? av - bv : String(av).localeCompare(String(bv))) * d;
+  });
+  return rows;
+}
+function renderScreener() {
+  if (!SCREENER.length) return;
+  const head = document.querySelector("#scrTable thead");
+  head.innerHTML = "<tr>" + SCR_COLS.map((c) =>
+    `<th data-key="${c.key}" style="padding:10px 12px;text-align:${c.num ? "right" : "left"};color:${scrState.sort === c.key ? "#e0ae5f" : "#5b6478"};font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;font-weight:500;cursor:pointer;white-space:nowrap;border-bottom:1px solid #2b3345;">${c.label}${scrState.sort === c.key ? (scrState.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("") + "</tr>";
+  head.querySelectorAll("th").forEach((th) => th.addEventListener("click", () => {
+    const k = th.dataset.key;
+    if (scrState.sort === k) scrState.dir *= -1;
+    else { scrState.sort = k; scrState.dir = SCR_COLS.find((c) => c.key === k).num ? -1 : 1; }
+    renderScreener();
+  }));
+  const rows = screenerRows();
+  $("scrCount").textContent = rows.length + " of " + SCREENER.length + " companies";
+  const body = document.querySelector("#scrTable tbody");
+  body.innerHTML = "";
+  rows.slice(0, 120).forEach((r) => {
+    const zColor = r.z >= 1 ? C_HEDGE : (r.z <= -1 ? C_EPS : "#a7aec0");
+    const known = COMPANIES.some((c) => c.ticker === r.t);
+    const tr = document.createElement("tr");
+    tr.className = "row";
+    tr.style.cssText = "border-top:1px solid #1c2230;" + (known ? "cursor:pointer;" : "") + (r.behind > 1 ? "opacity:0.45;" : "");
+    tr.innerHTML =
+      `<td class="mono" style="padding:9px 12px;color:#e0ae5f;font-weight:600;">${r.t}</td>` +
+      `<td style="padding:9px 12px;color:#a7aec0;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.co)}</td>` +
+      `<td style="padding:9px 12px;color:#5b6478;white-space:nowrap;">${escapeHtml(r.sec)}</td>` +
+      `<td class="mono" style="padding:9px 12px;color:#5b6478;white-space:nowrap;">${escapeHtml(r.q)}${r.behind > 1 ? ` <span style="font-size:11px;">(−${r.behind}q)</span>` : ""}</td>` +
+      `<td class="mono" style="padding:9px 12px;text-align:right;color:#a7aec0;">${r.dens.toFixed(2)}</td>` +
+      `<td class="mono" style="padding:9px 12px;text-align:right;color:${zColor};">${fmtSigned(r.z, 2)}</td>` +
+      `<td class="mono" style="padding:9px 12px;text-align:right;color:#a7aec0;">${Math.round(r.pct)}</td>` +
+      `<td class="mono" style="padding:9px 12px;text-align:right;color:${r.chg > 0 ? C_HEDGE : C_EPS};">${fmtSigned(r.chg, 2)}</td>`;
+    if (known) tr.addEventListener("click", () => {
+      selectCompany(r.t);
+      document.querySelector("main").scrollIntoView({ behavior: "smooth" });
+    });
+    body.appendChild(tr);
+  });
+  if (rows.length > 120) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="8" style="padding:10px 12px;color:#5b6478;font-size:12.5px;border-top:1px solid #1c2230;">…and ${rows.length - 120} more — narrow the filters or sort to bring them up.</td>`;
+    body.appendChild(tr);
+  }
+  if (!rows.length) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="8" style="padding:14px 12px;color:#5b6478;font-size:13px;border-top:1px solid #1c2230;">No companies match these filters — try unticking “fresh calls only” or widening the signal band.</td>`;
+    body.appendChild(tr);
+  }
+}
+function initScreener() {
+  if (!SCREENER.length) return;
+  $("screenerSect").hidden = false;
+  const secs = [...new Set(SCREENER.map((r) => r.sec))].sort();
+  $("scrSector").innerHTML = '<option value="all">All sectors</option>' +
+    secs.map((s) => `<option>${escapeHtml(s)}</option>`).join("");
+  ["scrSector", "scrSignal", "scrChange", "scrFresh"].forEach((id) =>
+    $(id).addEventListener("change", renderScreener));
+  renderScreener();
+}
+
+// ---------- report card ----------
+function renderReportCard() {
+  const rc = DATA.reportCard;
+  if (!rc || !rc.rows || !rc.rows.length) return;
+  $("reportCardSect").hidden = false;
+  $("rcN").textContent = fmtInt(rc.n);
+  $("rcTickers").textContent = rc.tickers;
+  const maxAbs = (k) => Math.max(0.1, ...rc.rows.map((r) => Math.abs(r[k] ?? 0)));
+  const mE = maxAbs("eps"), mR = maxAbs("ret");
+  // diverging bar in a 140px cell: center line, positive grows right (blue), negative left (brick)
+  const bar = (v, m) => {
+    if (v == null) return "";
+    const w = Math.min(1, Math.abs(v) / m) * 46;
+    const color = v >= 0 ? C_EPS : "#d0776a";
+    const x = v >= 0 ? 50 : 50 - w;
+    return `<svg width="100" height="12" style="display:block;"><line x1="50" x2="50" y1="0" y2="12" stroke="#2b3345"/><rect x="${x.toFixed(1)}" y="2" width="${Math.max(1.5, w).toFixed(1)}" height="8" fill="${color}" opacity="0.8"/></svg>`;
+  };
+  const th = (label, right) => `<th style="padding:10px 12px;text-align:${right ? "right" : "left"};color:#5b6478;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;font-weight:500;white-space:nowrap;border-bottom:1px solid #2b3345;">${label}</th>`;
+  document.querySelector("#rcTable thead").innerHTML = "<tr>" +
+    th("HEDGING DECILE") + th("AVG Z", 1) + th("CALLS", 1) +
+    th("NEXT-Q EPS GROWTH", 1) + th("") +
+    th("NEXT-Q RETURN VS QTR AVG", 1) + th("") + th("5-DAY VS QTR AVG", 1) + "</tr>";
+  const label = (d) => d === 1 ? "D1 · most subdued" : d === 10 ? "D10 · most elevated" : "D" + d;
+  document.querySelector("#rcTable tbody").innerHTML = rc.rows.map((r) =>
+    `<tr style="border-top:1px solid #1c2230;">` +
+    `<td class="mono" style="padding:9px 12px;color:${r.d >= 9 ? C_HEDGE : r.d <= 2 ? C_EPS : "#a7aec0"};white-space:nowrap;">${label(r.d)}</td>` +
+    `<td class="mono" style="padding:9px 12px;text-align:right;color:#5b6478;">${fmtSigned(r.z, 2)}</td>` +
+    `<td class="mono" style="padding:9px 12px;text-align:right;color:#5b6478;">${fmtInt(r.n)}</td>` +
+    `<td class="mono" style="padding:9px 12px;text-align:right;color:#e8eaf0;">${r.eps == null ? "—" : fmtSigned(r.eps, 2) + "%"}</td>` +
+    `<td style="padding:9px 0 9px 4px;">${bar(r.eps, mE)}</td>` +
+    `<td class="mono" style="padding:9px 12px;text-align:right;color:#e8eaf0;">${fmtSigned(r.ret, 2)}%</td>` +
+    `<td style="padding:9px 0 9px 4px;">${bar(r.ret, mR)}</td>` +
+    `<td class="mono" style="padding:9px 12px;text-align:right;color:#a7aec0;">${fmtSigned(r.ret5, 2)}%</td>` +
+    `</tr>`).join("");
+}
+
 // ---------- events ----------
 function initEvents() {
   const input = $("ticker-search");
@@ -459,6 +625,8 @@ renderPanel();
 renderSelection();
 drawChart();
 renderWatchlist();
+initScreener();
+renderReportCard();
 initEvents();
 </script>
 </body>
