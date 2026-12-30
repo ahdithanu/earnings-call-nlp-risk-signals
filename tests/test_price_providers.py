@@ -5,7 +5,9 @@ from earnings_signals.price_providers import (
     RateLimited,
     parse_alphavantage,
     parse_fmp,
+    parse_stooq,
     resolve_provider,
+    stooq_symbol,
 )
 
 
@@ -65,7 +67,9 @@ def test_parse_alphavantage_error_and_junk():
 
 def test_resolve_provider_auto_prefers_fmp():
     assert resolve_provider("auto", has_fmp=True, has_alphavantage=True) == "fmp"
-    assert resolve_provider("auto", has_fmp=False, has_alphavantage=True) == "alphavantage"
+    # auto never falls back to Alpha Vantage (per-IP cap, unadjusted closes):
+    # with no FMP key it picks keyless Stooq, whatever other keys exist.
+    assert resolve_provider("auto", has_fmp=False, has_alphavantage=True) == "stooq"
 
 
 def test_resolve_provider_forced():
@@ -76,8 +80,34 @@ def test_resolve_provider_forced():
         resolve_provider("alphavantage", has_fmp=True, has_alphavantage=False)
 
 
-def test_resolve_provider_none_and_unknown():
-    with pytest.raises(ValueError):
-        resolve_provider("auto", has_fmp=False, has_alphavantage=False)
+def test_resolve_provider_keyless_and_unknown():
+    # no keys is fine now - Stooq needs none
+    assert resolve_provider("auto", has_fmp=False, has_alphavantage=False) == "stooq"
+    assert resolve_provider("stooq", has_fmp=False, has_alphavantage=False) == "stooq"
     with pytest.raises(ValueError):
         resolve_provider("bogus", has_fmp=True, has_alphavantage=True)
+
+
+def test_stooq_symbol_mapping():
+    assert stooq_symbol("AAPL") == "aapl.us"
+    assert stooq_symbol("BRK.B") == "brk-b.us"
+
+
+def test_parse_stooq_csv():
+    text = (
+        "Date,Open,High,Low,Close,Volume\n2024-01-03,1,2,0,110.0,500\n2024-01-02,1,2,0,100.0,400\n"
+    )
+    dates, closes = parse_stooq(text)
+    assert dates == ["2024-01-02", "2024-01-03"]
+    assert closes == [100.0, 110.0]
+
+
+def test_parse_stooq_no_data_and_html():
+    assert parse_stooq("No data") == ([], [])
+    assert parse_stooq("<html><body>error</body></html>") == ([], [])
+    assert parse_stooq("") == ([], [])
+
+
+def test_parse_stooq_daily_cap_is_rate_limit():
+    with pytest.raises(RateLimited):
+        parse_stooq("Exceeded the daily hits limit")
