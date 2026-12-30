@@ -19,6 +19,7 @@ Choices, kept consistent with scripts/analyze_uncertainty_growth.py:
 
 import json
 import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -30,6 +31,7 @@ RECENT = "data/processed/recent_uncertainty_signals.parquet"
 PANEL_STATS = "results/panel_stats.json"
 INSIGHTS_JSON = "data/processed/latest_insights.json"
 PRICE_OUTCOMES = "data/processed/price_outcomes.parquet"
+EPS_OUTCOMES = "data/processed/eps_outcomes.parquet"
 SIGNALS_CSV = "results/latest_uncertainty_signals.csv"
 TEMPLATE = "web/index.template.html"
 OUT = "web/index.html"
@@ -134,8 +136,39 @@ def main() -> None:
     lo, hi = df["eps_ttm_growth_next_q"].quantile([WINSOR_PCT, 1 - WINSOR_PCT])
     df["eps_w"] = df["eps_ttm_growth_next_q"].clip(lo, hi)
 
-    # Recent quarters (2025Q2+) from the calibrated live source: density-only,
-    # no realized EPS yet. Keyed by ticker for append below.
+    # Reported-EPS outcomes (street basis, split-adjusted) for calls the
+    # Compustat-based panel column no longer covers. Two join paths:
+    # fiscal (ticker, year, quarter) for the recent layer, whose labels come
+    # from the companies' own fiscal calendars (same convention as the
+    # source), and call-date matching (±5 days) for panel rows, whose
+    # datafqtr is Compustat's fiscal labeling and does NOT match company
+    # fiscal labels for offset-fiscal-year companies.
+    eps_fiscal_lk: dict[tuple[str, int, int], float] = {}
+    eps_by_ticker_dates: dict[str, list[tuple[pd.Timestamp, float]]] = {}
+    if Path(EPS_OUTCOMES).exists():
+        eo = pd.read_parquet(EPS_OUTCOMES).dropna(subset=["eps_ttm_growth_next_q"])
+        for r in eo.itertuples():
+            g_w = float(min(max(r.eps_ttm_growth_next_q, lo), hi))
+            eps_fiscal_lk[(r.ticker, int(r.year), int(r.quarter))] = g_w
+            if r.report_date:
+                eps_by_ticker_dates.setdefault(r.ticker, []).append(
+                    (pd.Timestamp(r.report_date), g_w)
+                )
+    call_dates = pd.read_parquet(PRICE_OUTCOMES, columns=["ticker", "datacqtr", "earnings_date"])
+    call_date_lk = {
+        (r.ticker, r.datacqtr): pd.Timestamp(r.earnings_date) for r in call_dates.itertuples()
+    }
+
+    def eps_fill_by_date(ticker: str, datacqtr: str) -> float | None:
+        date = call_date_lk.get((ticker, datacqtr))
+        events = eps_by_ticker_dates.get(ticker)
+        if date is None or not events:
+            return None
+        best = min(events, key=lambda e: abs((e[0] - date).days))
+        return best[1] if abs((best[0] - date).days) <= 5 else None
+
+    # Recent quarters (2025Q2+) from the calibrated live source. EPS outcomes
+    # come from the reported-EPS lookup where realized; returns from prices.
     recent = pd.read_parquet(RECENT).sort_values(["ticker", "year", "quarter"])
     recent_by_ticker = dict(tuple(recent.groupby("ticker")))
     n_recent = 0
@@ -145,13 +178,20 @@ def main() -> None:
     report_card, outcome_lookup = build_report_card(df)
 
     companies = []
+    n_eps_fill = 0
     for ticker, g in df.groupby("ticker"):
         quarters = []
         for r in g.itertuples():
+            if pd.isna(r.eps_w):
+                eps = eps_fill_by_date(ticker, r.datacqtr)
+                if eps is not None:
+                    n_eps_fill += 1
+            else:
+                eps = float(r.eps_w)
             q = {
                 "label": f"Q{int(r.quarter)} '{int(r.year) % 100:02d}",
                 "density": round(float(r.uncertainty_density_qa), 2),
-                "eps": None if pd.isna(r.eps_w) else round(float(r.eps_w), 1),
+                "eps": None if eps is None else round(eps, 1),
             }
             ret = outcome_lookup.get((ticker, r.datacqtr))
             if ret is not None:
@@ -162,20 +202,23 @@ def main() -> None:
         # price outcome may be — the forward window closes in ~3 months)
         for r in recent_by_ticker.get(ticker, pd.DataFrame()).itertuples():
             ret = outcome_lookup.get((ticker, f"{int(r.year)}Q{int(r.quarter)}"))
+            eps = eps_fiscal_lk.get((ticker, int(r.year), int(r.quarter)))
+            if eps is not None:
+                n_eps_fill += 1
             quarters.append(
                 {
                     "label": f"Q{int(r.quarter)} '{int(r.year) % 100:02d}",
                     "density": round(float(r.uncertainty_density_qa), 2),
-                    "eps": None,
+                    "eps": None if eps is None else round(eps, 1),
                     **({"ret": ret} if ret is not None else {}),
                 }
             )
             n_recent += 1
-        # r is computed only on quarters with a realized EPS outcome, so the
-        # density-only recent quarters do not affect it
-        pairs = g.dropna(subset=["eps_w"])
+        # within-company correlation over every plotted quarter with a
+        # realized EPS outcome (panel and reported-EPS fills alike)
+        pairs = [(q["density"], q["eps"]) for q in quarters if q["eps"] is not None]
         r_val = (
-            round(float(np.corrcoef(pairs["uncertainty_density_qa"], pairs["eps_w"])[0, 1]), 2)
+            round(float(np.corrcoef([p[0] for p in pairs], [p[1] for p in pairs])[0, 1]), 2)
             if len(pairs) >= MIN_PAIRS_FOR_R
             else None
         )
@@ -256,7 +299,8 @@ def main() -> None:
     n_q = sum(len(c["quarters"]) for c in companies)
     print(
         f"wrote {OUT}: {len(companies)} companies, {n_q} quarters "
-        f"({n_recent} recent density-only), eps winsorized at [{lo:.1f}, {hi:.1f}]"
+        f"({n_recent} recent), eps winsorized at [{lo:.1f}, {hi:.1f}], "
+        f"{n_eps_fill} quarters filled from reported EPS"
     )
     print(
         "report card: "
