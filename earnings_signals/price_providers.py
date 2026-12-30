@@ -22,14 +22,19 @@ parsing and provider selection — with no network dependency; the thin HTTP
 call lives in scripts/fetch_prices.py (network stays out of the typed package).
 """
 
+import datetime as _dt
 from typing import Any
 
 FROM_DATE = "2013-01-01"
 FMP_URL = "https://financialmodelingprep.com/stable/historical-price-eod/light"
 ALPHAVANTAGE_URL = "https://www.alphavantage.co/query"
 STOOQ_URL = "https://stooq.com/q/d/l/"
+MASSIVE_URL = "https://api.massive.com"
+# Massive's free tier serves exactly two years of history; stay inside it
+# with a month of margin so a request never straddles the entitlement edge.
+MASSIVE_LOOKBACK_DAYS = 23 * 30
 
-PROVIDERS = ("fmp", "stooq", "alphavantage")
+PROVIDERS = ("fmp", "stooq", "alphavantage", "massive")
 
 
 class RateLimited(Exception):
@@ -124,14 +129,52 @@ def parse_stooq(text: str) -> tuple[list[str], list[float]]:
     return _to_series(pairs)
 
 
-def resolve_provider(preference: str, has_fmp: bool, has_alphavantage: bool) -> str:
+def massive_from_date(to_date: str) -> str:
+    """Start date for a Massive bars request: the later of the panel's
+    FROM_DATE and the free tier's two-year entitlement window."""
+    floor = _dt.date.fromisoformat(to_date) - _dt.timedelta(days=MASSIVE_LOOKBACK_DAYS)
+    return max(FROM_DATE, floor.isoformat())
+
+
+def parse_massive(payload: Any) -> tuple[list[str], list[float]]:
+    """(dates, closes) from a Massive ``/v2/aggs/ticker/.../range/1/day``
+    payload (``results[].t`` ms-epoch, ``results[].c`` close; adjusted=true
+    requested, so closes are split-adjusted).
+
+    Entitlement refusals (plan timeframe, unentitled dataset) arrive as JSON
+    with HTTP 200-ish semantics; minute-cap refusals name the request rate.
+    """
+    if not isinstance(payload, dict):
+        return [], []
+    status = payload.get("status")
+    if status == "ERROR" or status == "NOT_AUTHORIZED":
+        msg = str(payload.get("error") or payload.get("message") or "")
+        if "requests per minute" in msg.lower() or "rate" in msg.lower():
+            raise RateLimited(msg)
+        raise PremiumRequired(msg or f"massive refused the request ({status})")
+    pairs = []
+    for row in payload.get("results") or []:
+        d = _dt.date.fromtimestamp(row["t"] / 1000).isoformat()
+        pairs.append((d, float(row["c"])))
+    return _to_series(pairs)
+
+
+def resolve_provider(
+    preference: str, has_fmp: bool, has_alphavantage: bool, massive_ok: bool = False
+) -> str:
     """Choose a provider from a preference and which API keys are present.
 
     ``preference`` is ``auto`` or a provider name. ``auto`` prefers FMP
-    (bulk-friendly) when its key exists, else keyless Stooq; Alpha Vantage is
-    never auto-chosen (its free-tier cap is per-IP and usually already spent
-    on shared CI runners — ask for it explicitly when it is the right key).
-    Raises ValueError if the choice is impossible.
+    (bulk-friendly) when its key exists, then Massive when available
+    (``massive_ok``: a MASSIVE_API_KEY, or a proxy that injects one), else
+    keyless Stooq; Alpha Vantage is never auto-chosen (its free-tier cap is
+    per-IP and usually already spent on shared CI runners — ask for it
+    explicitly when it is the right key). Raises ValueError if the choice is
+    impossible.
+
+    ``massive`` is selectable even without a visible key: in a cloud session
+    the network proxy holds the key and injects it per request, so the
+    environment variable is absent by design.
     """
     pref = (preference or "auto").lower()
     if pref == "fmp":
@@ -140,10 +183,16 @@ def resolve_provider(preference: str, has_fmp: bool, has_alphavantage: bool) -> 
         return "fmp"
     if pref == "stooq":
         return "stooq"  # keyless
+    if pref == "massive":
+        return "massive"  # key may be proxy-injected, so never require one
     if pref == "alphavantage":
         if not has_alphavantage:
             raise ValueError("PRICE_PROVIDER=alphavantage but ALPHAVANTAGE_API_KEY is not set")
         return "alphavantage"
     if pref != "auto":
-        raise ValueError(f"unknown PRICE_PROVIDER {preference!r}; use auto/fmp/stooq/alphavantage")
-    return "fmp" if has_fmp else "stooq"
+        raise ValueError(
+            f"unknown PRICE_PROVIDER {preference!r}; use auto/fmp/massive/stooq/alphavantage"
+        )
+    if has_fmp:
+        return "fmp"
+    return "massive" if massive_ok else "stooq"
