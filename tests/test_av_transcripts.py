@@ -63,8 +63,17 @@ def test_av_turns_chunk_end_to_end():
 
 
 def test_quarter_labels_cross_year():
-    assert quarter_labels(datetime(2026, 2, 10, tzinfo=UTC)) == ["2026Q1", "2025Q4"]
-    assert quarter_labels(datetime(2026, 10, 7, tzinfo=UTC)) == ["2026Q4", "2026Q3"]
+    assert quarter_labels(datetime(2026, 2, 10, tzinfo=UTC), n=2) == ["2026Q1", "2025Q4"]
+    assert quarter_labels(datetime(2026, 10, 7, tzinfo=UTC), n=2) == ["2026Q4", "2026Q3"]
+    # default window reaches back six quarters (backfill after a source dies)
+    assert quarter_labels(datetime(2026, 12, 30, tzinfo=UTC)) == [
+        "2026Q4",
+        "2026Q3",
+        "2026Q2",
+        "2026Q1",
+        "2025Q4",
+        "2025Q3",
+    ]
 
 
 def test_select_targets_priorities_and_retry():

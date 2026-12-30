@@ -159,13 +159,15 @@ def main() -> None:
         (r.ticker, r.datacqtr): pd.Timestamp(r.earnings_date) for r in call_dates.itertuples()
     }
 
-    def eps_fill_by_date(ticker: str, datacqtr: str) -> float | None:
-        date = call_date_lk.get((ticker, datacqtr))
+    def eps_fill_for_date(ticker: str, date: pd.Timestamp | None) -> float | None:
         events = eps_by_ticker_dates.get(ticker)
-        if date is None or not events:
+        if date is None or pd.isna(date) or not events:
             return None
         best = min(events, key=lambda e: abs((e[0] - date).days))
         return best[1] if abs((best[0] - date).days) <= 5 else None
+
+    def eps_fill_by_date(ticker: str, datacqtr: str) -> float | None:
+        return eps_fill_for_date(ticker, call_date_lk.get((ticker, datacqtr)))
 
     # Recent quarters (2025Q2+) from the calibrated live source. EPS outcomes
     # come from the reported-EPS lookup where realized; returns from prices.
@@ -202,7 +204,14 @@ def main() -> None:
         # price outcome may be — the forward window closes in ~3 months)
         for r in recent_by_ticker.get(ticker, pd.DataFrame()).itertuples():
             ret = outcome_lookup.get((ticker, f"{int(r.year)}Q{int(r.quarter)}"))
-            eps = eps_fiscal_lk.get((ticker, int(r.year), int(r.quarter)))
+            # Prefer the call-date join when the row carries a date (exact
+            # even where a source's quarter labeling convention drifts);
+            # fiscal-label join is the fallback for undated rows.
+            eps = eps_fill_for_date(
+                ticker, pd.Timestamp(r.earnings_date) if r.earnings_date else None
+            )
+            if eps is None:
+                eps = eps_fiscal_lk.get((ticker, int(r.year), int(r.quarter)))
             if eps is not None:
                 n_eps_fill += 1
             quarters.append(

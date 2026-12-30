@@ -50,7 +50,11 @@ from earnings_signals.rag.av import parse_av_response
 PANEL = "data/processed/sp500_uncertainty_features.parquet"
 CACHE = "data/av_transcripts/av_transcripts.jsonl.gz"
 RETRY_DAYS = 7
-N_QUARTER_LABELS = 2  # current + previous calendar quarter
+# Six labels reach back ~18 months: after the primary transcript source died
+# in May 2026, fiscal 2026Q1-Q3 pairs fell out of the old two-label window
+# and were never retried. Never-attempted pairs still go first, so widening
+# the window backfills history without starving fresh quarters.
+N_QUARTER_LABELS = 6
 N_CALIBRATION = 40  # panel-era calls fetched once to calibrate density scale
 
 
