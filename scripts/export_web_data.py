@@ -201,9 +201,7 @@ def main() -> None:
     # section when the underlying artifact is missing).
     report_card = build_report_card(df)
     full = pd.read_parquet(PARQUET)
-    sector_by_ticker = (
-        full.dropna(subset=["sector"]).groupby("ticker")["sector"].last().to_dict()
-    )
+    sector_by_ticker = full.dropna(subset=["sector"]).groupby("ticker")["sector"].last().to_dict()
     screener = build_screener(sector_by_ticker)
 
     # Inject the data inline into the standalone template. json.dumps is safe
@@ -233,12 +231,18 @@ def main() -> None:
     )
     print(
         "report card: "
-        + (f"{report_card['n']} calls, {report_card['tickers']} tickers" if report_card else "skipped (no price outcomes)")
+        + (
+            f"{report_card['n']} calls, {report_card['tickers']} tickers"
+            if report_card
+            else "skipped (no price outcomes)"
+        )
     )
     print("screener: " + (f"{len(screener)} rows" if screener else "skipped (no signals csv)"))
     if report_card:
         for r in report_card["rows"]:
-            print(f"  D{r['d']:>2} z={r['z']:+.2f} n={r['n']:>4} eps={r['eps']:+.2f} ret_q={r['ret']:+.2f} ret_5d={r['ret5']:+.2f}")
+            print(
+                f"  D{r['d']:>2} z={r['z']:+.2f} n={r['n']:>4} eps={r['eps']:+.2f} ret_q={r['ret']:+.2f} ret_5d={r['ret5']:+.2f}"
+            )
 
 
 if __name__ == "__main__":
