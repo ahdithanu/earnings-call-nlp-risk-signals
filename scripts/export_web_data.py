@@ -23,6 +23,8 @@ import os
 import numpy as np
 import pandas as pd
 
+from earnings_signals.lexicon import load_uncertainty_terms
+
 PARQUET = "data/processed/sp500_uncertainty_features.parquet"
 RECENT = "data/processed/recent_uncertainty_signals.parquet"
 PANEL_STATS = "results/panel_stats.json"
@@ -39,7 +41,7 @@ WINSOR_PCT = 0.01
 N_DECILES = 10
 
 
-def build_report_card(df: pd.DataFrame) -> dict | None:
+def build_report_card(df: pd.DataFrame) -> tuple[dict | None, dict]:
     """Decile look-back: hedging intensity vs what happened next.
 
     Mirrors scripts/analyze_price_drift.py: calls with both a Q&A density and
@@ -47,11 +49,18 @@ def build_report_card(df: pd.DataFrame) -> dict | None:
     returns winsorized 1/99. The return columns are shown relative to the
     same-calendar-quarter mean across covered calls — the descriptive analog
     of the regression's quarter fixed effects, so the table and the regression
-    tell the same story. Returns None (section hidden) when the price
+    tell the same story. Returns (None, {}) (section hidden) when the price
     outcomes artifact is absent.
+
+    Also returns a per-call lookup {(ticker, datacqtr): demeaned next-q return}
+    so the Ask section's citation cards can show what happened after the
+    specific cited call. The lookup is built over the FULL outcomes parquet
+    (winsorized 1/99, demeaned within calendar quarter), not the density merge,
+    so recent-layer calls — which have a realized price outcome before they
+    have a realized EPS — still get their return.
     """
     if not os.path.exists(PRICE_OUTCOMES):
-        return None
+        return None, {}
     prices = pd.read_parquet(PRICE_OUTCOMES)
     dens = df[["ticker", "datacqtr", "uncertainty_density_qa", "eps_w"]].dropna(
         subset=["uncertainty_density_qa"]
@@ -62,7 +71,7 @@ def build_report_card(df: pd.DataFrame) -> dict | None:
     )
     m = m.dropna(subset=["density_z", "ret_fwd_q", "ret_5d"])
     if len(m) < 1000:  # not enough coverage for a stable decile table
-        return None
+        return None, {}
     for c in ("ret_fwd_q", "ret_5d"):
         lo, hi = m[c].quantile([WINSOR_PCT, 1 - WINSOR_PCT])
         m[c] = m[c].clip(lo, hi)
@@ -80,7 +89,12 @@ def build_report_card(df: pd.DataFrame) -> dict | None:
                 "ret5": round(float(g["ret_5d_dm"].mean()), 2),
             }
         )
-    return {"rows": rows, "n": int(len(m)), "tickers": int(m["ticker"].nunique())}
+    pl = prices.dropna(subset=["ret_fwd_q"]).copy()
+    lo, hi = pl["ret_fwd_q"].quantile([WINSOR_PCT, 1 - WINSOR_PCT])
+    pl["ret_w"] = pl["ret_fwd_q"].clip(lo, hi)
+    pl["ret_dm"] = pl["ret_w"] - pl.groupby("datacqtr")["ret_w"].transform("mean")
+    lookup = {(r.ticker, r.datacqtr): round(float(r.ret_dm), 1) for r in pl.itertuples()}
+    return {"rows": rows, "n": int(len(m)), "tickers": int(m["ticker"].nunique())}, lookup
 
 
 def build_screener(sector_by_ticker: dict) -> list | None:
@@ -124,24 +138,34 @@ def main() -> None:
     recent_by_ticker = dict(tuple(recent.groupby("ticker")))
     n_recent = 0
 
+    # Built before the company loop so each quarter can carry its own
+    # realized next-quarter return (demeaned vs the calendar-quarter mean).
+    report_card, outcome_lookup = build_report_card(df)
+
     companies = []
     for ticker, g in df.groupby("ticker"):
-        quarters = [
-            {
+        quarters = []
+        for r in g.itertuples():
+            q = {
                 "label": f"Q{int(r.quarter)} '{int(r.year) % 100:02d}",
                 "density": round(float(r.uncertainty_density_qa), 2),
                 "eps": None if pd.isna(r.eps_w) else round(float(r.eps_w), 1),
             }
-            for r in g.itertuples()
-        ]
+            ret = outcome_lookup.get((ticker, r.datacqtr))
+            if ret is not None:
+                q["ret"] = ret
+            quarters.append(q)
         # append calibrated recent quarters (already strictly newer than the
-        # panel's last quarter for this ticker; EPS not yet realized)
+        # panel's last quarter for this ticker; EPS not yet realized, but a
+        # price outcome may be — the forward window closes in ~3 months)
         for r in recent_by_ticker.get(ticker, pd.DataFrame()).itertuples():
+            ret = outcome_lookup.get((ticker, f"{int(r.year)}Q{int(r.quarter)}"))
             quarters.append(
                 {
                     "label": f"Q{int(r.quarter)} '{int(r.year) % 100:02d}",
                     "density": round(float(r.uncertainty_density_qa), 2),
                     "eps": None,
+                    **({"ret": ret} if ret is not None else {}),
                 }
             )
             n_recent += 1
@@ -197,9 +221,8 @@ def main() -> None:
         with open(INSIGHTS_JSON, encoding="utf-8") as f:
             insights = json.load(f).get("insights", {})
 
-    # Look-back report card and screener (both optional: the page hides the
-    # section when the underlying artifact is missing).
-    report_card = build_report_card(df)
+    # Screener (optional: the page hides the section when the underlying
+    # artifact is missing). The report card was built before the company loop.
     full = pd.read_parquet(PARQUET)
     sector_by_ticker = full.dropna(subset=["sector"]).groupby("ticker")["sector"].last().to_dict()
     screener = build_screener(sector_by_ticker)
@@ -213,6 +236,10 @@ def main() -> None:
             "insights": insights,
             "reportCard": report_card,
             "screener": screener,
+            # Hedging lexicon, embedded so the Ask section can highlight the
+            # exact terms the signal counts inside cited transcript sentences.
+            # (Display-only: the scorer's negation rule is not applied here.)
+            "lex": sorted(load_uncertainty_terms()),
         },
         separators=(",", ":"),
     )

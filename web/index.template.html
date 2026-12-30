@@ -181,7 +181,8 @@
         <input id="askTicker" type="text" maxlength="40" placeholder="tickers (optional)" style="flex: 0 1 160px; background: #131725; border: 1px solid #2b3345; color: #e6e9f0; font: 14px 'IBM Plex Mono', monospace; padding: 12px 14px;">
         <button id="askBtn" style="background: #e8b04b; color: #10131c; border: 0; font: 600 13px 'IBM Plex Mono', monospace; letter-spacing: 0.08em; padding: 12px 22px; cursor: pointer;">ASK</button>
       </div>
-      <div style="margin-top: 8px; display: flex; align-items: center; gap: 16px;">
+      <div style="margin-top: 8px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <label style="display: flex; align-items: center; gap: 7px; color: #a7aec0; font-size: 13px; cursor: pointer;"><input id="askGen" type="checkbox" style="accent-color: #e8b04b;"> synthesize with Claude (daily budget; falls back to verbatim excerpts)</label>
         <span id="askStatus" style="color: #5b6478; font-size: 13px;"></span>
       </div>
       <div id="askOut" style="margin-top: 16px;"></div>
@@ -192,6 +193,34 @@
       if (!API_BASE) return;
       fetch(API_BASE + "/healthz").then(r => { if (r.ok) document.getElementById("askSect").hidden = false; }).catch(() => {});
       const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+      // Highlight hedging-lexicon terms inside transcript text (display-only:
+      // the scorer's negation rule is not applied). Runs on escaped text.
+      // DATA/COMPANIES are declared in a later script block, so resolve them
+      // lazily — they exist by the time a question can be submitted.
+      let LEX = null;
+      const lex = () => (LEX ??= new Set((DATA.lex || []).map((t) => t.toLowerCase())));
+      const hi = (s) => esc(s).replace(/[A-Za-z']+/g, (w) =>
+        lex().has(w.toLowerCase()) ? `<mark style="background:rgba(232,176,75,0.16);color:#f0c674;padding:0 1px;">${w}</mark>` : w);
+      const coByT = (t) => COMPANIES.find((c) => c.ticker === t);
+      const qLabel = (q) => { const m = /^(\d{4})Q(\d)$/.exec(q); return m ? `Q${m[2]} '${m[1].slice(2)}` : q; };
+      function spark(co, idx) {
+        const ds = co.quarters.map((q) => q.density);
+        const W = 210, H = 46, P = 5;
+        const min = Math.min(...ds), span = (Math.max(...ds) - min) || 1;
+        const x = (i) => P + i * (W - 2 * P) / Math.max(ds.length - 1, 1);
+        const y = (v) => H - P - (v - min) * (H - 2 * P) / span;
+        const pts = ds.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+        const dot = idx >= 0 ? `<circle cx="${x(idx).toFixed(1)}" cy="${y(ds[idx]).toFixed(1)}" r="3.5" fill="#e8b04b"/>` : "";
+        return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;"><polyline points="${pts}" fill="none" stroke="#3d78a6" stroke-width="1.4"/>${dot}</svg>`;
+      }
+      function outcomeLine(co, idx) {
+        if (idx < 0) return "no scored Q&A for this quarter in the panel";
+        const q = co.quarters[idx];
+        const bits = [];
+        if (q.eps != null) bits.push(`next-q EPS growth ${q.eps > 0 ? "+" : ""}${q.eps}%`);
+        if (q.ret != null) bits.push(`next-q return ${q.ret > 0 ? "+" : ""}${q.ret}pp vs qtr avg`);
+        return bits.length ? "what happened next: " + bits.join(" · ") : "outcome not yet realized";
+      }
       async function runAsk() {
         const q = document.getElementById("askInput").value.trim();
         const tickersRaw = document.getElementById("askTicker").value.trim();
@@ -201,27 +230,55 @@
         status.textContent = "retrieving… (a sleeping free-tier server can take up to a minute to wake)";
         out.innerHTML = "";
         try {
-          const body = { question: q };
+          const body = { question: q, generate: document.getElementById("askGen").checked };
           if (tickersRaw) body.tickers = tickersRaw.toUpperCase().split(/[\s,]+/).filter(Boolean).slice(0, 10);
-          const r = await fetch(API_BASE + "/ask", {
+          const post = () => fetch(API_BASE + "/ask", {
             method: "POST", headers: { "content-type": "application/json" },
             body: JSON.stringify(body),
           });
+          let r = await post();
+          let note = "";
+          if (!r.ok && body.generate && (r.status === 503 || r.status === 429)) {
+            note = r.status === 503
+              ? "synthesis is not configured on this server — showing the verbatim extractive answer"
+              : "the daily synthesis budget is used up — showing the verbatim extractive answer";
+            body.generate = false;
+            r = await post();
+          }
           if (!r.ok) throw new Error("HTTP " + r.status);
           const a = await r.json();
           status.textContent = "";
           let html = "";
+          if (note) html += `<p style="margin:0 0 10px;color:#e0ae5f;font-size:12.5px;">${esc(note)}</p>`;
           if (a.refused) {
             html += `<div style="border:1px solid #2b3345;background:#131725;padding:18px 20px;color:#a7aec0;font-size:14.5px;max-width:80ch;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#e0ae5f;">REFUSED · ${esc(a.mode)}</span><div style="margin-top:8px;">${esc(a.reason || "The corpus does not support an answer to this question.")}</div></div>`;
           } else {
-            html += `<div style="border:1px solid #2b3345;background:#131725;padding:18px 20px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#5b6478;">ANSWER · ${esc(a.mode)} · every sentence verbatim from a call</span><div style="margin-top:10px;color:#e6e9f0;font-size:15px;line-height:1.7;max-width:80ch;white-space:pre-wrap;">${esc(a.answer)}</div></div>`;
+            const modeNote = a.mode === "generative"
+              ? "synthesized over retrieved excerpts · cite-or-refuse"
+              : "every sentence verbatim from a call";
+            html += `<div style="border:1px solid #2b3345;background:#131725;padding:18px 20px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#5b6478;">ANSWER · ${esc(a.mode)} · ${modeNote}</span><div style="margin-top:10px;color:#e6e9f0;font-size:15px;line-height:1.7;max-width:80ch;white-space:pre-wrap;">${hi(a.answer)}</div><div style="margin-top:10px;font-size:11.5px;color:#5b6478;"><mark style="background:rgba(232,176,75,0.16);color:#f0c674;padding:0 1px;">highlighted</mark> = terms in the hedging lexicon the signal counts (display skips the scorer's negation rule)</div></div>`;
             if (a.citations && a.citations.length) {
-              html += a.citations.map((c) =>
-                `<div style="margin-top:8px;border-left:2px solid #e0ae5f;background:#151926;padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#a7aec0;">${esc(c.ticker)} · ${esc(c.company)} · ${esc(c.quarter)} · ${esc(c.speaker)}</div>`).join("");
+              html += a.citations.map((c) => {
+                const co = coByT(c.ticker);
+                const idx = co ? co.quarters.findIndex((qq) => qq.label === qLabel(c.quarter)) : -1;
+                const left = `<div style="min-width:220px;flex:1 1 300px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#e6e9f0;">${esc(c.ticker)} · ${esc(c.company)} · ${esc(c.quarter)} · ${esc(c.speaker)}</div><div style="margin-top:6px;color:#a7aec0;font-size:12.5px;">${co ? esc(outcomeLine(co, idx)) : "not in the panel universe"}</div>${co ? '<div style="margin-top:4px;color:#5b6478;font-size:11.5px;">click to open the full company chart above</div>' : ""}</div>`;
+                const right = co
+                  ? `<div style="flex:0 0 auto;">${spark(co, idx)}<div style="font-size:10.5px;color:#5b6478;font-family:'IBM Plex Mono',monospace;text-align:right;">hedging density ${esc(co.quarters[0].label)}–${esc(co.quarters[co.quarters.length - 1].label)}${idx >= 0 ? " · cited quarter marked" : ""}</div></div>`
+                  : "";
+                return `<div class="ask-cite" data-t="${co ? esc(c.ticker) : ""}" style="margin-top:8px;border-left:2px solid #e0ae5f;background:#151926;padding:12px 14px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;${co ? "cursor:pointer;" : ""}">${left}${right}</div>`;
+              }).join("");
             }
           }
           if (a.caveat) html += `<p style="margin:14px 0 0;color:#5b6478;font-size:12.5px;max-width:80ch;">${esc(a.caveat)}</p>`;
           out.innerHTML = html;
+          out.querySelectorAll(".ask-cite[data-t]").forEach((el) => {
+            const t = el.getAttribute("data-t");
+            if (!t) return;
+            el.addEventListener("click", () => {
+              selectCompany(t);
+              document.querySelector("main").scrollIntoView({ behavior: "smooth" });
+            });
+          });
         } catch (e) {
           status.textContent = "ask service unavailable (" + e.message + ") — a sleeping server may need one retry";
         }
