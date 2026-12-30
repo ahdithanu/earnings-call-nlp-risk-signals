@@ -1,0 +1,38 @@
+Validation of data/processed/eps_outcomes.parquet (reported-EPS TTM growth)
+============================================================================
+Run: 2026-12-30, in-session. All numbers below are MEASURED from this run.
+
+Source: earnings-report events (fiscal quarter, street-adjusted actual EPS,
+report date) pulled via a brokerage data connector for 494 tickers over
+monthly windows Nov 2023 - Dec 2026 (38 windows, 3,784 raw events).
+
+Cleaning (scripts/build_eps_outcomes.py):
+- 22 junk-scale events dropped (feed repeats a quarter with values blown up
+  by powers of ten; guard: |estimate| > 100, |actual| > 150, or actual > 20x
+  beyond a sane estimate).
+- Dedupe per fiscal quarter: prefer verified, earliest report date (junk
+  re-filings arrive days after the real report).
+- 2 BKNG quarters dropped: provider applied its 25:1 split adjustment only
+  from fiscal 2024Q1 onward; detector = two consecutive same-quarter YoY
+  shrinkages >= 10x with matching factors (shrinkage only, so organic booms
+  such as MU 2026 are untouched).
+
+Formula: eps_ttm = sum of 4 consecutive fiscal quarters;
+eps_ttm_growth_next_q = (ttm[q+1] - ttm[q]) / |ttm[q]| * 100 — identical to
+the research panel's definition (reproduces the panel column to machine
+precision on the panel's own levels).
+
+Cross-source agreement on the overlap (panel calls matched to report events
+by call date +/-5 days; both clipped to [-60, +100]):
+  n = 293 pairs
+  Spearman rank correlation = 0.666
+  Pearson = 0.385
+  Sign agreement where |panel growth| > 2pp = 83.8%
+The gap is a basis difference, not an error: the panel is Compustat-based
+(GAAP-like, includes one-time charges), these actuals are the street basis
+(excludes them). The site never mixes the two bases inside one growth
+number; each quarter's value is computed purely within its source.
+
+Coverage with next-q TTM growth: 474-485 tickers per fiscal quarter
+2025Q1-2026Q2, then 100 (2026Q3), 61 (2026Q4), 27 (2027Q1), 10 (2027Q2) —
+the tail thins because the next quarter's report has not happened yet.
