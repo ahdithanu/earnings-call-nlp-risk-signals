@@ -33,6 +33,8 @@ PRICE_OUTCOMES = "data/processed/price_outcomes.parquet"
 SIGNALS_CSV = "results/latest_uncertainty_signals.csv"
 TEMPLATE = "web/index.template.html"
 OUT = "web/index.html"
+EXPLORE_TEMPLATE = "web/explore.template.html"
+EXPLORE_OUT = "web/explore.html"
 DATA_TOKEN = "__EMBEDDED_DATA__"
 
 MIN_QA_TOKENS = 500
@@ -244,13 +246,13 @@ def main() -> None:
         separators=(",", ":"),
     )
     data_json = data_json.replace("</", "<\\/")
-    with open(TEMPLATE, encoding="utf-8") as f:
-        template = f.read()
-    if DATA_TOKEN not in template:
-        raise ValueError(f"{TEMPLATE} is missing the {DATA_TOKEN} injection token")
-    html = template.replace(DATA_TOKEN, data_json)
-    with open(OUT, "w", encoding="utf-8") as f:
-        f.write(html)
+    for template_path, out_path in ((TEMPLATE, OUT), (EXPLORE_TEMPLATE, EXPLORE_OUT)):
+        with open(template_path, encoding="utf-8") as f:
+            template = f.read()
+        if DATA_TOKEN not in template:
+            raise ValueError(f"{template_path} is missing the {DATA_TOKEN} injection token")
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(template.replace(DATA_TOKEN, data_json))
     n_q = sum(len(c["quarters"]) for c in companies)
     print(
         f"wrote {OUT}: {len(companies)} companies, {n_q} quarters "

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hedging Monitor — Explorer</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #666666;
+    --grid: #e7e7e7;
+    --baseline: #c2c2c2;
+    --border: rgba(11, 11, 11, 0.10);
+    --blue: #257de0;
+    --blue-soft: #9dc8f7;
+    --red: #ec4647;
+    --accent-wash: rgba(37, 125, 224, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface: #191919;
+      --ink: #efefef;
+      --ink-2: #9c9c9c;
+      --grid: #303030;
+      --baseline: #474747;
+      --border: rgba(255, 255, 255, 0.10);
+      --blue: #338ced;
+      --blue-soft: #1b64be;
+      --red: #eb6263;
+      --accent-wash: rgba(51, 140, 237, 0.12);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 32px 24px 64px; }
+  header .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-2); text-transform: uppercase; }
+  header h1 { margin: 6px 0 8px; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em; }
+  header .sub { margin: 0; color: var(--ink-2); max-width: 70ch; }
+  header .back { font-size: 13px; color: var(--blue); text-decoration: none; }
+  header .back:hover { text-decoration: underline; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 28px 0; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .lbl { font-size: 12.5px; color: var(--ink-2); }
+  .tile .val { font-size: 26px; font-weight: 600; margin-top: 2px; }
+  .tile .note { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin: 18px 0; }
+  .card h2 { margin: 0 0 4px; font-size: 18px; }
+  .card .lede { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; max-width: 80ch; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+  .panel-title { font-size: 13.5px; font-weight: 600; margin: 4px 0 2px; }
+  .panel-take { font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; }
+  svg text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; fill: var(--ink-2); }
+  svg .dl { font-weight: 600; fill: var(--ink); }
+  .toolrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .search { position: relative; flex: 0 1 340px; }
+  .search input {
+    width: 100%; padding: 9px 12px; font: 14px system-ui, sans-serif;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink);
+  }
+  .search .menu {
+    position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; max-height: 280px; overflow: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  .search .menu button { display: block; width: 100%; text-align: left; padding: 8px 12px; border: 0; background: none; color: var(--ink); font: 13.5px system-ui, sans-serif; cursor: pointer; }
+  .search .menu button:hover { background: var(--accent-wash); }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: none; color: var(--ink-2); font: 13px system-ui, sans-serif; padding: 8px 14px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
+  .ghostbtn { border: 1px solid var(--border); background: none; color: var(--ink-2); font: 12.5px system-ui, sans-serif; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  .ghostbtn:hover { color: var(--ink); }
+  .statrow { display: flex; flex-wrap: wrap; gap: 12px; margin: 2px 0 16px; }
+  .ministat { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; color: var(--ink-2); }
+  .ministat b { color: var(--ink); font-size: 15px; }
+  .tooltip {
+    position: fixed; z-index: 20; pointer-events: none; display: none;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.16); padding: 9px 12px; font-size: 12.5px; min-width: 170px;
+  }
+  .tooltip .tq { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tooltip .tr { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); }
+  .tooltip .tr b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tooltip .key { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  table.tv { border-collapse: collapse; width: 100%; font-size: 13px; }
+  table.tv th { text-align: right; color: var(--ink-2); font-weight: 600; padding: 6px 10px; border-bottom: 1px solid var(--grid); }
+  table.tv th:first-child, table.tv td:first-child { text-align: left; }
+  table.tv td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  footer { margin-top: 28px; color: var(--ink-2); font-size: 12.5px; max-width: 90ch; }
+  footer a { color: var(--blue); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline; flex-wrap:wrap;">
+    <span class="kicker">Hedging Monitor</span>
+    <a class="back" href="index.html">full research view →</a>
+  </div>
+  <h1>When executives hedge on earnings calls, what happens next?</h1>
+  <p class="sub">We count hedging language — "may", "uncertain", "approximately" — in the executive Q&amp;A of S&amp;P 500 earnings calls, and line it up against what each company reported and returned in the following quarter. Measured, not promised.</p>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="card">
+  <h2>The pattern across every call</h2>
+  <p class="lede">Calls are ranked by how elevated the hedging was <em>for that company</em> (decile 1 = most subdued, 10 = most elevated), then we look at what happened in the next quarter.</p>
+  <div class="duo">
+    <div>
+      <div class="panel-title">Next-quarter EPS growth, by hedging decile</div>
+      <p class="panel-take">Fundamentals sag: growth after the heaviest-hedging calls runs well below the calm deciles.</p>
+      <div id="decEps"></div>
+    </div>
+    <div>
+      <div class="panel-title">Next-quarter return vs quarter average, by decile</div>
+      <p class="panel-take">Returns stay flat — the market largely prices the hedging in. A diligence signal, not a trading edge.</p>
+      <div id="decRet"></div>
+    </div>
+  </div>
+  <div style="margin-top:10px;"><button class="ghostbtn" id="decTvBtn" aria-expanded="false">View as table</button></div>
+  <div id="decTv" hidden style="margin-top:12px;"></div>
+</section>
+
+<section class="card">
+  <h2>Check any company</h2>
+  <p class="lede">Top panel: what they said — hedging density in the Q&amp;A, call by call. Bottom panel: what happened next. Hover either one; the crosshair reads both.</p>
+  <div class="toolrow">
+    <div class="search">
+      <input id="coInput" type="text" placeholder="Search 494 companies — name or ticker" autocomplete="off" aria-label="Search companies">
+      <div class="menu" id="coMenu" hidden></div>
+    </div>
+    <div class="seg" role="group" aria-label="Outcome measure">
+      <button id="segEps" aria-pressed="true">EPS growth</button>
+      <button id="segRet" aria-pressed="false">Return vs qtr avg</button>
+    </div>
+    <button class="ghostbtn" id="coTvBtn" aria-expanded="false">View as table</button>
+  </div>
+  <div class="statrow" id="coStats"></div>
+  <div class="panel-title" id="coTopTitle"></div>
+  <div id="coTop"></div>
+  <div class="panel-title" id="coBotTitle" style="margin-top:10px;"></div>
+  <div id="coBot"></div>
+  <div id="coTv" hidden style="margin-top:14px;"></div>
+</section>
+
+<footer>
+  Hedging density = uncertainty-lexicon terms per 1,000 words of isolated executive Q&amp;A (Loughran–McDonald lexicon, negation-aware). EPS growth = next-quarter TTM EPS growth, winsorized 1%/99%. Return = next-quarter (63 trading days) total return minus the same-calendar-quarter average across covered calls — the descriptive analog of quarter fixed effects. Prices from a single retail source; 21 of 494 tickers unavailable. Nothing here is investment advice.
+  <br><br><a href="index.html">Full research view</a> — methodology, screener, report card, and grounded Q&amp;A over the transcripts.
+</footer>
+
+</div>
+<div class="tooltip" id="tip"></div>
+
+<script>
+const DATA = __EMBEDDED_DATA__;
+</script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmtS = (v, d = 1, unit = "") => (v > 0 ? "+" : "") + v.toFixed(d) + unit;
+
+  // ---------- tooltip (shared; textContent only) ----------
+  const tip = $("tip");
+  function showTip(x, y, title, rows) {
+    tip.replaceChildren();
+    const t = document.createElement("div");
+    t.className = "tq";
+    t.textContent = title;
+    tip.appendChild(t);
+    rows.forEach(([name, val, color]) => {
+      const r = document.createElement("div");
+      r.className = "tr";
+      const n = document.createElement("span");
+      if (color) {
+        const k = document.createElement("span");
+        k.className = "key";
+        k.style.background = color;
+        n.appendChild(k);
+      }
+      n.appendChild(document.createTextNode(name));
+      const v = document.createElement("b");
+      v.textContent = val;
+      r.appendChild(n); r.appendChild(v);
+      tip.appendChild(r);
+    });
+    tip.style.display = "block";
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(x + 14, window.innerWidth - w - 8) + "px";
+    tip.style.top = Math.max(8, Math.min(y - h - 12, window.innerHeight - h - 8)) + "px";
+  }
+  const hideTip = () => { tip.style.display = "none"; };
+
+  // ---------- svg helpers ----------
+  const NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  // column with 4px rounded data-end, square baseline
+  function colPath(x, w, y0, y1) {
+    const up = y1 < y0;
+    const top = up ? y1 : y0, bot = up ? y0 : y1;
+    const r = Math.min(4, w / 2, Math.abs(y1 - y0));
+    if (r <= 0.2) return `M${x},${top}h${w}v${bot - top}h${-w}Z`;
+    if (up)
+      return `M${x},${bot}V${top + r}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}V${bot}Z`;
+    return `M${x},${top}V${bot - r}q0,${r} ${r},${r}h${w - 2 * r}q${r},0 ${r},${-r}V${top}Z`;
+  }
+  function niceTicks(lo, hi, n) {
+    const span = hi - lo || 1;
+    const step0 = span / Math.max(n - 1, 1);
+    const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || mag * 10;
+    const start = Math.ceil(lo / step) * step;
+    const out = [];
+    for (let v = start; v <= hi + 1e-9; v += step) out.push(Math.round(v * 1000) / 1000);
+    return out;
+  }
+
+  // ---------- generic column chart ----------
+  // items: [{label, value|null, color, tipRows}], diverging if any value < 0
+  function columnChart(host, items, opts) {
+    host.replaceChildren();
+    const W = opts.width || 480, H = opts.height || 220;
+    const padL = 54, padR = 8, padT = 12, padB = 26;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, style: "width:100%;height:auto;display:block;" }, host);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", opts.aria || "column chart");
+    const vals = items.map((d) => d.value).filter((v) => v != null);
+    if (!vals.length) return;
+    let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+    if (hi === lo) hi = lo + 1;
+    const padV = (hi - lo) * 0.12;
+    hi += padV; if (lo < 0) lo -= padV;
+    const px = (i) => padL + (i + 0.5) * (W - padL - padR) / items.length;
+    const py = (v) => padT + (hi - v) * (H - padT - padB) / (hi - lo);
+    // gridlines + ticks
+    niceTicks(lo, hi, 5).forEach((t) => {
+      el("line", { x1: padL, x2: W - padR, y1: py(t), y2: py(t), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+      el("text", { x: padL - 6, y: py(t) + 3.5, "text-anchor": "end" }, svg).textContent =
+        opts.tickFmt ? opts.tickFmt(t) : String(t);
+    });
+    // zero baseline
+    el("line", { x1: padL, x2: W - padR, y1: py(0), y2: py(0), stroke: "var(--baseline)", "stroke-width": 1 }, svg);
+    const band = (W - padL - padR) / items.length;
+    const bw = Math.min(24, Math.max(3, band - Math.max(2, band * 0.25)));
+    const bars = [];
+    items.forEach((d, i) => {
+      if (d.value == null) { bars.push(null); return; }
+      bars.push(el("path", {
+        d: colPath(px(i) - bw / 2, bw, py(0), py(d.value)),
+        fill: d.color,
+      }, svg));
+    });
+    // x labels
+    const every = Math.ceil(items.length / (opts.maxXLabels || 10));
+    items.forEach((d, i) => {
+      if (i % every !== 0 && i !== items.length - 1) return;
+      el("text", { x: px(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = d.label;
+    });
+    // selective direct labels
+    (opts.directLabels || []).forEach((i) => {
+      const d = items[i];
+      if (!d || d.value == null) return;
+      const above = d.value >= 0;
+      el("text", {
+        x: px(i), y: py(d.value) + (above ? -6 : 12), "text-anchor": "middle", class: "dl",
+      }, svg).textContent = fmtS(d.value, opts.dlDecimals ?? 1, opts.unit || "");
+    });
+    // hover: full-band hit targets + crosshair
+    const cross = el("line", { y1: padT, y2: H - padB, stroke: "var(--baseline)", "stroke-width": 1, visibility: "hidden" }, svg);
+    items.forEach((d, i) => {
+      const hit = el("rect", {
+        x: padL + i * band, y: 0, width: band, height: H, fill: "transparent",
+      }, svg);
+      hit.addEventListener("pointermove", (ev) => {
+        cross.setAttribute("x1", px(i)); cross.setAttribute("x2", px(i));
+        cross.setAttribute("visibility", "visible");
+        bars.forEach((b, j) => b && b.setAttribute("opacity", j === i ? "1" : "0.45"));
+        showTip(ev.clientX, ev.clientY, d.tipTitle || d.label, d.tipRows || []);
+        if (opts.onHover) opts.onHover(i, ev);
+      });
+      hit.addEventListener("pointerleave", () => {
+        cross.setAttribute("visibility", "hidden");
+        bars.forEach((b) => b && b.setAttribute("opacity", "1"));
+        hideTip();
+        if (opts.onHover) opts.onHover(-1);
+      });
+    });
+    svg._bars = bars; svg._cross = cross; svg._px = px;
+    return svg;
+  }
+
+  // ---------- data ----------
+  const RC = DATA.reportCard;
+  const COS = DATA.companies;
+  const BLUE = () => css("--blue");
+  const RED = () => css("--red");
+  const signColor = (v) => (v >= 0 ? BLUE() : RED());
+
+  // ---------- KPI tiles ----------
+  (function kpis() {
+    const host = $("kpis");
+    const heavy = RC ? RC.rows[RC.rows.length - 1] : null;
+    const calm = RC ? RC.rows.slice(0, 7).reduce((s, r) => s + r.eps, 0) / 7 : null;
+    const tiles = [
+      ["Earnings calls analyzed", RC ? RC.n.toLocaleString() : "—", "2013–2026, S&P 500 executive Q&A"],
+      ["Companies covered", String(COS.length), RC ? RC.tickers + " with price outcomes" : ""],
+      ["EPS growth after heaviest hedging", heavy ? fmtS(heavy.eps, 1, "%") : "—", calm != null ? "vs " + fmtS(calm, 1, "%") + " after calm calls" : ""],
+      ["Return edge after hedging", heavy ? fmtS(heavy.ret, 1, "pp") : "—", "vs quarter average — effectively none"],
+    ];
+    tiles.forEach(([lbl, val, note]) => {
+      const t = document.createElement("div");
+      t.className = "tile";
+      const l = document.createElement("div"); l.className = "lbl"; l.textContent = lbl;
+      const v = document.createElement("div"); v.className = "val"; v.textContent = val;
+      const n = document.createElement("div"); n.className = "note"; n.textContent = note;
+      t.append(l, v, n);
+      host.appendChild(t);
+    });
+  })();
+
+  // ---------- decile charts ----------
+  if (RC) {
+    const items = (key, unit) => RC.rows.map((r) => ({
+      label: String(r.d),
+      value: r[key],
+      color: key === "eps" ? BLUE() : signColor(r[key]),
+      tipTitle: "Decile " + r.d + (r.d === 1 ? " — most subdued" : r.d === 10 ? " — most elevated" : ""),
+      tipRows: [
+        ["Next-q EPS growth", fmtS(r.eps, 2, "%"), BLUE()],
+        ["Next-q return vs qtr avg", fmtS(r.ret, 2, "pp"), signColor(r.ret)],
+        ["Calls", r.n.toLocaleString(), null],
+        ["Avg hedging z", fmtS(r.z, 2), null],
+      ],
+    }));
+    columnChart($("decEps"), items("eps"), {
+      height: 230, unit: "%", directLabels: [0, 9], aria: "Next-quarter EPS growth by hedging decile",
+      tickFmt: (t) => t + "%",
+    });
+    columnChart($("decRet"), items("ret"), {
+      height: 230, unit: "pp", directLabels: [0, 9], aria: "Next-quarter return vs quarter average by hedging decile",
+      tickFmt: (t) => t + "pp",
+    });
+    $("decTvBtn").addEventListener("click", () => {
+      const tv = $("decTv");
+      tv.hidden = !tv.hidden;
+      $("decTvBtn").setAttribute("aria-expanded", String(!tv.hidden));
+      $("decTvBtn").textContent = tv.hidden ? "View as table" : "Hide table";
+      if (!tv.hidden && !tv.firstChild) {
+        const tbl = document.createElement("table");
+        tbl.className = "tv";
+        const head = tbl.insertRow();
+        ["Hedging decile", "Calls", "Avg z", "Next-q EPS growth", "Next-q return vs qtr avg", "5-day vs qtr avg"].forEach((h) => {
+          const th = document.createElement("th"); th.textContent = h; head.appendChild(th);
+        });
+        RC.rows.forEach((r) => {
+          const tr = tbl.insertRow();
+          [String(r.d), r.n.toLocaleString(), fmtS(r.z, 2), fmtS(r.eps, 2, "%"), fmtS(r.ret, 2, "pp"), fmtS(r.ret5, 2, "pp")]
+            .forEach((v) => { tr.insertCell().textContent = v; });
+        });
+        tv.appendChild(tbl);
+      }
+    });
+  }
+
+  // ---------- company view ----------
+  let outcomeKey = "eps"; // "eps" | "ret"
+  let current = null;
+  let topSvg = null, botSvg = null;
+
+  function pickDefault() {
+    let best = null, bestScore = -1;
+    COS.forEach((c) => {
+      if (c.r == null || c.quarters.length < 30) return;
+      const score = Math.abs(c.r) + c.quarters.length / 1000;
+      if (score > bestScore) { bestScore = score; best = c; }
+    });
+    return best || COS[0];
+  }
+
+  function statTiles(c) {
+    const host = $("coStats");
+    host.replaceChildren();
+    const mk = (html1, html2) => {
+      const d = document.createElement("div");
+      d.className = "ministat";
+      d.appendChild(document.createTextNode(html1 + " "));
+      const b = document.createElement("b");
+      b.textContent = html2;
+      d.appendChild(b);
+      return d;
+    };
+    if (c.r != null) host.appendChild(mk("Within-company correlation, hedging vs next-q EPS growth: r =", c.r.toFixed(2)));
+    if (c.latestZ != null) host.appendChild(mk("Latest call (" + c.latestLabel + ") hedging vs own history:", fmtS(c.latestZ, 2, "σ")));
+    host.appendChild(mk("Calls plotted:", String(c.quarters.length)));
+  }
+
+  function tipRowsFor(c, q) {
+    const rows = [["Hedging density", q.density.toFixed(2) + " /1k words", BLUE()]];
+    rows.push(["Next-q EPS growth", q.eps != null ? fmtS(q.eps, 1, "%") : "not yet realized", q.eps != null ? signColor(q.eps) : null]);
+    rows.push(["Next-q return vs qtr avg", q.ret != null ? fmtS(q.ret, 1, "pp") : "not yet realized", q.ret != null ? signColor(q.ret) : null]);
+    return rows;
+  }
+
+  function syncHover(fromTopPanel) {
+    return (i) => {
+      const other = fromTopPanel ? botSvg : topSvg;
+      if (!other) return;
+      if (i < 0) {
+        other._cross.setAttribute("visibility", "hidden");
+        other._bars.forEach((b) => b && b.setAttribute("opacity", "1"));
+        return;
+      }
+      other._cross.setAttribute("x1", other._px(i));
+      other._cross.setAttribute("x2", other._px(i));
+      other._cross.setAttribute("visibility", "visible");
+      other._bars.forEach((b, j) => b && b.setAttribute("opacity", j === i ? "1" : "0.45"));
+    };
+  }
+
+  function renderCompany(c) {
+    current = c;
+    $("coInput").value = c.name + " (" + c.ticker + ")";
+    statTiles(c);
+    $("coTopTitle").textContent = "What they said — hedging density in the Q&A, per call";
+    $("coBotTitle").textContent = outcomeKey === "eps"
+      ? "What happened next — next-quarter EPS growth (%)"
+      : "What happened next — next-quarter return vs quarter average (pp)";
+    const qs = c.quarters;
+    const topItems = qs.map((q) => ({
+      label: q.label, value: q.density, color: BLUE(),
+      tipTitle: c.ticker + " · " + q.label, tipRows: tipRowsFor(c, q),
+    }));
+    const botItems = qs.map((q) => ({
+      label: q.label, value: q[outcomeKey] ?? null,
+      color: q[outcomeKey] != null ? signColor(q[outcomeKey]) : BLUE(),
+      tipTitle: c.ticker + " · " + q.label, tipRows: tipRowsFor(c, q),
+    }));
+    topSvg = columnChart($("coTop"), topItems, {
+      width: 980, height: 190, maxXLabels: 12, aria: c.name + " hedging density by quarter",
+      onHover: syncHover(true),
+    });
+    botSvg = columnChart($("coBot"), botItems, {
+      width: 980, height: 170, maxXLabels: 12, unit: outcomeKey === "eps" ? "%" : "pp",
+      aria: c.name + " next-quarter outcome by quarter",
+      tickFmt: (t) => t + (outcomeKey === "eps" ? "%" : "pp"),
+      onHover: syncHover(false),
+    });
+    const tv = $("coTv");
+    tv.replaceChildren();
+    if (!tv.hidden) buildCompanyTable();
+  }
+
+  function buildCompanyTable() {
+    const tv = $("coTv");
+    tv.replaceChildren();
+    const tbl = document.createElement("table");
+    tbl.className = "tv";
+    const head = tbl.insertRow();
+    ["Quarter", "Hedging density (/1k words)", "Next-q EPS growth", "Next-q return vs qtr avg"].forEach((h) => {
+      const th = document.createElement("th"); th.textContent = h; head.appendChild(th);
+    });
+    current.quarters.forEach((q) => {
+      const tr = tbl.insertRow();
+      [q.label, q.density.toFixed(2),
+        q.eps != null ? fmtS(q.eps, 1, "%") : "—",
+        q.ret != null ? fmtS(q.ret, 1, "pp") : "—",
+      ].forEach((v) => { tr.insertCell().textContent = v; });
+    });
+    tv.appendChild(tbl);
+  }
+
+  // search
+  const menu = $("coMenu"), input = $("coInput");
+  function openMenu(list) {
+    menu.replaceChildren();
+    list.slice(0, 12).forEach((c) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c.name + " (" + c.ticker + ")";
+      b.addEventListener("click", () => { menu.hidden = true; renderCompany(c); });
+      menu.appendChild(b);
+    });
+    menu.hidden = list.length === 0;
+  }
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { menu.hidden = true; return; }
+    openMenu(COS.filter((c) => c.ticker.toLowerCase().startsWith(q) || c.name.toLowerCase().includes(q)));
+  });
+  input.addEventListener("focus", () => { input.select(); });
+  document.addEventListener("pointerdown", (e) => {
+    if (!menu.contains(e.target) && e.target !== input) menu.hidden = true;
+  });
+
+  // outcome toggle
+  $("segEps").addEventListener("click", () => {
+    outcomeKey = "eps";
+    $("segEps").setAttribute("aria-pressed", "true");
+    $("segRet").setAttribute("aria-pressed", "false");
+    renderCompany(current);
+  });
+  $("segRet").addEventListener("click", () => {
+    outcomeKey = "ret";
+    $("segEps").setAttribute("aria-pressed", "false");
+    $("segRet").setAttribute("aria-pressed", "true");
+    renderCompany(current);
+  });
+
+  // table toggle
+  $("coTvBtn").addEventListener("click", () => {
+    const tv = $("coTv");
+    tv.hidden = !tv.hidden;
+    $("coTvBtn").setAttribute("aria-expanded", String(!tv.hidden));
+    $("coTvBtn").textContent = tv.hidden ? "View as table" : "Hide table";
+    if (!tv.hidden) buildCompanyTable();
+  });
+
+  // re-render on theme change so colors re-resolve
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (current) renderCompany(current);
+  });
+
+  renderCompany(pickDefault());
+})();
+</script>
+</body>
+</html>
