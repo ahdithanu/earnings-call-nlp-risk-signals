@@ -82,6 +82,16 @@
   .statrow { display: flex; flex-wrap: wrap; gap: 12px; margin: 2px 0 16px; }
   .ministat { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; color: var(--ink-2); }
   .ministat b { color: var(--ink); font-size: 15px; }
+  .wlrow { padding: 11px 0; border-top: 1px solid var(--border); }
+  .wlrow:first-child { border-top: none; }
+  .wlhead { display: flex; gap: 10px 14px; align-items: baseline; flex-wrap: wrap; }
+  .wlrank { color: var(--ink-2); font-size: 13px; min-width: 18px; }
+  .wlco { font-weight: 600; background: none; border: none; color: var(--ink); cursor: pointer; font-size: 15px; padding: 0; font-family: inherit; }
+  .wlco:hover { text-decoration: underline; }
+  .wlmeta { color: var(--ink-2); font-size: 13px; }
+  .wlbadge { margin-left: auto; display: flex; gap: 8px; align-items: baseline; white-space: nowrap; }
+  .wlz { font-weight: 600; font-size: 14px; color: var(--red); }
+  .wlz.calmz { color: var(--blue); }
   .tooltip {
     position: fixed; z-index: 20; pointer-events: none; display: none;
     background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
@@ -143,6 +153,16 @@
   <div id="decTv" hidden style="margin-top:12px;"></div>
 </section>
 
+<section class="card" id="wlCard" hidden>
+  <h2>Where to look this quarter</h2>
+  <p class="lede" id="wlLede"></p>
+  <div id="wlList"></div>
+  <div class="panel-title" style="margin-top:20px;">…and whose tone got calmer</div>
+  <p class="panel-take">The other extreme — latest calls that read far more settled than that company's own history.</p>
+  <div class="chips" id="wlCalm"></div>
+  <p class="panel-take" id="wlNote" style="margin-top:14px;"></p>
+</section>
+
 <section class="card" id="secCard" hidden>
   <h2>Sector personas — who hedges about what</h2>
   <p class="lede">Each sector has its own hedging dialect. Pick one: the bars show the hedging penalty — next-quarter EPS growth after that sector's calmest calls minus its heaviest-hedging calls (2013+, within-company quintiles) — and the chips show what its executives actually hedge <em>about</em> in recent calls, with the real sentences.</p>
@@ -187,7 +207,7 @@
   <div id="secTv" hidden style="margin-top:12px;"></div>
 </section>
 
-<section class="card">
+<section class="card" id="coCard">
   <h2>Check any company</h2>
   <p class="lede">Top panel: what they said — hedging density in the Q&amp;A, call by call. Bottom panel: what happened next. Hover either one; the crosshair reads both.</p>
   <div class="toolrow">
@@ -446,6 +466,112 @@ const DATA = __EMBEDDED_DATA__;
       }
     });
   }
+
+  // ---------- where to look this quarter ----------
+  (function watchlist() {
+    const WL = DATA.watchlist;
+    if (!WL || !(WL.elevated || []).length) return;
+    $("wlCard").hidden = false;
+    const lexSet = new Set(DATA.lex || []);
+    const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const fmtDate = (d) => mon[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10));
+    $("wlLede").textContent =
+      `Of the ${WL.companiesScored} companies with a dated call in the current season (as of ${fmtDate(WL.asOf)}), ` +
+      "these read most elevated against their own 13-year hedging baseline. Across the full history, growth after calls " +
+      "like these ran about 2pp below growth after calm ones while returns barely moved — so treat this as a " +
+      "read-the-filings-first list, not trade signals. Click a name to load its full history below; click \u201cwhat they said\u201d for the sentences.";
+    $("wlNote").textContent =
+      `\u03c3 is shown vs this season's field: every call this season comes from one transcript source that reads ` +
+      `slightly lower than the archive on identical quarters, so the season median (${WL.seasonMedianZ}\u03c3 vs own history) ` +
+      "is the honest zero, not 0.";
+    function highlight(text) {
+      const body = document.createElement("div");
+      text.split(/(\s+)/).forEach((piece) => {
+        const w = piece.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, "");
+        if (w && lexSet.has(w)) {
+          const m = document.createElement("mark");
+          m.textContent = piece;
+          body.appendChild(m);
+        } else {
+          body.appendChild(document.createTextNode(piece));
+        }
+      });
+      return body;
+    }
+    const host = $("wlList");
+    WL.elevated.forEach((r, i) => {
+      const row = document.createElement("div");
+      row.className = "wlrow";
+      const head = document.createElement("div");
+      head.className = "wlhead";
+      const rank = document.createElement("span");
+      rank.className = "wlrank";
+      rank.textContent = String(i + 1) + ".";
+      const co = document.createElement("button");
+      co.className = "wlco";
+      co.textContent = `${r.co} (${r.t})`;
+      co.title = "Open this company's full history below";
+      co.addEventListener("click", () => {
+        document.dispatchEvent(new CustomEvent("show-company", { detail: r.t }));
+        $("coCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      const meta = document.createElement("span");
+      meta.className = "wlmeta";
+      meta.textContent = `${r.sector}${r.industry ? " \u00b7 " + r.industry : ""} \u2014 ${r.q} call, ${fmtDate(r.date)}`;
+      const badge = document.createElement("span");
+      badge.className = "wlbadge";
+      const z = document.createElement("span");
+      z.className = "wlz";
+      z.textContent = `+${r.zSeason.toFixed(1)}\u03c3 vs field`;
+      const dens = document.createElement("span");
+      dens.className = "wlmeta";
+      dens.textContent = `density ${r.density.toFixed(2)} vs ${r.typical.toFixed(2)} typical`;
+      badge.append(z, dens);
+      head.append(rank, co, meta, badge);
+      row.appendChild(head);
+      if ((r.quotes || []).length) {
+        const btn = document.createElement("button");
+        btn.className = "ghostbtn";
+        btn.style.marginTop = "8px";
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "What they said";
+        const qhost = document.createElement("div");
+        qhost.hidden = true;
+        r.quotes.forEach((qt) => {
+          const q = document.createElement("div");
+          q.className = "quote";
+          q.appendChild(highlight(qt.text));
+          const attr = document.createElement("div");
+          attr.className = "attr";
+          attr.textContent = `\u2014 ${qt.sp ? qt.sp + ", " : ""}${r.t} ${r.q} call`;
+          q.appendChild(attr);
+          qhost.appendChild(q);
+        });
+        btn.addEventListener("click", () => {
+          qhost.hidden = !qhost.hidden;
+          btn.setAttribute("aria-expanded", String(!qhost.hidden));
+          btn.textContent = qhost.hidden ? "What they said" : "Hide";
+        });
+        row.append(btn, qhost);
+      }
+      host.appendChild(row);
+    });
+    (WL.calm || []).forEach((r) => {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.title = `${r.sector} \u2014 density ${r.density.toFixed(2)} vs ${r.typical.toFixed(2)} typical. Open full history below.`;
+      b.textContent = `${r.co} (${r.t})`;
+      const ct = document.createElement("span");
+      ct.className = "ct";
+      ct.textContent = r.zSeason.toFixed(1) + "\u03c3";
+      b.appendChild(ct);
+      b.addEventListener("click", () => {
+        document.dispatchEvent(new CustomEvent("show-company", { detail: r.t }));
+        $("coCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      $("wlCalm").appendChild(b);
+    });
+  })();
 
   // ---------- sector personas ----------
   (function sectors() {
@@ -869,6 +995,11 @@ const DATA = __EMBEDDED_DATA__;
   });
 
   renderCompany(pickDefault());
+
+  document.addEventListener("show-company", (e) => {
+    const c = DATA.companies.find((x) => x.ticker === e.detail);
+    if (c) renderCompany(c);
+  });
 })();
 </script>
 </body>
