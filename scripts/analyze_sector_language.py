@@ -48,6 +48,17 @@ MIN_TOPIC_TICKERS = 5  # a topic must be hedged about by >= this many companies
 MIN_TOPIC_COUNT = 12
 EXAMPLES_PER_TOPIC = 3
 
+# Industry drill-down: a GICS industry is shown when it has real breadth
+# (a single-company "industry" is just that company renamed), and its
+# thresholds are looser because cells are smaller.
+MIN_IND_CALLS = 60
+MIN_IND_COMPANIES = 2
+MIN_IND_SPLIT = 15  # min obs in each of heavy/calm before quoting the split
+IND_TOP_TOPICS = 8
+MIN_IND_TOPIC_COUNT = 8
+MIN_IND_TOPIC_TICKERS = 2
+IND_EXAMPLES_PER_TOPIC = 2
+
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 # Safe-harbor / disclaimer boilerplate: legally mandated hedging, not an
 # executive's own. Sentences matching these are excluded from topic mining.
@@ -92,6 +103,13 @@ don didn doesn isn aren wasn weren couldn wouldn shouldn won hasn haven
 ain gonna wanna
 potentially materially subject upon cause statements filings remarks
 recall happen happens happened slightly minus plus
+indeed something anything everything somewhat perhaps earlier later
+additional actions regarding certain especially specifically frankly
+honestly candidly broadly largely always let stuff beginning
+conversations confident comfortable
+jeff jim john mike michael dave david scott steve steven tom bob bill
+rich richard andrew brian kevin chris matt mark paul gary greg doug dan
+larry ken jen jennifer karen mary sue lisa nick tony joe jason ryan eric
 """
 STOP = set(_STOP_TEXT.split())
 
@@ -101,14 +119,15 @@ def winsorize(s: pd.Series) -> pd.Series:
     return s.clip(lo, hi)
 
 
-def sector_outcomes() -> dict[str, dict]:
-    """Per-sector EPS growth and demeaned return after heavy vs calm hedging."""
+def sector_outcomes() -> tuple[dict[str, dict], dict[str, list[dict]]]:
+    """Per-sector (and per-industry) EPS growth and demeaned return after
+    heavy vs calm hedging. Returns (sector stats, sector -> industry rows)."""
     df = pd.read_parquet(PANEL)
     df = df[df["qa_isolated"] & (df["total_tokens_qa"] >= MIN_QA_TOKENS)].copy()
     df["eps_w"] = winsorize(df["eps_ttm_growth_next_q"])
     prices = pd.read_parquet(PRICES)
     m = prices.merge(
-        df[["ticker", "sector", "datacqtr", "uncertainty_density_qa", "eps_w"]].dropna(
+        df[["ticker", "sector", "industry", "datacqtr", "uncertainty_density_qa", "eps_w"]].dropna(
             subset=["uncertainty_density_qa", "sector"]
         ),
         on=["ticker", "datacqtr"],
@@ -135,7 +154,29 @@ def sector_outcomes() -> dict[str, dict]:
             "retCalm": round(float(cr.mean()), 2) if len(cr) > 30 else None,
             "medianDensity": round(float(g["uncertainty_density_qa"].median()), 2),
         }
-    return out
+
+    industries: dict[str, list[dict]] = defaultdict(list)
+    for (sector, industry), g in m.dropna(subset=["industry"]).groupby(["sector", "industry"]):
+        n_cos = g["ticker"].nunique()
+        if len(g) < MIN_IND_CALLS or n_cos < MIN_IND_COMPANIES:
+            continue
+        lo_cut, hi_cut = g["density_z"].quantile([QUINTILE, 1 - QUINTILE])
+        he = g.loc[g["density_z"] >= hi_cut, "eps_w"].dropna()
+        ce = g.loc[g["density_z"] <= lo_cut, "eps_w"].dropna()
+        ok = len(he) >= MIN_IND_SPLIT and len(ce) >= MIN_IND_SPLIT
+        industries[sector].append(
+            {
+                "name": industry,
+                "calls": int(len(g)),
+                "companies": int(n_cos),
+                "epsHeavy": round(float(he.mean()), 2) if ok else None,
+                "epsCalm": round(float(ce.mean()), 2) if ok else None,
+                "medianDensity": round(float(g["uncertainty_density_qa"].median()), 2),
+            }
+        )
+    for rows in industries.values():
+        rows.sort(key=lambda r: -r["calls"])
+    return out, dict(industries)
 
 
 def sector_timeline() -> dict[str, list[dict]]:
@@ -234,13 +275,17 @@ def topic_grams(toks: list[str], skip: set[str]) -> set[str]:
     return grams
 
 
-def mine_topics(hedge_terms: set[str]) -> dict[str, list[dict]]:
+def mine_topics(hedge_terms: set[str], industry_of: dict[str, str]):
     skip = STOP | hedge_terms
     count: dict[str, Counter] = defaultdict(Counter)  # sector -> hedged gram counts
     tickers: dict[tuple[str, str], set] = defaultdict(set)  # (sector, gram) -> tickers
     examples: dict[tuple[str, str], list[dict]] = defaultdict(list)
     sent_total: Counter = Counter()  # hedged sentences per sector
     gram_all: Counter = Counter()  # gram counts over ALL sentences (hedged or not)
+    ind_count: dict[tuple[str, str], Counter] = defaultdict(Counter)
+    ind_tickers: dict[tuple[str, str, str], set] = defaultdict(set)
+    ind_examples: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    ind_sents: Counter = Counter()  # hedged sentences per (sector, industry)
     n_sent_all = 0
     for hedged, sector, ticker, company, qlabel, speaker, sent, toks in iter_sentences(hedge_terms):
         n_sent_all += 1
@@ -249,6 +294,9 @@ def mine_topics(hedge_terms: set[str]) -> dict[str, list[dict]]:
         if not hedged:
             continue
         sent_total[sector] += 1
+        industry = industry_of.get(ticker)
+        if industry:
+            ind_sents[(sector, industry)] += 1
         for g in grams:
             count[sector][g] += 1
             tickers[(sector, g)].add(ticker)
@@ -263,6 +311,20 @@ def mine_topics(hedge_terms: set[str]) -> dict[str, list[dict]]:
                         "text": sent,
                     }
                 )
+            if industry:
+                ind_count[(sector, industry)][g] += 1
+                ind_tickers[(sector, industry, g)].add(ticker)
+                iex = ind_examples[(sector, industry, g)]
+                if len(iex) < 8 and 60 <= len(sent) <= 300:
+                    iex.append(
+                        {
+                            "t": ticker,
+                            "co": company,
+                            "q": qlabel,
+                            "sp": speaker.title(),
+                            "text": sent,
+                        }
+                    )
     total_by_gram: Counter = Counter()
     for sector in count:
         total_by_gram.update(count[sector])
@@ -319,6 +381,60 @@ def mine_topics(hedge_terms: set[str]) -> dict[str, list[dict]]:
                 break
         topics[sector] = picked
 
+    # Industry drill-down topics: what makes an industry's hedging distinctive
+    # WITHIN its own sector (lift vs the rest of that sector's hedged
+    # sentences), so "aircraft" belongs to Aerospace & Defense rather than to
+    # Industrials at large.
+    ind_topics: dict[str, dict[str, list[dict]]] = defaultdict(dict)
+    for (sector, industry), grams_c in ind_count.items():
+        n_ind = ind_sents[(sector, industry)]
+        rest_sents = sent_total[sector] - n_ind
+        if n_ind < 40 or rest_sents < 40:
+            continue
+        rows = []
+        for g, n in grams_c.items():
+            if n < MIN_IND_TOPIC_COUNT:
+                continue
+            if len(ind_tickers[(sector, industry, g)]) < MIN_IND_TOPIC_TICKERS:
+                continue
+            rest_n = count[sector][g] - n
+            lift = (n / n_ind) / ((rest_n + 1) / rest_sents)
+            if lift < 1.5:
+                continue
+            rows.append((g, n, lift))
+        rows.sort(
+            key=lambda r: (math.log(r[2]) + (0.35 if " " in r[0] else 0)) * math.log1p(r[1]),
+            reverse=True,
+        )
+        picked, used_stems = [], set()
+        for g, n, lift in rows:
+            stems = {w.rstrip("s") for w in g.split()}
+            if stems & used_stems:
+                continue
+            used_stems |= stems
+            exs = sorted(ind_examples[(sector, industry, g)], key=lambda e: len(e["text"]))
+            seen, keep = set(), []
+            for e in exs:
+                if e["t"] in seen:
+                    continue
+                seen.add(e["t"])
+                keep.append(e)
+                if len(keep) == IND_EXAMPLES_PER_TOPIC:
+                    break
+            picked.append(
+                {
+                    "term": g,
+                    "n": n,
+                    "companies": len(ind_tickers[(sector, industry, g)]),
+                    "lift": round(lift, 1),
+                    "examples": keep,
+                }
+            )
+            if len(picked) == IND_TOP_TOPICS:
+                break
+        if picked:
+            ind_topics[sector][industry] = picked
+
     # Shared worries: topics hedged about across the whole market (>= 7
     # sectors), ranked by hedge propensity — of all the sentences where the
     # topic comes up, how often do executives hedge? This is where
@@ -354,17 +470,28 @@ def mine_topics(hedge_terms: set[str]) -> dict[str, list[dict]]:
         )
         if len(shared) == TOP_TOPICS:
             break
-    return topics, dict(sent_total), shared
+    return topics, dict(sent_total), shared, dict(ind_topics), dict(ind_sents)
 
 
 def main() -> None:
     hedge_terms = load_uncertainty_terms()
-    outcomes = sector_outcomes()
+    outcomes, industries = sector_outcomes()
     timeline = sector_timeline()
-    topics, hedged_sents, shared = mine_topics(hedge_terms)
+    panel = pd.read_parquet(PANEL)[["ticker", "industry"]].dropna()
+    industry_of = panel.drop_duplicates("ticker").set_index("ticker")["industry"].to_dict()
+    topics, hedged_sents, shared, ind_topics, ind_sents = mine_topics(hedge_terms, industry_of)
     scope = json.loads(Path(META).read_text(encoding="utf-8")).get("scope", "recent quarters")
     sectors = []
     for sector in sorted(outcomes):
+        inds = []
+        for row in industries.get(sector, []):
+            inds.append(
+                {
+                    **row,
+                    "hedgedSentences": ind_sents.get((sector, row["name"]), 0),
+                    "topics": ind_topics.get(sector, {}).get(row["name"], []),
+                }
+            )
         sectors.append(
             {
                 "name": sector,
@@ -372,6 +499,7 @@ def main() -> None:
                 "hedgedSentences": hedged_sents.get(sector, 0),
                 "topics": topics.get(sector, []),
                 "timeline": timeline.get(sector, []),
+                "industries": inds,
             }
         )
     payload = {"languageScope": scope, "sectors": sectors, "shared": shared}
@@ -380,9 +508,12 @@ def main() -> None:
     print("  shared worries:", ", ".join(t["term"] for t in shared))
     for s in sectors:
         tops = ", ".join(t["term"] for t in s["topics"][:5])
+        n_ind = len(s["industries"])
+        n_ind_topics = sum(1 for i in s["industries"] if i["topics"])
         print(
             f"  {s['name']:<24} calls={s['calls']:>5} hedgedSents={s['hedgedSentences']:>6} "
-            f"epsHeavy={s['epsHeavy']} epsCalm={s['epsCalm']} | {tops}"
+            f"epsHeavy={s['epsHeavy']} epsCalm={s['epsCalm']} "
+            f"inds={n_ind}({n_ind_topics} w/topics) | {tops}"
         )
 
 

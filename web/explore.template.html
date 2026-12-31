@@ -167,6 +167,16 @@
   <p class="panel-take" id="secTopicScope"></p>
   <div class="chips" id="secTopics"></div>
   <div id="secQuotes"></div>
+  <div style="margin-top:14px;" id="indBlock" hidden>
+    <div class="panel-title" id="indTitle"></div>
+    <p class="panel-take">The same lens, one level down — GICS industries with at least 2 companies and 60 calls. Pick one for its numbers and the topics that set it apart from the rest of its sector.</p>
+    <div class="chips" id="indChips"></div>
+    <div id="indPanel" hidden>
+      <div class="statrow" id="indStats" style="margin-top:12px;"></div>
+      <div class="chips" id="indTopics" style="margin-top:12px;"></div>
+      <div id="indQuotes"></div>
+    </div>
+  </div>
   <div style="margin-top:14px;">
     <div class="panel-title">What every sector hedges about</div>
     <p class="panel-take">Market-wide themes, ranked by hedge rate — of all the sentences where the topic comes up, the share where the executive hedges.</p>
@@ -577,6 +587,85 @@ const DATA = __EMBEDDED_DATA__;
         `Distinctive topics inside ${s.hedgedSentences.toLocaleString()} hedged Q&A sentences — ` +
         (SL.languageScope || "recent quarters") + ". Click a topic to read the sentences.";
       renderTopics(s.topics || [], $("secTopics"), $("secQuotes"), name + " companies");
+      renderIndustries(s);
+    }
+
+    // ---------- industry drill-down ----------
+    function selectInd(s, ind, chipHost) {
+      chipHost.querySelectorAll(".chip").forEach((c) =>
+        c.setAttribute("aria-pressed", String(c.dataset.ind === (ind && ind.name))));
+      const panel = $("indPanel");
+      panel.hidden = !ind;
+      if (!ind) return;
+      const stats = $("indStats");
+      stats.replaceChildren();
+      const splitOk = ind.epsHeavy != null && ind.epsCalm != null;
+      [
+        [ind.calls.toLocaleString(), "calls, 2013+"],
+        [String(ind.companies), "companies"],
+        [splitOk ? fmtS(ind.epsHeavy, 1, "%") : "—", "EPS growth after heavy hedging"],
+        [splitOk ? fmtS(ind.epsCalm, 1, "%") : "—", "after calm calls"],
+        [splitOk ? fmtS(ind.epsHeavy - ind.epsCalm, 1, "pp") : "too few calls to split", splitOk ? "heavy − calm" : ""],
+      ].forEach(([val, lbl]) => {
+        const d = document.createElement("div");
+        d.className = "ministat";
+        const b = document.createElement("b");
+        b.textContent = val;
+        d.append(b, document.createTextNode(lbl ? " " + lbl : ""));
+        stats.appendChild(d);
+      });
+      renderTopics(ind.topics || [], $("indTopics"), $("indQuotes"), ind.name + " companies");
+      if (!(ind.topics || []).length) {
+        const p = document.createElement("p");
+        p.className = "panel-take";
+        p.textContent = "Too few hedged sentences in recent calls to mine distinctive topics for this industry.";
+        $("indQuotes").appendChild(p);
+      } else {
+        const p = document.createElement("p");
+        p.className = "panel-take";
+        p.textContent = `What sets ${ind.name} apart from the rest of ${s.name} in ${ind.hedgedSentences.toLocaleString()} recent hedged sentences. Click a topic to read them.`;
+        $("indTopics").before(p);
+        $("indTopics").dataset.cap = "1";
+      }
+    }
+
+    function renderIndustries(s) {
+      const block = $("indBlock");
+      const inds = s.industries || [];
+      block.hidden = !inds.length;
+      // drop the previous caption injected before #indTopics, if any
+      if ($("indTopics").dataset.cap) {
+        const prev = $("indTopics").previousElementSibling;
+        if (prev && prev.classList.contains("panel-take")) prev.remove();
+        delete $("indTopics").dataset.cap;
+      }
+      if (!inds.length) return;
+      $("indTitle").textContent = "Drill into " + s.name + " industries";
+      const chipHost = $("indChips");
+      chipHost.replaceChildren();
+      $("indPanel").hidden = true;
+      let openInd = null;
+      inds.forEach((ind) => {
+        const b = document.createElement("button");
+        b.className = "chip";
+        b.dataset.ind = ind.name;
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = ind.name;
+        const ct = document.createElement("span");
+        ct.className = "ct";
+        ct.textContent = "×" + ind.calls;
+        b.appendChild(ct);
+        b.addEventListener("click", () => {
+          if ($("indTopics").dataset.cap) {
+            const prev = $("indTopics").previousElementSibling;
+            if (prev && prev.classList.contains("panel-take")) prev.remove();
+            delete $("indTopics").dataset.cap;
+          }
+          openInd = openInd === ind.name ? null : ind.name;
+          selectInd(s, openInd ? ind : null, chipHost);
+        });
+        chipHost.appendChild(b);
+      });
     }
 
     // sector chips
