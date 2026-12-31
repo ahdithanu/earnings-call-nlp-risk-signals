@@ -20,13 +20,15 @@ because /score is a read-only demo endpoint over caller-supplied text.
 import csv
 import json
 import os
+import threading
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as pkg_version
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 from earnings_signals.exec_roles import exec_qa_by_role
 from earnings_signals.hardening import install as install_hardening
@@ -106,10 +108,11 @@ class ScoreResponse(BaseModel):
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
-    tickers: list[str] | None = Field(
+    tickers: list[Annotated[str, StringConstraints(min_length=1, max_length=12)]] | None = Field(
         default=None,
         max_length=10,
-        description="Restrict retrieval to these tickers (masked before ranking)",
+        description="Restrict retrieval to these tickers (masked before ranking); "
+        "a real ticker is at most ~6 characters, 12 leaves margin",
     )
     k: int = Field(default=5, ge=1, le=10, description="Excerpt chunks to keep after fusion")
     generate: bool = Field(
@@ -210,6 +213,7 @@ def score(req: ScoreRequest) -> ScoreResponse:
 # spend limit configured on the Anthropic console for this key's workspace.
 _generate_day = ""
 _generate_used = 0
+_generate_lock = threading.Lock()
 
 
 def _spend_generate_budget() -> None:
@@ -218,15 +222,18 @@ def _spend_generate_budget() -> None:
 
     cap = int(os.environ.get("GENERATE_DAILY_CAP", "25"))
     today = datetime.now(UTC).date().isoformat()
-    if today != _generate_day:
-        _generate_day, _generate_used = today, 0
-    if _generate_used >= cap:
-        raise HTTPException(
-            status_code=429,
-            detail="the daily budget for synthesized answers is used up — "
-            "the extractive answer (generate=false) remains available",
-        )
-    _generate_used += 1
+    # Check-and-increment under a lock: without it two concurrent requests
+    # can both pass the check before either spends, exceeding the cap.
+    with _generate_lock:
+        if today != _generate_day:
+            _generate_day, _generate_used = today, 0
+        if _generate_used >= cap:
+            raise HTTPException(
+                status_code=429,
+                detail="the daily budget for synthesized answers is used up — "
+                "the extractive answer (generate=false) remains available",
+            )
+        _generate_used += 1
 
 
 @app.post("/ask", response_model=AskResponse)

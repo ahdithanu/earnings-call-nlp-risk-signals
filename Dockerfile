@@ -36,4 +36,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz', timeout=2)"
 
-CMD ["uvicorn", "earnings_signals.api:app", "--host", "0.0.0.0", "--port", "8000"]
+# --no-proxy-headers: client identity is decided in ONE place
+# (earnings_signals/hardening.py, TRUST_PROXY_FORWARDED) instead of
+# uvicorn conditionally rewriting it from spoofable headers.
+CMD ["uvicorn", "earnings_signals.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
