@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "source": "latest available call per ticker (panel + calibrated recent layer)",
  "count": 483,
  "insights": {
@@ -778,16 +778,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.75,
-   "z_qa": -0.932,
-   "percentile_qa": 19.1,
-   "n_history": 47
+   "z_qa": -0.929,
+   "percentile_qa": 18.8,
+   "n_history": 48
   },
   "ALL": {
    "ticker": "ALL",
    "company": "Allstate",
    "quarter": "2026Q4",
    "headline": "Allstate: unusually direct this quarter",
-   "claim": "ALL's executives used hedging language at 0.66 per 100 words in the 2026Q4 Q&A, unusually low — beneath 84% of their prior calls.",
+   "claim": "ALL's executives used hedging language at 0.66 per 100 words in the 2026Q4 Q&A, unusually low — beneath 85% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “maybe”, “might”, “may”, “could”, “seems” — consistent with this company's usual hedging vocabulary.",
@@ -812,9 +812,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6568,
-   "z_qa": -1.065,
-   "percentile_qa": 15.6,
-   "n_history": 45
+   "z_qa": -1.04,
+   "percentile_qa": 15.2,
+   "n_history": 46
   },
   "ALLE": {
    "ticker": "ALLE",
@@ -838,9 +838,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6004,
-   "z_qa": -1.97,
+   "z_qa": -1.997,
    "percentile_qa": 4.3,
-   "n_history": 46
+   "n_history": 47
   },
   "AMAT": {
    "ticker": "AMAT",
@@ -880,9 +880,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6794,
-   "z_qa": -0.336,
-   "percentile_qa": 34.0,
-   "n_history": 47
+   "z_qa": -0.33,
+   "percentile_qa": 35.4,
+   "n_history": 48
   },
   "AMCR": {
    "ticker": "AMCR",
@@ -946,9 +946,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "rogersurf",
    "density_qa": 0.6943,
-   "z_qa": -1.086,
-   "percentile_qa": 11.1,
-   "n_history": 45
+   "z_qa": -1.082,
+   "percentile_qa": 10.9,
+   "n_history": 46
   },
   "AME": {
    "ticker": "AME",
@@ -971,16 +971,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.698,
-   "z_qa": -0.777,
-   "percentile_qa": 22.2,
-   "n_history": 45
+   "z_qa": -0.775,
+   "percentile_qa": 21.7,
+   "n_history": 46
   },
   "AMGN": {
    "ticker": "AMGN",
    "company": "Amgen",
    "quarter": "2026Q4",
    "headline": "Amgen: unusually direct this quarter",
-   "claim": "AMGN's executives used hedging language at 0.73 per 100 words in the 2026Q4 Q&A, unusually low — beneath 89% of their prior calls.",
+   "claim": "AMGN's executives used hedging language at 0.73 per 100 words in the 2026Q4 Q&A, unusually low — beneath 87% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “could”, “maybe”, “believe”, “might”, “may” — consistent with this company's usual hedging vocabulary.",
@@ -997,16 +997,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7312,
-   "z_qa": -1.432,
-   "percentile_qa": 10.9,
-   "n_history": 46
+   "z_qa": -1.383,
+   "percentile_qa": 12.8,
+   "n_history": 47
   },
   "AMP": {
    "ticker": "AMP",
    "company": "Ameriprise Financial",
    "quarter": "2026Q4",
    "headline": "Ameriprise Financial: unusually direct this quarter",
-   "claim": "AMP's executives used hedging language at 0.77 per 100 words in the 2026Q4 Q&A, unusually low — beneath 91% of their prior calls.",
+   "claim": "AMP's executives used hedging language at 0.77 per 100 words in the 2026Q4 Q&A, unusually low — beneath 92% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “may”, “could”, “maybe”, “might”, “risk” — consistent with this company's usual hedging vocabulary.",
@@ -1023,9 +1023,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7688,
-   "z_qa": -1.372,
-   "percentile_qa": 8.5,
-   "n_history": 47
+   "z_qa": -1.352,
+   "percentile_qa": 8.3,
+   "n_history": 48
   },
   "AMZN": {
    "ticker": "AMZN",
@@ -1057,9 +1057,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7444,
-   "z_qa": 0.105,
-   "percentile_qa": 48.9,
-   "n_history": 47
+   "z_qa": 0.143,
+   "percentile_qa": 50.0,
+   "n_history": 48
   },
   "ANET": {
    "ticker": "ANET",
@@ -1090,9 +1090,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8065,
-   "z_qa": -0.687,
-   "percentile_qa": 24.4,
-   "n_history": 45
+   "z_qa": -0.669,
+   "percentile_qa": 26.1,
+   "n_history": 46
   },
   "ANSS": {
    "ticker": "ANSS",
@@ -1150,9 +1150,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8755,
-   "z_qa": -0.498,
-   "percentile_qa": 34.8,
-   "n_history": 46
+   "z_qa": -0.522,
+   "percentile_qa": 34.0,
+   "n_history": 47
   },
   "AOS": {
    "ticker": "AOS",
@@ -1184,9 +1184,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7483,
-   "z_qa": -1.169,
-   "percentile_qa": 8.3,
-   "n_history": 48
+   "z_qa": -1.158,
+   "percentile_qa": 8.2,
+   "n_history": 49
   },
   "APA": {
    "ticker": "APA",
@@ -1213,9 +1213,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8886,
-   "z_qa": 0.042,
-   "percentile_qa": 56.5,
-   "n_history": 46
+   "z_qa": 0.058,
+   "percentile_qa": 57.4,
+   "n_history": 47
   },
   "APD": {
    "ticker": "APD",
@@ -1255,7 +1255,7 @@
    "company": "Amphenol",
    "quarter": "2026Q4",
    "headline": "Amphenol: unusually direct this quarter",
-   "claim": "APH's executives used hedging language at 0.73 per 100 words in the 2026Q4 Q&A, unusually low — beneath 92% of their prior calls.",
+   "claim": "APH's executives used hedging language at 0.73 per 100 words in the 2026Q4 Q&A, unusually low — beneath 90% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “maybe”, “could”, “may”, “nearly”, “probably”; “nearly” is not part of this company's usual hedging vocabulary.",
@@ -1288,9 +1288,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7271,
-   "z_qa": -1.414,
-   "percentile_qa": 8.3,
-   "n_history": 48
+   "z_qa": -1.367,
+   "percentile_qa": 10.2,
+   "n_history": 49
   },
   "APO": {
    "ticker": "APO",
@@ -1321,9 +1321,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.837,
-   "z_qa": -0.827,
-   "percentile_qa": 40.0,
-   "n_history": 5
+   "z_qa": -0.579,
+   "percentile_qa": 50.0,
+   "n_history": 6
   },
   "APTV": {
    "ticker": "APTV",
@@ -1355,16 +1355,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.9879,
-   "z_qa": 0.076,
-   "percentile_qa": 58.8,
-   "n_history": 34
+   "z_qa": 0.116,
+   "percentile_qa": 60.0,
+   "n_history": 35
   },
   "ARE": {
    "ticker": "ARE",
    "company": "Alexandria Real Estate Equities",
    "quarter": "2026Q4",
    "headline": "Alexandria Real Estate Equities: unusually direct this quarter",
-   "claim": "ARE's executives used hedging language at 0.87 per 100 words in the 2026Q4 Q&A, unusually low — beneath 88% of their prior calls.",
+   "claim": "ARE's executives used hedging language at 0.87 per 100 words in the 2026Q4 Q&A, unusually low — beneath 86% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “could”, “maybe”, “may”, “probably”, “almost” — consistent with this company's usual hedging vocabulary.",
@@ -1397,9 +1397,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8726,
-   "z_qa": -1.08,
-   "percentile_qa": 11.6,
-   "n_history": 43
+   "z_qa": -1.044,
+   "percentile_qa": 13.6,
+   "n_history": 44
   },
   "ATO": {
    "ticker": "ATO",
@@ -1432,9 +1432,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.9635,
-   "z_qa": -0.05,
-   "percentile_qa": 51.2,
-   "n_history": 43
+   "z_qa": -0.024,
+   "percentile_qa": 52.3,
+   "n_history": 44
   },
   "AVB": {
    "ticker": "AVB",
@@ -1498,9 +1498,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.9763,
-   "z_qa": 0.072,
-   "percentile_qa": 50.0,
-   "n_history": 46
+   "z_qa": 0.102,
+   "percentile_qa": 51.1,
+   "n_history": 47
   },
   "AVY": {
    "ticker": "AVY",
@@ -1531,9 +1531,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7195,
-   "z_qa": -0.545,
-   "percentile_qa": 35.4,
-   "n_history": 48
+   "z_qa": -0.543,
+   "percentile_qa": 34.7,
+   "n_history": 49
   },
   "AWK": {
    "ticker": "AWK",
@@ -1565,9 +1565,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 1.0906,
-   "z_qa": 0.591,
-   "percentile_qa": 75.0,
-   "n_history": 44
+   "z_qa": 0.571,
+   "percentile_qa": 73.3,
+   "n_history": 45
   },
   "AXON": {
    "ticker": "AXON",
@@ -1607,16 +1607,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7585,
-   "z_qa": -0.058,
-   "percentile_qa": 54.5,
-   "n_history": 44
+   "z_qa": -0.051,
+   "percentile_qa": 55.6,
+   "n_history": 45
   },
   "AXP": {
    "ticker": "AXP",
    "company": "American Express",
    "quarter": "2026Q4",
    "headline": "American Express: unusually direct this quarter",
-   "claim": "AXP's executives used hedging language at 0.54 per 100 words in the 2026Q4 Q&A, unusually low — beneath 98% of their prior calls.",
+   "claim": "AXP's executives used hedging language at 0.54 per 100 words in the 2026Q4 Q&A, unusually low — beneath 96% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “might”, “maybe”, “may”, “believe”, “could” — consistent with this company's usual hedging vocabulary.",
@@ -1624,9 +1624,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.5439,
-   "z_qa": -1.807,
-   "percentile_qa": 2.2,
-   "n_history": 46
+   "z_qa": -1.728,
+   "percentile_qa": 4.3,
+   "n_history": 47
   },
   "AZO": {
    "ticker": "AZO",
@@ -1692,9 +1692,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8751,
-   "z_qa": 0.16,
-   "percentile_qa": 48.6,
-   "n_history": 35
+   "z_qa": 0.159,
+   "percentile_qa": 50.0,
+   "n_history": 36
   },
   "BAC": {
    "ticker": "BAC",
@@ -1726,9 +1726,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7674,
-   "z_qa": -0.231,
-   "percentile_qa": 41.3,
-   "n_history": 46
+   "z_qa": -0.216,
+   "percentile_qa": 42.6,
+   "n_history": 47
   },
   "BALL": {
    "ticker": "BALL",
@@ -1769,16 +1769,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6477,
-   "z_qa": -1.67,
+   "z_qa": -1.616,
    "percentile_qa": 2.2,
-   "n_history": 45
+   "n_history": 46
   },
   "BAX": {
    "ticker": "BAX",
    "company": "Baxter International",
    "quarter": "2026Q4",
    "headline": "Baxter International: unusually direct this quarter",
-   "claim": "BAX's executives used hedging language at 0.58 per 100 words in the 2026Q4 Q&A, unusually low — beneath 95% of their prior calls.",
+   "claim": "BAX's executives used hedging language at 0.58 per 100 words in the 2026Q4 Q&A, unusually low — beneath 96% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “could”, “maybe”, “perhaps”, “believe”, “approximately” — consistent with this company's usual hedging vocabulary.",
@@ -1795,9 +1795,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.5782,
-   "z_qa": -1.399,
-   "percentile_qa": 4.5,
-   "n_history": 44
+   "z_qa": -1.383,
+   "percentile_qa": 4.4,
+   "n_history": 45
   },
   "BBY": {
    "ticker": "BBY",
@@ -1838,9 +1838,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "rogersurf",
    "density_qa": 0.9676,
-   "z_qa": 0.748,
-   "percentile_qa": 70.2,
-   "n_history": 47
+   "z_qa": 0.77,
+   "percentile_qa": 70.8,
+   "n_history": 48
   },
   "BDX": {
    "ticker": "BDX",
@@ -1953,9 +1953,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.9383,
-   "z_qa": -1.367,
-   "percentile_qa": 4.4,
-   "n_history": 45
+   "z_qa": -1.372,
+   "percentile_qa": 4.3,
+   "n_history": 46
   },
   "BIIB": {
    "ticker": "BIIB",
@@ -1994,9 +1994,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7654,
-   "z_qa": -1.88,
+   "z_qa": -1.888,
    "percentile_qa": 4.3,
-   "n_history": 46
+   "n_history": 47
   },
   "BK": {
    "ticker": "BK",
@@ -2054,9 +2054,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8051,
-   "z_qa": -0.275,
-   "percentile_qa": 33.3,
-   "n_history": 48
+   "z_qa": -0.278,
+   "percentile_qa": 32.7,
+   "n_history": 49
   },
   "BKR": {
    "ticker": "BKR",
@@ -2088,9 +2088,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8306,
-   "z_qa": -0.309,
-   "percentile_qa": 36.8,
-   "n_history": 38
+   "z_qa": -0.328,
+   "percentile_qa": 35.9,
+   "n_history": 39
   },
   "BLDR": {
    "ticker": "BLDR",
@@ -2130,9 +2130,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6282,
-   "z_qa": -2.295,
+   "z_qa": -2.324,
    "percentile_qa": 0.0,
-   "n_history": 41
+   "n_history": 42
   },
   "BLK": {
    "ticker": "BLK",
@@ -2157,16 +2157,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6916,
-   "z_qa": -1.838,
-   "percentile_qa": 2.2,
-   "n_history": 46
+   "z_qa": -1.791,
+   "percentile_qa": 2.1,
+   "n_history": 47
   },
   "BMY": {
    "ticker": "BMY",
    "company": "Bristol Myers Squibb",
    "quarter": "2026Q4",
    "headline": "Bristol Myers Squibb: unusually direct this quarter",
-   "claim": "BMY's executives used hedging language at 0.70 per 100 words in the 2026Q4 Q&A, unusually low — beneath 93% of their prior calls.",
+   "claim": "BMY's executives used hedging language at 0.70 per 100 words in the 2026Q4 Q&A, unusually low — beneath 94% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “could”, “maybe”, “may”, “believe”, “risk”; “risk” is not part of this company's usual hedging vocabulary.",
@@ -2183,9 +2183,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6969,
-   "z_qa": -1.392,
-   "percentile_qa": 6.5,
-   "n_history": 46
+   "z_qa": -1.41,
+   "percentile_qa": 6.4,
+   "n_history": 47
   },
   "BR": {
    "ticker": "BR",
@@ -2226,7 +2226,7 @@
    "company": "Brown & Brown",
    "quarter": "2026Q4",
    "headline": "Brown & Brown: unusually direct this quarter",
-   "claim": "BRO's executives used hedging language at 0.98 per 100 words in the 2026Q4 Q&A, unusually low — beneath 95% of their prior calls.",
+   "claim": "BRO's executives used hedging language at 0.98 per 100 words in the 2026Q4 Q&A, unusually low — beneath 96% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “could”, “might”, “maybe”, “may”, “probably” — consistent with this company's usual hedging vocabulary.",
@@ -2260,9 +2260,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.9756,
-   "z_qa": -1.691,
-   "percentile_qa": 4.5,
-   "n_history": 44
+   "z_qa": -1.689,
+   "percentile_qa": 4.4,
+   "n_history": 45
   },
   "BSX": {
    "ticker": "BSX",
@@ -2293,9 +2293,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8183,
-   "z_qa": -0.611,
-   "percentile_qa": 30.8,
-   "n_history": 39
+   "z_qa": -0.621,
+   "percentile_qa": 30.0,
+   "n_history": 40
   },
   "BWA": {
    "ticker": "BWA",
@@ -2335,16 +2335,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8836,
-   "z_qa": -0.782,
-   "percentile_qa": 17.8,
-   "n_history": 45
+   "z_qa": -0.77,
+   "percentile_qa": 17.4,
+   "n_history": 46
   },
   "BX": {
    "ticker": "BX",
    "company": "Blackstone Inc.",
    "quarter": "2026Q4",
    "headline": "Blackstone Inc.: unusually direct this quarter",
-   "claim": "BX's executives used hedging language at 0.75 per 100 words in the 2026Q4 Q&A, unusually low — beneath 91% of their prior calls.",
+   "claim": "BX's executives used hedging language at 0.75 per 100 words in the 2026Q4 Q&A, unusually low — beneath 89% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “could”, “exposure”, “risk”, “maybe”, “seems” — consistent with this company's usual hedging vocabulary.",
@@ -2370,51 +2370,42 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7472,
-   "z_qa": -1.321,
-   "percentile_qa": 9.1,
-   "n_history": 44
+   "z_qa": -1.253,
+   "percentile_qa": 11.1,
+   "n_history": 45
   },
   "BXP": {
    "ticker": "BXP",
    "company": "BXP, Inc.",
-   "quarter": "2026Q2",
-   "headline": "BXP, Inc.: hedging in normal range",
-   "claim": "BXP's executives used hedging language at 1.05 per 100 words in the 2026Q2 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "quarter": "2026Q3",
+   "headline": "BXP, Inc.: unusually direct this quarter",
+   "claim": "BXP's executives used hedging language at 0.61 per 100 words in the 2026Q3 Q&A, unusually low — beneath 98% of their prior calls.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “probably”, “somewhere”, “could”, “may” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “may”, “maybe”, “possibility”, “risk”; “possibility” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "I'm not sure there's much more we could possibly say.",
+     "speaker_role": "ceo",
+     "text": "Regarding our target yields, it depends on market, preleasing, and risk—but in general we are getting 8% plus yields on our development.",
      "matched_terms": [
-      "could",
-      "possibly"
+      "depends",
+      "risk"
      ]
     },
     {
-     "speaker_role": "exec",
-     "text": "So if you look at the midpoint of our FFO, I think our AFO -- AFFO will probably be somewhere in the $4.",
+     "speaker_role": "cfo",
+     "text": "Those future investment activities could include new developments, could include stock buybacks, and we will evaluate all of those things.",
      "matched_terms": [
-      "probably",
-      "somewhere"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "And so those tenant improvements are not going to be complete and get a CLO until sometime probably late in June.",
-     "matched_terms": [
-      "sometime",
-      "probably"
+      "could"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 1.0494,
-   "z_qa": 0.827,
-   "percentile_qa": 84.4,
-   "n_history": 45
+   "source": "alphavantage",
+   "density_qa": 0.608,
+   "z_qa": -2.398,
+   "percentile_qa": 2.2,
+   "n_history": 46
   },
   "C": {
    "ticker": "C",
