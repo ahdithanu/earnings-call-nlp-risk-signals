@@ -314,7 +314,10 @@ def main() -> None:
         },
         separators=(",", ":"),
     )
-    data_json = data_json.replace("</", "<\\/")
+    # Escape EVERY "<" (JSON string escape, identical parse result): kills
+    # </script> breakout and the <!--<script> double-escape parser quirk in
+    # one move — transcript text is third-party data and lands in this blob.
+    data_json = data_json.replace("<", "\\u003c")
     for template_path, out_path in ((TEMPLATE, OUT), (EXPLORE_TEMPLATE, EXPLORE_OUT)):
         with open(template_path, encoding="utf-8") as f:
             template = f.read()

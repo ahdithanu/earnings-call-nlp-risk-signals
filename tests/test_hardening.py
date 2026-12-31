@@ -75,3 +75,65 @@ def test_access_log_is_structured_and_bodyless(caplog):
     assert entry["method"] == "POST" and entry["path"] == "/score"
     assert entry["status"] == 200 and "duration_ms" in entry
     assert secret not in records[-1]  # bodies never reach the log
+
+
+# ---------- attack-shaped regression tests (from the red-team pass) ----------
+
+
+def test_spoofed_forwarded_header_cannot_reset_the_rate_limit(monkeypatch):
+    """Direct exposure: X-Forwarded-For is attacker-writable and must be
+    ignored — before the fix, rotating it gave a fresh bucket each time."""
+    monkeypatch.delenv("TRUST_PROXY_FORWARDED", raising=False)
+    monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "2")
+    body = {"text": "hello there"}
+    # Fill the socket-peer bucket (it may carry hits from earlier tests).
+    status = 200
+    for _ in range(4):
+        status = client.post("/score", json=body).status_code
+        if status == 429:
+            break
+    assert status == 429
+    # The attack: a fresh spoofed identity must NOT yield a fresh bucket.
+    r = client.post("/score", json=body, headers={"X-Forwarded-For": "203.0.113.99"})
+    assert r.status_code == 429
+
+
+def test_behind_proxy_buckets_follow_the_rightmost_forwarded_hop(monkeypatch):
+    """TRUST_PROXY_FORWARDED=1: the nearest proxy appends the real client,
+    so the RIGHTMOST entry is the identity; attacker-prepended entries on
+    the left must not matter. Without this mode every caller behind the
+    proxy shares one bucket."""
+    monkeypatch.setenv("TRUST_PROXY_FORWARDED", "1")
+    monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "2")
+    body = {"text": "hello there"}
+    # Same real client, attacker varies the left-hand garbage: one bucket.
+    for i in range(2):
+        r = client.post(
+            "/score", json=body, headers={"X-Forwarded-For": f"6.6.6.{i}, 198.51.100.7"}
+        )
+        assert r.status_code == 200
+    r = client.post("/score", json=body, headers={"X-Forwarded-For": "6.6.6.99, 198.51.100.7"})
+    assert r.status_code == 429
+    # A different real client gets its own bucket.
+    r = client.post("/score", json=body, headers={"X-Forwarded-For": "198.51.100.8"})
+    assert r.status_code == 200
+
+
+def test_oversized_body_rejected_before_parsing(monkeypatch):
+    """A 50MB POST used to be fully buffered and parsed before any check;
+    now the Content-Length header is the gate."""
+    monkeypatch.setenv("MAX_BODY_BYTES", "1000")
+    r = client.post("/score", json={"text": "x" * 5000})
+    assert r.status_code == 413
+    assert "exceeds" in r.json()["detail"]
+
+
+def test_post_without_content_length_is_refused(monkeypatch):
+    monkeypatch.setenv("MAX_BODY_BYTES", "1000")
+    monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "0")
+    r = client.post(
+        "/score",
+        content=iter([b'{"text": "hi"}']),  # chunked transfer: no Content-Length
+        headers={"Content-Type": "application/json"},
+    )
+    assert r.status_code == 411

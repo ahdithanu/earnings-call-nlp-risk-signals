@@ -46,6 +46,38 @@ logger = logging.getLogger("earnings_signals.access")
 
 _WINDOW_SECONDS = 60.0
 DEFAULT_RATE_LIMIT = 30
+# Reject POST bodies above this size BEFORE they are buffered and parsed —
+# the per-endpoint checks (e.g. /score's 1MB text cap) run after parsing,
+# which is too late for memory. 2MB fits every legitimate request (one
+# transcript is ~50KB) with an order of magnitude to spare.
+DEFAULT_MAX_BODY_BYTES = 2_000_000
+
+
+def _max_body_bytes() -> int:
+    try:
+        return int(os.environ.get("MAX_BODY_BYTES", str(DEFAULT_MAX_BODY_BYTES)))
+    except ValueError:
+        return DEFAULT_MAX_BODY_BYTES
+
+
+def client_key(request: Request) -> str:
+    """The identity the rate limiter buckets on.
+
+    Direct exposure (default): the socket peer, and the X-Forwarded-For
+    header is deliberately ignored — any client can write that header.
+
+    Behind a trusted reverse proxy (Render, App Runner...), set
+    TRUST_PROXY_FORWARDED=1: the nearest proxy APPENDS the real client to
+    X-Forwarded-For, so the RIGHTMOST entry is proxy-written truth and
+    anything an attacker prepends sits to its left, ignored. Without this,
+    every caller behind the proxy shares the proxy's own IP — one bucket
+    for the whole world.
+    """
+    if os.environ.get("TRUST_PROXY_FORWARDED") == "1":
+        xff = request.headers.get("x-forwarded-for", "")
+        if xff:
+            return xff.rsplit(",", 1)[-1].strip()
+    return request.client.host if request.client else "unknown"
 
 
 def _configured_keys() -> list[str]:
@@ -108,13 +140,23 @@ def install(app: FastAPI) -> None:
     @app.middleware("http")
     async def _guard(request: Request, call_next) -> Response:
         start = time.perf_counter()
-        client = request.client.host if request.client else "unknown"
+        client = client_key(request)
         response: Response | None = None
 
         if request.method == "POST":
             keys = _configured_keys()
+            content_length = request.headers.get("content-length")
             if keys and not _key_ok(request.headers.get("x-api-key"), keys):
                 response = JSONResponse({"detail": "missing or invalid X-API-Key"}, status_code=401)
+            elif content_length is None:
+                # No Content-Length means the body size is unknowable before
+                # reading it; every legitimate client of this API sends one.
+                response = JSONResponse({"detail": "Content-Length required"}, status_code=411)
+            elif not content_length.isdigit() or int(content_length) > _max_body_bytes():
+                response = JSONResponse(
+                    {"detail": f"request body exceeds {_max_body_bytes()} bytes"},
+                    status_code=413,
+                )
             else:
                 wait = limiter.check(client, _rate_limit())
                 if wait is not None:
