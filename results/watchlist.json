@@ -1,0 +1,388 @@
+{
+ "asOf": "2026-12-08",
+ "seasonDays": 100,
+ "companiesScored": 398,
+ "seasonMedianZ": -0.85,
+ "elevated": [
+  {
+   "t": "CBRE",
+   "co": "CBRE Group",
+   "sector": "Real Estate",
+   "industry": "Real Estate Services",
+   "date": "2026-10-22",
+   "q": "Q4 '26",
+   "density": 1.2,
+   "typical": 0.92,
+   "z": 1.4,
+   "zSeason": 2.26,
+   "hist": 43,
+   "penalty": 2.48,
+   "quotes": [
+    {
+     "sp": "Emma Giamartino",
+     "text": "The volatility and the uncertainty are what's driving a pause or a hold, or even delaying deals to 2027."
+    },
+    {
+     "sp": "Robert Sulentic",
+     "text": "So it's hard to quantify, but there probably has been some pressure in leasing from that economic uncertainty."
+    }
+   ]
+  },
+  {
+   "t": "XYL",
+   "co": "Xylem Inc.",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "date": "2026-10-27",
+   "q": "Q4 '26",
+   "density": 0.89,
+   "typical": 0.78,
+   "z": 0.82,
+   "zSeason": 1.67,
+   "hist": 43,
+   "penalty": 1.58,
+   "quotes": [
+    {
+     "sp": "Matthew Pine",
+     "text": "I frame revenue into two buckets, the areas where we have strong visibility to growth, and I would say the other area is where timing is the main variable."
+    },
+    {
+     "sp": "Matthew Pine",
+     "text": "The second bucket as we think about 2027, which is where the watch item is and remains a variable, is primarily in MCS and WSS, as Andrea was talking about in Q4."
+    }
+   ]
+  },
+  {
+   "t": "SBUX",
+   "co": "Starbucks",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "date": "2026-10-29",
+   "q": "Q4 '26",
+   "density": 0.83,
+   "typical": 0.7,
+   "z": 0.82,
+   "zSeason": 1.67,
+   "hist": 45,
+   "penalty": 1.67,
+   "quotes": [
+    {
+     "sp": "Catherine Smith",
+     "text": "What started as probably just a simpler Matcha beverage\u2014we now have almost everyone putting a cold foam on it, and it is sought after more often in the afternoon."
+    },
+    {
+     "sp": "Brian Niccol",
+     "text": "The way I look at it is we're probably a year ahead of schedule relative to the guidance we gave for fiscal year '28, and we do see strength in the business that gave us the confidence to commit to 4% comps."
+    }
+   ]
+  },
+  {
+   "t": "DE",
+   "co": "Deere & Company",
+   "sector": "Industrials",
+   "industry": "Agricultural & Farm Machinery",
+   "date": "2026-11-25",
+   "q": "Q4 '26",
+   "density": 1.06,
+   "typical": 0.9,
+   "z": 0.81,
+   "zSeason": 1.66,
+   "hist": 44,
+   "penalty": 1.58,
+   "quotes": [
+    {
+     "sp": "T. Brent Norwood",
+     "text": "I'll offer just a few high-level thoughts on the contract negotiation and then maybe specifically how we might see that impact through financials in 2027."
+    },
+    {
+     "sp": "Christopher Seibert",
+     "text": "Yeah, maybe I'll start with the first part of your question, what that could look like in an upcycle."
+    }
+   ]
+  },
+  {
+   "t": "LOW",
+   "co": "Lowe's",
+   "sector": "Consumer Discretionary",
+   "industry": "Home Improvement Retail",
+   "date": "2026-11-18",
+   "q": "Q4 '26",
+   "density": 0.78,
+   "typical": 0.66,
+   "z": 0.7,
+   "zSeason": 1.55,
+   "hist": 40,
+   "penalty": 1.67,
+   "quotes": [
+    {
+     "sp": "Brandon Sink",
+     "text": "In an uncertain environment, how we fall within the range depends on macro outcomes."
+    },
+    {
+     "sp": "Brandon Sink",
+     "text": "We are seeing some modest incremental cost pressures that we hadn't previously anticipated that are also embedded within that."
+    }
+   ]
+  },
+  {
+   "t": "CEG",
+   "co": "Constellation Energy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "date": "2026-11-09",
+   "q": "Q4 '26",
+   "density": 1.13,
+   "typical": 1.01,
+   "z": 0.68,
+   "zSeason": 1.53,
+   "hist": 11,
+   "penalty": 0.18,
+   "quotes": [
+    {
+     "sp": "Joseph Dominguez",
+     "text": "And our view is, depending on how fast the data centers get built, we could have probably another six or seven years' worth of stranded capacity, or there is presently stranded capacity that could be brought to bear and allow data centers to come online."
+    },
+    {
+     "sp": "David Dardis",
+     "text": "As you said, we're expecting the compliance filings to come in from the RTOs in the next couple of weeks and then FERC action on those filings sometime in the next year, probably in the first quarter, we'd expect."
+    }
+   ]
+  },
+  {
+   "t": "KDP",
+   "co": "Keurig Dr Pepper",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "date": "2026-11-03",
+   "q": "Q4 '26",
+   "density": 0.81,
+   "typical": 0.7,
+   "z": 0.64,
+   "zSeason": 1.49,
+   "hist": 25,
+   "penalty": 1.15,
+   "quotes": [
+    {
+     "sp": "Timothy Cofer",
+     "text": "Now, while we believe these are largely temporary and cyclical dynamics, given the pricing and overall economy, we recognize they could persist for some time depending on the broader economic backdrop."
+    },
+    {
+     "sp": "Timothy Cofer",
+     "text": "As a result, you are hearing from us now that we are incorporating a more cautious category assumption into the fourth quarter."
+    }
+   ]
+  },
+  {
+   "t": "FMC",
+   "co": "FMC Corporation",
+   "sector": "Materials",
+   "industry": "Fertilizers & Agricultural Chemicals",
+   "date": "2026-10-29",
+   "q": "Q4 '26",
+   "density": 1.0,
+   "typical": 0.9,
+   "z": 0.62,
+   "zSeason": 1.48,
+   "hist": 42,
+   "penalty": -1.03,
+   "quotes": [
+    {
+     "sp": "Andrew Sandifer",
+     "text": "At this point in our budgeting process, we believe it's possible to get to free cash flow before restructuring that's breakeven."
+    },
+    {
+     "sp": "Andrew Sandifer",
+     "text": "The timing may, in fact, actually accelerate collection in places where that product may not have moved as quickly, allowing us to bring cash forward more than we might have without taking those incentives."
+    }
+   ]
+  },
+  {
+   "t": "AWK",
+   "co": "American Water Works",
+   "sector": "Utilities",
+   "industry": "Water Utilities",
+   "date": "2026-10-28",
+   "q": "Q4 '26",
+   "density": 1.09,
+   "typical": 0.94,
+   "z": 0.62,
+   "zSeason": 1.47,
+   "hist": 41,
+   "penalty": 0.18,
+   "quotes": [
+    {
+     "sp": "David Bowler",
+     "text": "It will be after we close, sometime after we close, depending on when that is in the first quarter."
+    },
+    {
+     "sp": "John Griffith",
+     "text": "I think, as we said a year ago when we signed the merger, and as we continue to believe today, we anticipate maintaining our long-term EPS growth at 7% to 9% with or without Peoples."
+    }
+   ]
+  },
+  {
+   "t": "VRSK",
+   "co": "Verisk Analytics",
+   "sector": "Industrials",
+   "industry": "Research & Consulting Services",
+   "date": "2026-11-05",
+   "q": "Q4 '26",
+   "density": 0.95,
+   "typical": 0.85,
+   "z": 0.6,
+   "zSeason": 1.45,
+   "hist": 43,
+   "penalty": 1.58,
+   "quotes": [
+    {
+     "sp": "Elizabeth Mann",
+     "text": "The transactional revenue in the third quarter at 3% was a bit stronger, perhaps, than anticipated."
+    },
+    {
+     "sp": "Elizabeth Mann",
+     "text": "It's incorporated in the guidance ranges that we've talked about, but it could be a minor factor as we go into early '27."
+    }
+   ]
+  },
+  {
+   "t": "DOW",
+   "co": "Dow Inc.",
+   "sector": "Materials",
+   "industry": "Commodity Chemicals",
+   "date": "2026-10-22",
+   "q": "Q4 '26",
+   "density": 0.81,
+   "typical": 0.72,
+   "z": 0.58,
+   "zSeason": 1.43,
+   "hist": 38,
+   "penalty": -1.03,
+   "quotes": [
+    {
+     "sp": "Karen S. Carter",
+     "text": "And, David, maybe just to add to that, you should think about it as probably 50% in Packaging and Specialty Plastics and 25% in each of the other two segments."
+    },
+    {
+     "sp": "Karen S. Carter",
+     "text": "And you are absolutely right: we have additional increases on the table, and we believe that, given the market dynamics we are currently facing, we will get those into the books."
+    }
+   ]
+  },
+  {
+   "t": "RSG",
+   "co": "Republic Services",
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "date": "2026-10-29",
+   "q": "Q4 '26",
+   "density": 0.96,
+   "typical": 0.86,
+   "z": 0.56,
+   "zSeason": 1.41,
+   "hist": 43,
+   "penalty": 1.58,
+   "quotes": [
+    {
+     "sp": "Jon Vander Ark",
+     "text": "And I think that roughly 2% is probably about where we'll end up landing next year."
+    },
+    {
+     "sp": "Jon Vander Ark",
+     "text": "We'll probably end up doing somewhere around 25 acquisitions this year, most of which will be small tuck-ins."
+    }
+   ]
+  }
+ ],
+ "calm": [
+  {
+   "t": "MCO",
+   "co": "Moody's Corporation",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "date": "2026-10-21",
+   "q": "Q4 '26",
+   "density": 0.68,
+   "typical": 1.17,
+   "z": -2.62,
+   "zSeason": -1.77,
+   "hist": 42,
+   "penalty": 1.72,
+   "quotes": []
+  },
+  {
+   "t": "TFC",
+   "co": "Truist Financial",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "date": "2026-10-16",
+   "q": "Q4 '26",
+   "density": 0.63,
+   "typical": 1.08,
+   "z": -2.57,
+   "zSeason": -1.72,
+   "hist": 42,
+   "penalty": 1.72,
+   "quotes": []
+  },
+  {
+   "t": "EW",
+   "co": "Edwards Lifesciences",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "date": "2026-11-04",
+   "q": "Q4 '26",
+   "density": 0.64,
+   "typical": 1.37,
+   "z": -2.54,
+   "zSeason": -1.69,
+   "hist": 43,
+   "penalty": -0.57,
+   "quotes": []
+  },
+  {
+   "t": "NSC",
+   "co": "Norfolk Southern Railway",
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "date": "2026-10-22",
+   "q": "Q4 '26",
+   "density": 0.56,
+   "typical": 0.86,
+   "z": -2.46,
+   "zSeason": -1.61,
+   "hist": 44,
+   "penalty": 1.58,
+   "quotes": []
+  },
+  {
+   "t": "HSIC",
+   "co": "Henry Schein",
+   "sector": "Health Care",
+   "industry": "Health Care Distributors",
+   "date": "2026-11-03",
+   "q": "Q4 '26",
+   "density": 0.63,
+   "typical": 1.13,
+   "z": -2.45,
+   "zSeason": -1.6,
+   "hist": 43,
+   "penalty": -0.57,
+   "quotes": []
+  },
+  {
+   "t": "SPG",
+   "co": "Simon Property Group",
+   "sector": "Real Estate",
+   "industry": "Retail REITs",
+   "date": "2026-11-05",
+   "q": "Q4 '26",
+   "density": 0.57,
+   "typical": 0.94,
+   "z": -2.38,
+   "zSeason": -1.53,
+   "hist": 43,
+   "penalty": 2.48,
+   "quotes": []
+  }
+ ]
+}

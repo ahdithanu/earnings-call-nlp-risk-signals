@@ -122,9 +122,10 @@ jobs:
       # Sector personas read the freshly built index (hedged-sentence topic
       # mining), so they refresh here, after it — then the pages are
       # re-exported to embed the updated payload.
-      - name: Refresh sector personas and re-export pages
+      - name: Refresh sector personas and watchlist, re-export pages
         run: |
           python -m scripts.analyze_sector_language
+          python -m scripts.build_watchlist
           python -m scripts.export_web_data
 
       - name: Publish the index to the rolling `rag-index` release
