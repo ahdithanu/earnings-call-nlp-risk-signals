@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "source": "latest available call per ticker (panel + calibrated recent layer)",
  "count": 483,
  "insights": {
@@ -2444,9 +2444,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.718,
-   "z_qa": -0.783,
-   "percentile_qa": 19.1,
-   "n_history": 47
+   "z_qa": -0.777,
+   "percentile_qa": 18.8,
+   "n_history": 48
   },
   "CAH": {
    "ticker": "CAH",
@@ -2494,7 +2494,7 @@
    "company": "Carrier Global",
    "quarter": "2026Q4",
    "headline": "Carrier Global: unusually direct this quarter",
-   "claim": "CARR's executives used hedging language at 0.73 per 100 words in the 2026Q4 Q&A, unusually low — beneath 82% of their prior calls.",
+   "claim": "CARR's executives used hedging language at 0.73 per 100 words in the 2026Q4 Q&A, unusually low — beneath 78% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “maybe”, “sudden”, “could”, “seems”, “probably”; “sudden” is not part of this company's usual hedging vocabulary.",
@@ -2520,9 +2520,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7282,
-   "z_qa": -1.188,
-   "percentile_qa": 18.2,
-   "n_history": 22
+   "z_qa": -1.107,
+   "percentile_qa": 21.7,
+   "n_history": 23
   },
   "CAT": {
    "ticker": "CAT",
@@ -2546,9 +2546,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.5553,
-   "z_qa": -1.945,
-   "percentile_qa": 2.2,
-   "n_history": 46
+   "z_qa": -1.919,
+   "percentile_qa": 2.1,
+   "n_history": 47
   },
   "CB": {
    "ticker": "CB",
@@ -2580,9 +2580,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 1.089,
-   "z_qa": -0.061,
-   "percentile_qa": 50.0,
-   "n_history": 44
+   "z_qa": -0.029,
+   "percentile_qa": 51.1,
+   "n_history": 45
   },
   "CBOE": {
    "ticker": "CBOE",
@@ -2620,9 +2620,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.9284,
-   "z_qa": -0.554,
-   "percentile_qa": 32.6,
-   "n_history": 43
+   "z_qa": -0.576,
+   "percentile_qa": 31.8,
+   "n_history": 44
   },
   "CBRE": {
    "ticker": "CBRE",
@@ -2662,9 +2662,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 1.1985,
-   "z_qa": 1.445,
-   "percentile_qa": 91.1,
-   "n_history": 45
+   "z_qa": 1.462,
+   "percentile_qa": 91.3,
+   "n_history": 46
   },
   "CCI": {
    "ticker": "CCI",
@@ -2705,8 +2705,8 @@
    "source": "alphavantage",
    "density_qa": 0.9652,
    "z_qa": -0.203,
-   "percentile_qa": 46.8,
-   "n_history": 47
+   "percentile_qa": 45.8,
+   "n_history": 48
   },
   "CCL": {
    "ticker": "CCL",
@@ -2737,9 +2737,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 1.0255,
-   "z_qa": 0.528,
-   "percentile_qa": 68.2,
-   "n_history": 44
+   "z_qa": 0.553,
+   "percentile_qa": 68.9,
+   "n_history": 45
   },
   "CDNS": {
    "ticker": "CDNS",
@@ -2771,9 +2771,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.677,
-   "z_qa": -0.58,
-   "percentile_qa": 25.5,
-   "n_history": 47
+   "z_qa": -0.593,
+   "percentile_qa": 25.0,
+   "n_history": 48
   },
   "CDW": {
    "ticker": "CDW",
@@ -2813,9 +2813,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8586,
-   "z_qa": 0.088,
-   "percentile_qa": 53.3,
-   "n_history": 45
+   "z_qa": 0.093,
+   "percentile_qa": 54.3,
+   "n_history": 46
   },
   "CE": {
    "ticker": "CE",
@@ -2847,9 +2847,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8205,
-   "z_qa": -0.414,
-   "percentile_qa": 33.3,
-   "n_history": 45
+   "z_qa": -0.393,
+   "percentile_qa": 34.8,
+   "n_history": 46
   },
   "CEG": {
    "ticker": "CEG",
@@ -2882,9 +2882,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 1.1262,
-   "z_qa": 0.765,
-   "percentile_qa": 83.3,
-   "n_history": 12
+   "z_qa": 0.78,
+   "percentile_qa": 84.6,
+   "n_history": 13
   },
   "CF": {
    "ticker": "CF",
@@ -2917,9 +2917,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7884,
-   "z_qa": -0.779,
-   "percentile_qa": 20.5,
-   "n_history": 44
+   "z_qa": -0.776,
+   "percentile_qa": 20.0,
+   "n_history": 45
   },
   "CFG": {
    "ticker": "CFG",
@@ -2951,9 +2951,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6906,
-   "z_qa": -1.317,
-   "percentile_qa": 4.4,
-   "n_history": 45
+   "z_qa": -1.323,
+   "percentile_qa": 4.3,
+   "n_history": 46
   },
   "CHD": {
    "ticker": "CHD",
@@ -2977,9 +2977,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.8106,
-   "z_qa": 0.092,
-   "percentile_qa": 57.1,
-   "n_history": 42
+   "z_qa": 0.109,
+   "percentile_qa": 58.1,
+   "n_history": 43
   },
   "CHRW": {
    "ticker": "CHRW",
@@ -3002,9 +3002,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7379,
-   "z_qa": -0.477,
-   "percentile_qa": 39.1,
-   "n_history": 46
+   "z_qa": -0.484,
+   "percentile_qa": 38.3,
+   "n_history": 47
   },
   "CHTR": {
    "ticker": "CHTR",
@@ -3035,9 +3035,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.4458,
-   "z_qa": -1.537,
-   "percentile_qa": 2.2,
-   "n_history": 46
+   "z_qa": -1.56,
+   "percentile_qa": 2.1,
+   "n_history": 47
   },
   "CI": {
    "ticker": "CI",
@@ -3077,9 +3077,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6073,
-   "z_qa": -1.533,
+   "z_qa": -1.551,
    "percentile_qa": 2.4,
-   "n_history": 41
+   "n_history": 42
   },
   "CINF": {
    "ticker": "CINF",
@@ -3111,9 +3111,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7951,
-   "z_qa": -1.643,
-   "percentile_qa": 4.4,
-   "n_history": 45
+   "z_qa": -1.631,
+   "percentile_qa": 4.3,
+   "n_history": 46
   },
   "CL": {
    "ticker": "CL",
@@ -3153,9 +3153,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6924,
-   "z_qa": -0.222,
-   "percentile_qa": 40.9,
-   "n_history": 44
+   "z_qa": -0.226,
+   "percentile_qa": 40.0,
+   "n_history": 45
   },
   "CLX": {
    "ticker": "CLX",
@@ -3247,9 +3247,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.895,
-   "z_qa": -0.239,
-   "percentile_qa": 36.4,
-   "n_history": 44
+   "z_qa": -0.257,
+   "percentile_qa": 35.6,
+   "n_history": 45
   },
   "CMG": {
    "ticker": "CMG",

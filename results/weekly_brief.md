@@ -1,6 +1,6 @@
 # Hedging watch — weekly brief
 
-_Generated 2026-12-31 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
+_Generated 2027-01-01 from each company's latest call, scored against its own history. Derived from the data, not written by hand._
 
 ## 1. Electronic Arts: executives hedging unusually hard
 
