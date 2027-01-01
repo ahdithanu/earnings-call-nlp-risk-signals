@@ -44,13 +44,13 @@ The shift comes from the CEO, not the CFO — the channel the panel links to nex
 >
 > **CFO:** “The volatility and the uncertainty are what's driving a pause or a hold, or even delaying deals to 2027.”
 
-## 5. Coterra: hedging elevated vs own history
+## 5. Salesforce: hedging elevated vs own history
 
-**CTRA · 2024Q4** — CTRA's executives used hedging language at 1.23 per 100 words in the 2024Q4 Q&A, elevated — above 88% of their prior calls; the last call this hedged was 2024Q1.
+**CRM · 2026Q4** — CRM's executives used hedging language at 0.77 per 100 words in the 2026Q4 Q&A, elevated — above 92% of their prior calls; the last call this hedged was 2024Q2.
 
-Neither the CEO nor the CFO moved meaningfully off their own norms. Uncertainty rose alongside negative tone — this reads as a bad-news call, not just careful language. Driven by “could”, “maybe”, “probably”, “may”, “might” — consistent with this company's usual hedging vocabulary.
+Neither the CEO nor the CFO moved meaningfully off their own norms. Directional-tone context is not available for this call's source; only the hedging level is benchmarked. Driven by “volatility”, “nearly”, “predict”, “could”, “fluctuation”; “volatility”, “nearly”, “predict” are not part of this company's usual hedging vocabulary.
 
-> **CFO:** “But I think there is a feeling that there's probably in the 30% to 40% -- maybe a little greater than 40% of that incremental power demand could ultimately come natural gas-fired power.”
+> **CEO:** “I could tell you the same thing about Service Cloud, especially with what you can do with Fin and Cresta, as well as the core ITSM capability, the field service capability, and so many other new functionalities made possible by not just Headless—sales Headless and service Headless—but these next-generation services on top of it.”
 
 ---
 
