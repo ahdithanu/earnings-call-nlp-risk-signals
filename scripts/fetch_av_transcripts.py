@@ -22,11 +22,12 @@ Built around Alpha Vantage's rate limits (free tier ~25 requests/day):
 The workflow seeds the cache from the rolling `rag-index` release and
 re-uploads it after the run, so state survives between ephemeral runners.
 
-Quarter semantics caveat: the API's ``quarter`` parameter is the FISCAL
-quarter. For most of the S&P 500 fiscal == calendar, but offset-fiscal-year
-companies (AAPL, MSFT, ...) will have their call labeled by fiscal quarter
-here. The index build therefore uses these transcripts only to fill pairs
-the calendar-labeled dataset sources lack.
+Quarter semantics: the API's ``quarter`` parameter is the FISCAL quarter,
+so the fetcher shifts each ticker's request window by its fiscal-calendar
+offset (av_signals.fiscal_offsets, learned from the panel). Without the
+shift, companies whose fiscal year runs ahead of the calendar never get
+their newest calls requested — NVDA's fiscal 2027Q1-Q3 calls all happened
+in calendar 2026, labels a calendar window would not generate until 2027.
 
 Usage:  ALPHAVANTAGE_API_KEY=... python -m scripts.fetch_av_transcripts
         [--budget N] [--cache data/av_transcripts/av_transcripts.jsonl.gz]
@@ -38,12 +39,14 @@ import json
 import os
 import sys
 import time
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
 import requests
 
+from earnings_signals.av_signals import fiscal_offsets, qidx, qlabel
 from earnings_signals.price_providers import ALPHAVANTAGE_URL
 from earnings_signals.rag.av import parse_av_response
 
@@ -101,10 +104,19 @@ def select_targets(
     cache: dict[tuple[str, str], dict],
     now: datetime,
     calibration: list[tuple[str, str]] | None = None,
+    offsets: dict[str, int] | None = None,
 ) -> list[tuple[str, str]]:
     """Pairs worth requesting: unfetched calibration pairs first (they gate
     the watchlist layer), then never-attempted fresh pairs, then stale
-    retries."""
+    retries.
+
+    ``labels`` are CALENDAR quarters (when the calls happened); the API
+    wants FISCAL labels, so with ``offsets`` (av_signals.fiscal_offsets:
+    qidx(datacqtr) - qidx(datafqtr) per ticker) each ticker's requested
+    label is shifted to the fiscal quarter its call in that calendar
+    quarter reports. A ticker the panel can't place uses the offsets'
+    modal value (+1: calendar-aligned, reporting the quarter just ended).
+    """
     retry_before = (now - timedelta(days=RETRY_DAYS)).strftime("%Y-%m-%d")
 
     def wanted(t: str, label: str, retry_ok: bool) -> bool:
@@ -113,18 +125,26 @@ def select_targets(
             return True
         return retry_ok and rec["status"] != "ok" and rec["fetched"] < retry_before
 
+    default_offset = 1
+    if offsets:
+        default_offset = Counter(offsets.values()).most_common(1)[0][0]
+
     cal = [(t, lb) for t, lb in (calibration or []) if wanted(t, lb, retry_ok=True)]
     fresh: list[tuple[str, str]] = []
     stale: list[tuple[str, str]] = []
     for label in labels:  # newest quarter first — freshness is the point
         for t in tickers:
-            rec = cache.get((t, label))
+            fiscal = label
+            if offsets is not None:
+                fiscal = qlabel(qidx(label) - offsets.get(t, default_offset))
+            rec = cache.get((t, fiscal))
             if rec is None:
-                fresh.append((t, label))
+                fresh.append((t, fiscal))
             elif rec["status"] != "ok" and rec["fetched"] < retry_before:
-                stale.append((t, label))
+                stale.append((t, fiscal))
     seen = set(cal)
-    return cal + [p for p in fresh + stale if p not in seen]
+    out = cal + [p for p in fresh + stale if p not in seen and not seen.add(p)]
+    return out
 
 
 def main() -> int:
@@ -144,12 +164,19 @@ def main() -> int:
         return 0
 
     tickers = sorted(pd.read_parquet(PANEL, columns=["ticker"])["ticker"].unique())
-    panel = pd.read_parquet(PANEL, columns=["ticker", "year", "quarter", "qa_isolated", "datafqtr"])
+    panel = pd.read_parquet(
+        PANEL, columns=["ticker", "year", "quarter", "qa_isolated", "datacqtr", "datafqtr"]
+    )
     now = datetime.now(UTC)
     cache_path = Path(args.cache)
     cache = load_cache(cache_path)
     targets = select_targets(
-        list(tickers), quarter_labels(now), cache, now, calibration=calibration_pairs(panel)
+        list(tickers),
+        quarter_labels(now),
+        cache,
+        now,
+        calibration=calibration_pairs(panel),
+        offsets=fiscal_offsets(panel),
     )
     print(f"cache: {len(cache)} records; eligible targets: {len(targets)}; budget: {args.budget}")
 

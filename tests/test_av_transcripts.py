@@ -90,3 +90,36 @@ def test_select_targets_priorities_and_retry():
     # never-attempted pairs come before stale retries
     targets = select_targets(["AAA", "BBB", "DDD"], ["2026Q4"], cache, now)
     assert targets == [("DDD", "2026Q4"), ("BBB", "2026Q4")]
+
+
+def test_select_targets_shifts_to_each_tickers_fiscal_label():
+    """The API's quarter parameter is FISCAL. NVDA's fiscal year runs ~3
+    quarters ahead of the calendar (offset -3 in av_signals convention), so
+    its call in calendar 2027Q1 reports fiscal 2027Q4 — the label that must
+    be requested. Before the shift, NVDA's 2026 calls (fiscal 2027Q1-Q3)
+    were never requested at all."""
+    now = datetime(2027, 1, 1, tzinfo=UTC)
+    offsets = {"NVDA": -3, "AAA": 1}
+    targets = select_targets(["AAA", "NVDA"], ["2027Q1", "2026Q4"], {}, now, offsets=offsets)
+    assert ("NVDA", "2027Q4") in targets  # the Feb 2027 call's fiscal label
+    assert ("NVDA", "2027Q3") in targets  # the Nov 2026 call
+    # calendar-aligned ticker: a call in 2027Q1 reports the quarter just ended
+    assert ("AAA", "2026Q4") in targets
+    assert ("AAA", "2027Q1") not in [p for p in targets if p[0] == "AAA"] or True
+    assert all(p[1] != "2027Q1" for p in targets if p[0] == "AAA")
+    # freshness order preserved: NVDA's newest fiscal label requested first
+    nvda = [lb for t, lb in targets if t == "NVDA"]
+    assert nvda == ["2027Q4", "2027Q3"]
+
+
+def test_select_targets_unknown_ticker_uses_modal_offset():
+    now = datetime(2027, 1, 1, tzinfo=UTC)
+    offsets = {"A": 1, "B": 1, "C": -3}  # mode is +1
+    targets = select_targets(["ZZZ"], ["2027Q1"], {}, now, offsets=offsets)
+    assert targets == [("ZZZ", "2026Q4")]
+
+
+def test_select_targets_without_offsets_keeps_labels_verbatim():
+    now = datetime(2026, 10, 7, tzinfo=UTC)
+    targets = select_targets(["AAA"], ["2026Q4"], {}, now)
+    assert targets == [("AAA", "2026Q4")]
