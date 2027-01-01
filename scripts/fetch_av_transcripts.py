@@ -59,11 +59,24 @@ RETRY_DAYS = 7
 # the window backfills history without starving fresh quarters.
 N_QUARTER_LABELS = 6
 N_CALIBRATION = 40  # panel-era calls fetched once to calibrate density scale
+# Earnings season opens ~2 weeks into a quarter (the big banks mid-January).
+# Before that, every request for the current quarter's calls is a guaranteed
+# empty — on 2027-01-01 a whole day's free-tier budget (25) went to empties
+# while available calls from the previous quarter waited behind them.
+MIN_DAYS_INTO_QUARTER = 14
 
 
 def quarter_labels(today: datetime, n: int = N_QUARTER_LABELS) -> list[str]:
-    """The n most recent calendar-quarter labels, newest first."""
+    """The n most recent calendar-quarter labels whose calls can exist,
+    newest first. The current quarter joins only once it is
+    MIN_DAYS_INTO_QUARTER old; before that no company has reported in it,
+    so requesting it just burns the daily budget on empties."""
     year, q = today.year, (today.month - 1) // 3 + 1
+    quarter_start = datetime(year, (q - 1) * 3 + 1, 1, tzinfo=today.tzinfo)
+    if (today - quarter_start).days < MIN_DAYS_INTO_QUARTER:
+        q -= 1
+        if q == 0:
+            year, q = year - 1, 4
     out = []
     for _ in range(n):
         out.append(f"{year}Q{q}")
