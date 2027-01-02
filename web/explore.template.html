@@ -49,7 +49,7 @@
   header .back { font-size: 13px; color: var(--blue); text-decoration: none; }
   header .back:hover { text-decoration: underline; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 28px 0; }
-  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
   .tile .lbl { font-size: 12.5px; color: var(--ink-2); }
   .tile .val { font-size: 26px; font-weight: 600; margin-top: 2px; }
   .tile .note { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
@@ -79,17 +79,24 @@
   .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
   .ghostbtn { border: 1px solid var(--border); background: none; color: var(--ink-2); font: 12.5px system-ui, sans-serif; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
   .ghostbtn:hover { color: var(--ink); }
+  .ghostbtn.sm { padding: 3px 10px; font-size: 12px; border-radius: 999px; }
   .statrow { display: flex; flex-wrap: wrap; gap: 12px; margin: 2px 0 16px; }
-  .ministat { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; color: var(--ink-2); }
+  .ministat { font-size: 13px; color: var(--ink-2); padding: 2px 0; }
+  .ministat + .ministat { border-left: 1px solid var(--border); padding-left: 14px; }
   .ministat b { color: var(--ink); font-size: 15px; }
   .wlrow { padding: 11px 0; border-top: 1px solid var(--border); }
   .wlrow:first-child { border-top: none; }
-  .wlhead { display: flex; gap: 10px 14px; align-items: baseline; flex-wrap: wrap; }
+  .wlhead { display: flex; gap: 10px 14px; align-items: baseline; }
+  .wlleft { flex: 1 1 auto; min-width: 0; display: flex; gap: 10px 14px; align-items: baseline; flex-wrap: wrap; }
   .wlrank { color: var(--ink-2); font-size: 13px; min-width: 18px; }
   .wlco { font-weight: 600; background: none; border: none; color: var(--ink); cursor: pointer; font-size: 15px; padding: 0; font-family: inherit; }
   .wlco:hover { text-decoration: underline; }
   .wlmeta { color: var(--ink-2); font-size: 13px; }
-  .wlbadge { margin-left: auto; display: flex; gap: 8px; align-items: baseline; white-space: nowrap; }
+  .wlbadge { margin-left: auto; flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .wlhead { flex-wrap: wrap; }
+    .wlbadge { margin-left: 32px; flex-direction: row; align-items: baseline; gap: 8px; }
+  }
   .wlz { font-weight: 600; font-size: 14px; color: var(--red); }
   .wlz.calmz { color: var(--blue); }
   .tooltip {
@@ -527,12 +534,15 @@ const DATA = __EMBEDDED_DATA__;
       dens.className = "wlmeta";
       dens.textContent = `density ${r.density.toFixed(2)} vs ${r.typical.toFixed(2)} typical`;
       badge.append(z, dens);
-      head.append(rank, co, meta, badge);
+      const left = document.createElement("span");
+      left.className = "wlleft";
+      left.append(rank, co, meta);
+      head.append(left, badge);
       row.appendChild(head);
       if ((r.quotes || []).length) {
         const btn = document.createElement("button");
-        btn.className = "ghostbtn";
-        btn.style.marginTop = "8px";
+        btn.className = "ghostbtn sm";
+        btn.style.marginTop = "6px";
         btn.setAttribute("aria-expanded", "false");
         btn.textContent = "What they said";
         const qhost = document.createElement("div");
