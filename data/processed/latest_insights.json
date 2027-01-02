@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "source": "latest available call per ticker (panel + calibrated recent layer)",
  "count": 483,
  "insights": {
@@ -422,9 +422,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.6563,
-   "z_qa": -0.674,
-   "percentile_qa": 31.4,
-   "n_history": 51
+   "z_qa": -0.677,
+   "percentile_qa": 30.8,
+   "n_history": 52
   },
   "AEE": {
    "ticker": "AEE",
@@ -1821,9 +1821,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.5126,
-   "z_qa": -1.786,
+   "z_qa": -1.792,
    "percentile_qa": 2.0,
-   "n_history": 49
+   "n_history": 50
   },
   "BDX": {
    "ticker": "BDX",
@@ -3249,9 +3249,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7508,
-   "z_qa": -0.818,
-   "percentile_qa": 23.9,
-   "n_history": 46
+   "z_qa": -0.816,
+   "percentile_qa": 23.4,
+   "n_history": 47
   },
   "CMI": {
    "ticker": "CMI",
@@ -3317,9 +3317,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.5924,
-   "z_qa": -1.664,
-   "percentile_qa": 2.2,
-   "n_history": 46
+   "z_qa": -1.662,
+   "percentile_qa": 2.1,
+   "n_history": 47
   },
   "CNC": {
    "ticker": "CNC",
@@ -3358,16 +3358,16 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7108,
-   "z_qa": -1.412,
-   "percentile_qa": 6.4,
-   "n_history": 47
+   "z_qa": -1.38,
+   "percentile_qa": 6.2,
+   "n_history": 48
   },
   "CNP": {
    "ticker": "CNP",
    "company": "CenterPoint Energy",
    "quarter": "2026Q4",
    "headline": "CenterPoint Energy: unusually direct this quarter",
-   "claim": "CNP's executives used hedging language at 0.78 per 100 words in the 2026Q4 Q&A, unusually low — beneath 91% of their prior calls.",
+   "claim": "CNP's executives used hedging language at 0.78 per 100 words in the 2026Q4 Q&A, unusually low — beneath 89% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
    "terms": "Driven by “could”, “maybe”, “may”, “nearly”, “possible”; “nearly”, “possible” are not part of this company's usual hedging vocabulary.",
@@ -3383,9 +3383,9 @@
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
    "density_qa": 0.7782,
-   "z_qa": -1.179,
-   "percentile_qa": 8.9,
-   "n_history": 45
+   "z_qa": -1.143,
+   "percentile_qa": 10.9,
+   "n_history": 46
   },
   "COF": {
    "ticker": "COF",
@@ -6576,37 +6576,28 @@
   "GEN": {
    "ticker": "GEN",
    "company": "Gen Digital",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Gen Digital: hedging in normal range",
-   "claim": "GEN's executives used hedging language at 0.86 per 100 words in the 2026Q2 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "claim": "GEN's executives used hedging language at 0.88 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "The shift comes from the CEO, not the CFO — the channel the panel links to next-quarter outcomes.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “approximately”, “believe”, “probably” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “maybe”, “risk”, “believe”, “sometimes”; “risk”, “sometimes” are not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "And we monitor unexpected deviations, anomalies, et cetera.",
+     "speaker_role": "ceo",
+     "text": "It could lead to a joint venture or it could lead to an acquisition sometimes.",
      "matched_terms": [
-      "unexpected",
-      "deviations",
-      "anomalies"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "So probably that we'll continue on that very good guidance and maybe next year, deliver another double-digit growth rate.",
-     "matched_terms": [
-      "probably",
-      "maybe"
+      "could",
+      "sometimes"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.8594,
-   "z_qa": 0.714,
-   "percentile_qa": 75.0,
-   "n_history": 44
+   "source": "alphavantage",
+   "density_qa": 0.8834,
+   "z_qa": 0.828,
+   "percentile_qa": 75.6,
+   "n_history": 45
   },
   "GEV": {
    "ticker": "GEV",
@@ -6686,36 +6677,28 @@
   "GIS": {
    "ticker": "GIS",
    "company": "General Mills",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "General Mills: hedging in normal range",
-   "claim": "GIS's executives used hedging language at 0.76 per 100 words in the 2026Q2 Q&A, in their normal range.",
+   "claim": "GIS's executives used hedging language at 0.76 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “roughly”, “seems”, “maybe”, “could”, “assume” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “maybe”, “believe”, “may”, “perhaps” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "Maybe I could move to the cost savings: the $3 billion planned over the next four years.",
+     "speaker_role": "ceo",
+     "text": "If you think about a world where right now in pet we have almost 50% of our sales online, and we believe human food will be at 30%, we just have to be thinking about our total investment and serving the consumer more holistically.",
      "matched_terms": [
-      "maybe",
-      "could"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "I won't predict dollar share across all our categories, but we said in our prepared remarks we expect our categories to track roughly in line with fiscal 2026.",
-     "matched_terms": [
-      "predict",
-      "roughly"
+      "almost",
+      "believe"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7614,
-   "z_qa": -0.043,
-   "percentile_qa": 51.1,
-   "n_history": 47
+   "density_qa": 0.7617,
+   "z_qa": -0.041,
+   "percentile_qa": 52.1,
+   "n_history": 48
   },
   "GL": {
    "ticker": "GL",
@@ -7951,44 +7934,36 @@
   "INTU": {
    "ticker": "INTU",
    "company": "Intuit",
-   "quarter": "2026Q3",
+   "quarter": "2026Q4",
    "headline": "Intuit: hedging in normal range",
-   "claim": "INTU's executives used hedging language at 0.61 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "claim": "INTU's executives used hedging language at 0.65 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “might”, “perhaps”, “nearly”; “perhaps”, “nearly” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “believe”, “anticipated”, “may”; “anticipated” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "So could you just comment on what you are seeing as the drivers of that slowdown and what might have changed?",
+     "speaker_role": "ceo",
+     "text": "Maybe if I could, I'll start with your question around the consumer strategy, and particularly tax, and I'll turn it over to Sandeep on your question around guidance.",
      "matched_terms": [
-      "could",
-      "might"
+      "maybe",
+      "could"
      ]
     },
     {
-     "speaker_role": "exec",
-     "text": "How much of that really seeing the pressure versus you could see some sort of pressure from AI or something unforeseen challenges you might see?",
+     "speaker_role": "ceo",
+     "text": "When we think about Credit Karma, this is something, by the way, we've been working on with Credit Karma for quite some time, just the impact was faster than we anticipated compared to what we saw in Credit Karma, and that is Credit Karma typically had very little of the traffic dependent on SEO.",
      "matched_terms": [
-      "could",
-      "might"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "But I was just kind of wondering if you could walk us through that just to make sure we have a sense of why sort of changing the strategy at the low end doesn't also bleed up to maybe having changed the strategy in the high end as we look out a couple of years.",
-     "matched_terms": [
-      "could",
-      "maybe"
+      "anticipated",
+      "dependent"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.6069,
-   "z_qa": -0.672,
-   "percentile_qa": 28.6,
-   "n_history": 49
+   "density_qa": 0.654,
+   "z_qa": -0.38,
+   "percentile_qa": 42.0,
+   "n_history": 50
   },
   "INVH": {
    "ticker": "INVH",
@@ -8384,35 +8359,43 @@
   "JBL": {
    "ticker": "JBL",
    "company": "Jabil",
-   "quarter": "2026Q3",
-   "headline": "Jabil: hedging in normal range",
-   "claim": "JBL's executives used hedging language at 0.78 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "quarter": "2026Q4",
+   "headline": "Jabil: unusually direct this quarter",
+   "claim": "JBL's executives used hedging language at 0.62 per 100 words in the 2026Q4 Q&A, unusually low — beneath 94% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “might”, “could”, “probably”, “suggest” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “risk”, “might”, “may” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "exec",
-     "text": "I was wondering if you could focus on what could be an emerging market for you in terms of physical AI.",
+     "text": "But in terms of individual awards, how much do you look into cash flow or permitting or things that could impact the likelihood of that coming online?",
      "matched_terms": [
-      "could"
+      "could",
+      "likelihood"
      ]
     },
     {
      "speaker_role": "exec",
-     "text": "And then maybe I just wanted to double-click on the networking and communications growth expectations of 15% for fiscal '27, below the other Intelligent Infrastructure end markets, and just trying to understand the variance relative to the other markets and maybe broader commentary from OEMs in the space that anecdotally are highlighting very strong demand entering at least calendar 2027.",
+     "text": "And maybe beyond that, are there specific capabilities that you're looking at from an M&A perspective that maybe don't impact CapEx, but you can use some of that cash?",
      "matched_terms": [
-      "maybe",
-      "variance"
+      "maybe"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "Mike, I'm hoping you could maybe walk us from the prior AI dollar guidance to the new guidance, just in terms of a revenue bridge at a high level, and maybe add any additional color on the subcomponents of Intelligent Infrastructure that are driving that as well.",
+     "matched_terms": [
+      "could",
+      "maybe"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7793,
-   "z_qa": -0.815,
-   "percentile_qa": 25.0,
-   "n_history": 48
+   "density_qa": 0.6229,
+   "z_qa": -1.503,
+   "percentile_qa": 6.1,
+   "n_history": 49
   },
   "JCI": {
    "ticker": "JCI",
@@ -8458,36 +8441,44 @@
   "JKHY": {
    "ticker": "JKHY",
    "company": "Jack Henry & Associates",
-   "quarter": "2026Q3",
-   "headline": "Jack Henry & Associates: hedging in normal range",
-   "claim": "JKHY's executives used hedging language at 0.94 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "quarter": "2026Q4",
+   "headline": "Jack Henry & Associates: unusually direct this quarter",
+   "claim": "JKHY's executives used hedging language at 0.66 per 100 words in the 2026Q4 Q&A, unusually low — beneath 91% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “may”, “depending”, “seems”; “depending” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “may”, “probably”, “roughly” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "ceo",
-     "text": "One provider's situation could open up additional credit union opportunities depending on how things evolve.",
+     "text": "There might be, based on some of their larger institutions, maybe they're still that type of model.",
      "matched_terms": [
-      "could",
-      "depending"
+      "might",
+      "maybe"
      ]
     },
     {
-     "speaker_role": "ceo",
-     "text": "To address an anticipated question, we're expecting to do as well or better this year, somewhere in the 58 to 65 range for core wins.",
+     "speaker_role": "cfo",
+     "text": "Greg, if I could add on, as it relates to renewals, the changes that we've implemented now almost two years ago, we continue to see the benefits from them.",
      "matched_terms": [
-      "anticipated",
-      "somewhere"
+      "could",
+      "almost"
+     ]
+    },
+    {
+     "speaker_role": "cfo",
+     "text": "Greg, if I may, I just want to stress—and Darrin, you didn't state this, but there was, I think, some confusion in the marketplace during the height of the SaaS-apocalypse kind of world.",
+     "matched_terms": [
+      "may",
+      "confusion"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.9353,
-   "z_qa": 0.267,
-   "percentile_qa": 63.0,
-   "n_history": 46
+   "density_qa": 0.6601,
+   "z_qa": -1.183,
+   "percentile_qa": 8.5,
+   "n_history": 47
   },
   "JNJ": {
    "ticker": "JNJ",
@@ -8888,24 +8879,16 @@
   "KLAC": {
    "ticker": "KLAC",
    "company": "KLA Corporation",
-   "quarter": "2026Q3",
-   "headline": "KLA Corporation: hedging in normal range",
-   "claim": "KLAC's executives used hedging language at 0.81 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "quarter": "2026Q4",
+   "headline": "KLA Corporation: unusually direct this quarter",
+   "claim": "KLAC's executives used hedging language at 0.68 per 100 words in the 2026Q4 Q&A, unusually low — beneath 89% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “somewhere”, “assumptions”, “maybe”, “probably”; “assumptions” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “assumptions”, “somewhere”, “vary”; “assumptions”, “vary” are not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "No, Stacy, maybe I was a little unclear.",
-     "matched_terms": [
-      "maybe",
-      "unclear"
-     ]
-    },
-    {
      "speaker_role": "cfo",
-     "text": "I'd say you're probably somewhere closer to 65-ish percent, call it low to mid-60s as I look at 2026.",
+     "text": "So we are probably operating somewhere, I would say, in the low 20s percentile in 2027.",
      "matched_terms": [
       "probably",
       "somewhere"
@@ -8913,18 +8896,19 @@
     },
     {
      "speaker_role": "cfo",
-     "text": "Part of the first half of the year was constrained by build capacity; if we could have built more we could ship more.",
+     "text": "As I said, actually, I think I have been saying this since May: I thought that China as a percent of the total would be in the high 20s percentile, so we will call it somewhere between 27% to 29%.",
      "matched_terms": [
-      "could"
+      "may",
+      "somewhere"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.8092,
-   "z_qa": -0.712,
-   "percentile_qa": 18.2,
-   "n_history": 44
+   "density_qa": 0.6799,
+   "z_qa": -1.353,
+   "percentile_qa": 11.1,
+   "n_history": 45
   },
   "KMB": {
    "ticker": "KMB",
@@ -8997,43 +8981,27 @@
   "KMX": {
    "ticker": "KMX",
    "company": "CarMax",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "CarMax: hedging in normal range",
-   "claim": "KMX's executives used hedging language at 0.90 per 100 words in the 2026Q2 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "claim": "KMX's executives used hedging language at 0.72 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “believe”, “may”, “probably” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “maybe”, “risk”, “probably”, “might”; “risk” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "I think in June, you'll probably start to see some headlines maybe.",
+     "speaker_role": "cfo",
+     "text": "But we're then balancing that on the risk side by doing a whole loan sale, getting a gain upfront, and not carrying that loss provision risk moving forward.",
      "matched_terms": [
-      "probably",
-      "maybe"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "It may mean reducing certain resources and in certain areas, perhaps increasing resources, right?",
-     "matched_terms": [
-      "may",
-      "perhaps"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "With regard to roll rates and delinquencies, I think across the kind of the auto lending industry, lenders would say customers maybe absent exception of maybe the highest credit quality, the 800-plus FICO, they certainly are feeling the stress of affordability, inflation, et cetera.",
-     "matched_terms": [
-      "maybe"
+      "risk"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.8995,
-   "z_qa": 0.668,
-   "percentile_qa": 79.5,
-   "n_history": 39
+   "source": "alphavantage",
+   "density_qa": 0.7151,
+   "z_qa": -0.558,
+   "percentile_qa": 40.0,
+   "n_history": 40
   },
   "KO": {
    "ticker": "KO",
@@ -9527,28 +9495,36 @@
   "LRCX": {
    "ticker": "LRCX",
    "company": "Lam Research",
-   "quarter": "2026Q3",
+   "quarter": "2026Q4",
    "headline": "Lam Research: unusually direct this quarter",
-   "claim": "LRCX's executives used hedging language at 0.77 per 100 words in the 2026Q3 Q&A, unusually low — beneath 90% of their prior calls.",
+   "claim": "LRCX's executives used hedging language at 0.70 per 100 words in the 2026Q4 Q&A, unusually low — beneath 92% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “probably”, “maybe”, “believe”, “roughly”; “roughly” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “probably”, “assume”, “might” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "cfo",
-     "text": "I'm not exactly sure the math that you were doing, it might be confusing a little bit of the CSBG business in there as well, which isn't purely WFE.",
+     "speaker_role": "ceo",
+     "text": "If there were a few things I would point out, just as maybe obvious trends in the market, Lam's exposure in the advanced packaging space is extremely high, and I think advanced packaging continues to play an even more vital role in just about every device that is feeding into AI today.",
      "matched_terms": [
-      "might",
-      "confusing"
+      "maybe",
+      "exposure"
+     ]
+    },
+    {
+     "speaker_role": "cfo",
+     "text": "Yeah, Vivek, the way these accelerated share repurchase structures work is you enter into them, you get some shares up front, and then they execute over time, depending on where the share price is and volatility and things like that.",
+     "matched_terms": [
+      "depending",
+      "volatility"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7715,
-   "z_qa": -1.256,
-   "percentile_qa": 10.4,
-   "n_history": 48
+   "density_qa": 0.7021,
+   "z_qa": -1.577,
+   "percentile_qa": 8.2,
+   "n_history": 49
   },
   "LULU": {
    "ticker": "LULU",
@@ -9654,28 +9630,36 @@
   "LW": {
    "ticker": "LW",
    "company": "Lamb Weston",
-   "quarter": "2026Q3",
-   "headline": "Lamb Weston: unusually direct this quarter",
-   "claim": "LW's executives used hedging language at 0.77 per 100 words in the 2026Q3 Q&A, unusually low — beneath 87% of their prior calls.",
+   "quarter": "2026Q4",
+   "headline": "Lamb Weston: hedging in normal range",
+   "claim": "LW's executives used hedging language at 0.96 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "The shift comes from the CFO; CEO language stayed in its normal range. Panel evidence ties outcomes to CEO hedging, so this reads as a weaker signal.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “suggest”, “probably”, “possible”, “believe”; “suggest”, “possible” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “believe”, “may”, “perhaps” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "cfo",
-     "text": "Maybe on the upside for North America, if there is continued or unexpected inflation—say in edible oils, corrugated, polybags, or freight—we will have to work with customers to price that through.",
+     "text": "Maybe just to add, as you think about the balance of the year, we've had some notable new customer wins almost a year ago, and so the lap of those will slow.",
      "matched_terms": [
       "maybe",
-      "unexpected"
+      "almost"
+     ]
+    },
+    {
+     "speaker_role": "cfo",
+     "text": "And maybe just to add, in our remarks, we talked about Europe demand, and perhaps to tie it back to the last question, in a number of the countries, QSR traffic was down 1%.",
+     "matched_terms": [
+      "maybe",
+      "perhaps"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7717,
-   "z_qa": -1.044,
-   "percentile_qa": 12.9,
-   "n_history": 31
+   "density_qa": 0.9557,
+   "z_qa": -0.195,
+   "percentile_qa": 43.8,
+   "n_history": 32
   },
   "LYB": {
    "ticker": "LYB",
@@ -9889,61 +9873,77 @@
   "MCHP": {
    "ticker": "MCHP",
    "company": "Microchip Technology",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Microchip Technology: hedging in normal range",
-   "claim": "MCHP's executives used hedging language at 0.73 per 100 words in the 2026Q2 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "claim": "MCHP's executives used hedging language at 0.89 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “may”, “maybe”, “probably”, “somewhat”; “somewhat” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “maybe”, “probably”, “seems”, “almost” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "You may not get it today, but you may get it three weeks from now.",
+     "speaker_role": "ceo",
+     "text": "Sometimes we cannot keep the tool fully busy because we could not fully utilize the tool, so therefore we keep it outside.",
      "matched_terms": [
-      "may"
+      "sometimes",
+      "could"
      ]
     },
     {
-     "speaker_role": "exec",
-     "text": "It is a complicated breakout and we are somewhat concerned about confusing you and not really helping the cause.",
+     "speaker_role": "ceo",
+     "text": "By the start of 2028, you can expect almost all 24 designs to be in production, and we are winning essentially a design a week, almost.",
      "matched_terms": [
-      "somewhat",
-      "confusing"
+      "almost"
+     ]
+    },
+    {
+     "speaker_role": "cfo",
+     "text": "I think we're going to take a cautious approach, keep the dividend where it's at for now, and probably evaluate this as we move into next fiscal year, have a good discussion with the board, and keep investors abreast of our thoughts.",
+     "matched_terms": [
+      "cautious",
+      "probably"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.7263,
-   "z_qa": -0.805,
-   "percentile_qa": 24.4,
-   "n_history": 45
+   "source": "alphavantage",
+   "density_qa": 0.8904,
+   "z_qa": 0.061,
+   "percentile_qa": 50.0,
+   "n_history": 46
   },
   "MCK": {
    "ticker": "MCK",
    "company": "McKesson Corporation",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "McKesson Corporation: unusually direct this quarter",
-   "claim": "MCK's executives used hedging language at 0.70 per 100 words in the 2026Q2 Q&A, unusually low — beneath 98% of their prior calls.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "claim": "MCK's executives used hedging language at 0.70 per 100 words in the 2026Q4 Q&A, unusually low — beneath 98% of their prior calls.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “may”, “believe”, “roughly”; “roughly” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “anticipate”, “maybe”, “roughly”, “could”, “may”; “anticipate”, “roughly” are not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "exec",
-     "text": "It could be the timing of product launches or products that we may support under those 3PL programs.",
+     "text": "Any changes that you are anticipating that could impact either side of your business?",
      "matched_terms": [
-      "could",
-      "may"
+      "anticipating",
+      "could"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "I know we had an election that happened yesterday and perhaps some things are off the table, but how could that potentially impact the amount of volume that you see there?",
+     "matched_terms": [
+      "perhaps",
+      "could"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.7025,
-   "z_qa": -1.44,
-   "percentile_qa": 2.1,
-   "n_history": 48
+   "source": "alphavantage",
+   "density_qa": 0.6993,
+   "z_qa": -1.411,
+   "percentile_qa": 2.0,
+   "n_history": 49
   },
   "MCO": {
    "ticker": "MCO",
@@ -10015,28 +10015,28 @@
   "MDT": {
    "ticker": "MDT",
    "company": "Medtronic",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Medtronic: unusually direct this quarter",
-   "claim": "MDT's executives used hedging language at 0.63 per 100 words in the 2026Q2 Q&A, unusually low — beneath 88% of their prior calls.",
+   "claim": "MDT's executives used hedging language at 0.58 per 100 words in the 2026Q4 Q&A, unusually low — beneath 94% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “assuming”, “believe”, “could”, “maybe”, “assumptions”; “assuming”, “assumptions” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “roughly”, “risk”, “almost”; “roughly”, “almost” are not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "We did experience a slowdown in growth tied, we believe, to the low-risk data; it's more of a U.",
+     "speaker_role": "exec",
+     "text": "Perhaps you could give us the historical for third, fourth and full year?",
      "matched_terms": [
-      "believe",
-      "risk"
+      "perhaps",
+      "could"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.6286,
-   "z_qa": -1.093,
-   "percentile_qa": 12.2,
-   "n_history": 49
+   "density_qa": 0.5756,
+   "z_qa": -1.362,
+   "percentile_qa": 6.0,
+   "n_history": 50
   },
   "MET": {
    "ticker": "MET",
@@ -10692,44 +10692,34 @@
   "MSFT": {
    "ticker": "MSFT",
    "company": "Microsoft",
-   "quarter": "2026Q3",
+   "quarter": "2026Q4",
    "headline": "Microsoft: hedging in normal range",
-   "claim": "MSFT's executives used hedging language at 0.56 per 100 words in the 2026Q3 Q&A, in their normal range.",
-   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
+   "claim": "MSFT's executives used hedging language at 0.77 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "The shift comes from the CEO, not the CFO — the channel the panel links to next-quarter outcomes.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “might”, “exposure”, “depend”; “exposure”, “depend” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “may”, “could”, “possible”, “probably”; “possible” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "Maybe I could ask this in two parts.",
+     "speaker_role": "ceo",
+     "text": "Maybe I'll start, and maybe you can add to it.",
      "matched_terms": [
-      "maybe",
-      "could"
+      "maybe"
      ]
     },
     {
-     "speaker_role": "exec",
-     "text": "Satya, maybe I'll start away from the numbers and ask if you could spend a minute and elaborate on your opening comments about model choice and the protection of corporate IP.",
+     "speaker_role": "ceo",
+     "text": "' I may start at the frontier, I may go to an open-weight model, I may go to an MAI model.",
      "matched_terms": [
-      "maybe",
-      "could"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "First, how material do you think traction could be for open and custom models over the next year or two, knowing that many enterprises might be initially reticent to use open models?",
-     "matched_terms": [
-      "could",
-      "might"
+      "may"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.5592,
-   "z_qa": -0.768,
-   "percentile_qa": 18.0,
-   "n_history": 50
+   "density_qa": 0.769,
+   "z_qa": 0.611,
+   "percentile_qa": 76.5,
+   "n_history": 51
   },
   "MSI": {
    "ticker": "MSI",
@@ -10869,43 +10859,19 @@
   "MU": {
    "ticker": "MU",
    "company": "Micron Technology",
-   "quarter": "2026Q3",
-   "headline": "Micron Technology: hedging in normal range",
-   "claim": "MU's executives used hedging language at 0.76 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "quarter": "2026Q4",
+   "headline": "Micron Technology: unusually direct this quarter",
+   "claim": "MU's executives used hedging language at 0.42 per 100 words in the 2026Q4 Q&A, unusually low — beneath 96% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “probably”, “exposure”, “may”; “exposure” is not part of this company's usual hedging vocabulary.",
-   "excerpts": [
-    {
-     "speaker_role": "exec",
-     "text": "Maybe a question for Scott, if I could.",
-     "matched_terms": [
-      "maybe",
-      "could"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "On the first question, yes, our exposure to China has been reducing over the last couple of years and in the last several quarters, and we expect the exposure will be in the single-digit range in fiscal '27.",
-     "matched_terms": [
-      "exposure"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "If you look at the front-end variability, or what we do differently on the DRAM processes between optimizing for HBM, optimizing for high-performance SOCAMM, LPDRAM, and optimizing for DDR6, there's probably more difference than ever in the history of DRAM at this moment in time.",
-     "matched_terms": [
-      "variability",
-      "probably"
-     ]
-    }
-   ],
+   "terms": "Driven by “believe”, “maybe”, “exposure”, “nearly”, “roughly”; “exposure”, “nearly” are not part of this company's usual hedging vocabulary.",
+   "excerpts": [],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7644,
-   "z_qa": -0.472,
-   "percentile_qa": 31.1,
-   "n_history": 45
+   "density_qa": 0.4249,
+   "z_qa": -1.643,
+   "percentile_qa": 4.3,
+   "n_history": 46
   },
   "NCLH": {
    "ticker": "NCLH",
@@ -11156,28 +11122,28 @@
   "NKE": {
    "ticker": "NKE",
    "company": "Nike, Inc.",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Nike, Inc.: hedging in normal range",
-   "claim": "NKE's executives used hedging language at 0.54 per 100 words in the 2026Q2 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "claim": "NKE's executives used hedging language at 0.71 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “believe”, “seems”, “suggest”, “may”; “suggest” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “believe”, “could”, “might”, “probably” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "And then, Matt, to your question on sell-through assumptions—maybe let me hit revenue first.",
+     "speaker_role": "cfo",
+     "text": "But when we put our guide together, we put it together in a way that we built it up and, I would say, risk-adjusted and understood what might flex and what we had control of and what we didn't have control of.",
      "matched_terms": [
-      "assumptions",
-      "maybe"
+      "risk",
+      "might"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.5373,
-   "z_qa": -0.532,
-   "percentile_qa": 28.2,
-   "n_history": 39
+   "source": "alphavantage",
+   "density_qa": 0.7091,
+   "z_qa": 0.459,
+   "percentile_qa": 60.0,
+   "n_history": 40
   },
   "NOC": {
    "ticker": "NOC",
@@ -11293,35 +11259,43 @@
   "NTAP": {
    "ticker": "NTAP",
    "company": "NetApp",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "NetApp: hedging in normal range",
-   "claim": "NTAP's executives used hedging language at 0.74 per 100 words in the 2026Q2 Q&A, in their normal range.",
-   "driver": "The shift comes from the CEO, not the CFO — the channel the panel links to next-quarter outcomes.",
+   "claim": "NTAP's executives used hedging language at 0.77 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “roughly”, “maybe”, “may”, “seems” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “probably”, “believe”, “may” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "The remainder are roughly split between training and fine-tuning large language models and inferencing—so roughly 50%, 25%, 25%, roughly speaking.",
+     "speaker_role": "exec",
+     "text": "It could be a down year, could be a flat year.",
      "matched_terms": [
-      "roughly"
+      "could"
      ]
     },
     {
-     "speaker_role": "cfo",
-     "text": "We quantify the number of wins in the on-prem business, and those numbers have been increasing, so you could assume that AI is becoming a growing portion of our revenue, but we do not provide a percentage breakdown.",
+     "speaker_role": "exec",
+     "text": "And then as the follow-up, there are third parties predicting that NAND prices could start to decline in the next year or so.",
      "matched_terms": [
-      "could",
-      "assume"
+      "predicting",
+      "could"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "Do you envision a possibility or a risk that your customers start asking you to cut prices if your input costs are going down?",
+     "matched_terms": [
+      "possibility",
+      "risk"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7435,
-   "z_qa": -0.1,
-   "percentile_qa": 50.0,
-   "n_history": 46
+   "density_qa": 0.7663,
+   "z_qa": 0.04,
+   "percentile_qa": 55.3,
+   "n_history": 47
   },
   "NTRS": {
    "ticker": "NTRS",
@@ -11394,69 +11368,45 @@
   "NVDA": {
    "ticker": "NVDA",
    "company": "Nvidia",
-   "quarter": "2026Q1",
+   "quarter": "2026Q4",
    "headline": "Nvidia: hedging in normal range",
-   "claim": "NVDA's executives used hedging language at 0.67 per 100 words in the 2026Q1 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
-   "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “believe”, “probably”, “depends”, “may”; “depends” is not part of this company's usual hedging vocabulary.",
-   "excerpts": [
-    {
-     "speaker_role": "exec",
-     "text": "And fundamentally because every single company depends on software, every software will depend on AI.",
-     "matched_terms": [
-      "depends",
-      "depend"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "And so an open source in totality probably represents the largest—second largest—model in the world, OpenAI is the largest, second largest probably all the collection of all the open sources.",
-     "matched_terms": [
-      "probably"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "And so to the extent that we believe that producing tokens is going to be the future of computing, which I believe, and I think largely the industry believes, then we are going to be building out this capacity from this point forward and continue to expand from here.",
-     "matched_terms": [
-      "believe",
-      "believes"
-     ]
-    }
-   ],
-   "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.6732,
-   "z_qa": -0.573,
-   "percentile_qa": 32.7,
-   "n_history": 49
-  },
-  "NWSA": {
-   "ticker": "NWSA",
-   "company": "News Corp ",
-   "quarter": "2026Q3",
-   "headline": "News Corp : hedging in normal range",
-   "claim": "NWSA's executives used hedging language at 0.53 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "claim": "NVDA's executives used hedging language at 0.82 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “suggest”, “might”, “risks”; “suggest”, “risks” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “may”, “probably”, “might”, “believe” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "exec",
-     "text": "Maybe you could just speak to the strategy there.",
+     "text": "I wanted to ask if you could give me any idea of what you think about this idea that there needs to be a big slowdown in 2028 due to the change in government and some of the policies that we may see.",
      "matched_terms": [
-      "maybe",
-      "could"
+      "could",
+      "may"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.5327,
-   "z_qa": -0.881,
-   "percentile_qa": 21.3,
-   "n_history": 47
+   "density_qa": 0.8248,
+   "z_qa": 0.189,
+   "percentile_qa": 54.0,
+   "n_history": 50
+  },
+  "NWSA": {
+   "ticker": "NWSA",
+   "company": "News Corp ",
+   "quarter": "2026Q4",
+   "headline": "News Corp : unusually direct this quarter",
+   "claim": "NWSA's executives used hedging language at 0.46 per 100 words in the 2026Q4 Q&A, unusually low — beneath 90% of their prior calls.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
+   "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
+   "terms": "Driven by “might”, “could”, “maybe” — consistent with this company's usual hedging vocabulary.",
+   "excerpts": [],
+   "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
+   "source": "alphavantage",
+   "density_qa": 0.4558,
+   "z_qa": -1.236,
+   "percentile_qa": 10.4,
+   "n_history": 48
   },
   "NXPI": {
    "ticker": "NXPI",
@@ -11688,28 +11638,29 @@
   "ORCL": {
    "ticker": "ORCL",
    "company": "Oracle Corporation",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Oracle Corporation: hedging in normal range",
-   "claim": "ORCL's executives used hedging language at 0.57 per 100 words in the 2026Q2 Q&A, in their normal range.",
-   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
+   "claim": "ORCL's executives used hedging language at 0.64 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "The shift comes from the CFO; CEO language stayed in its normal range. Panel evidence ties outcomes to CEO hedging, so this reads as a weaker signal.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “might”, “maybe”, “risk”, “suggest”; “risk”, “suggest” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “probably”, “may”, “approximate”, “anticipated”; “approximate”, “anticipated” are not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "exec",
-     "text": "Could you flesh out the why, and specifically on outcome-based commercial pricing models, how do you think this reduces friction and what modules might this relate to—i.",
+     "text": "But can you help frame for us the gating factors ahead and perhaps help quantify the risks and tolerance your guidance has built into it to absorb any additional delays and/or possible adverse developments along the way?",
      "matched_terms": [
-      "could",
-      "might"
+      "perhaps",
+      "risks",
+      "possible"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.5719,
-   "z_qa": 0.132,
-   "percentile_qa": 58.3,
-   "n_history": 48
+   "density_qa": 0.6412,
+   "z_qa": 0.557,
+   "percentile_qa": 75.5,
+   "n_history": 49
   },
   "ORLY": {
    "ticker": "ORLY",
@@ -11818,19 +11769,36 @@
   "PANW": {
    "ticker": "PANW",
    "company": "Palo Alto Networks",
-   "quarter": "2026Q3",
-   "headline": "Palo Alto Networks: unusually direct this quarter",
-   "claim": "PANW's executives used hedging language at 0.49 per 100 words in the 2026Q3 Q&A, unusually low — beneath 95% of their prior calls.",
-   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
+   "quarter": "2026Q4",
+   "headline": "Palo Alto Networks: hedging in normal range",
+   "claim": "PANW's executives used hedging language at 0.65 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "The shift comes from the CFO; CEO language stayed in its normal range. Panel evidence ties outcomes to CEO hedging, so this reads as a weaker signal.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “sometimes”, “could”, “may”, “assuming”, “roughly”; “sometimes”, “assuming”, “roughly” are not part of this company's usual hedging vocabulary.",
-   "excerpts": [],
+   "terms": "Driven by “maybe”, “could”, “almost”, “possibly”, “risk”; “possibly” is not part of this company's usual hedging vocabulary.",
+   "excerpts": [
+    {
+     "speaker_role": "ceo",
+     "text": "' The problem is whatever they do today is going to take three to six months, maybe nine months, depending on how complex and how tired that environment is.",
+     "matched_terms": [
+      "maybe",
+      "depending"
+     ]
+    },
+    {
+     "speaker_role": "cfo",
+     "text": "If I can maybe just add one other piece: we're also seeing customers who may have said, 'Look, let me have two vendors,' instead say, 'Look, it's much easier for me to have one vendor so that I can get all the patching and everything else done better as well.",
+     "matched_terms": [
+      "maybe",
+      "may"
+     ]
+    }
+   ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.4883,
-   "z_qa": -1.507,
-   "percentile_qa": 4.7,
-   "n_history": 43
+   "density_qa": 0.6534,
+   "z_qa": -0.308,
+   "percentile_qa": 38.6,
+   "n_history": 44
   },
   "PARA": {
    "ticker": "PARA",
@@ -11902,43 +11870,41 @@
   "PAYX": {
    "ticker": "PAYX",
    "company": "Paychex",
-   "quarter": "2026Q2",
-   "headline": "Paychex: unusually direct this quarter",
-   "claim": "PAYX's executives used hedging language at 0.71 per 100 words in the 2026Q2 Q&A, unusually low — beneath 92% of their prior calls.",
+   "quarter": "2026Q4",
+   "headline": "Paychex: hedging in normal range",
+   "claim": "PAYX's executives used hedging language at 0.80 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “believe”, “probably”, “risk” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “probably”, “risk”, “may”, “believe” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "ceo",
-     "text": "We said our view was as we execute the integration plan that we had, we believe that we were going to continue to build momentum each of the quarters, and I think there are probably some skeptics about the back half.",
+     "text": "We're constantly looking at every means possible to use every tool and capability possible to protect our clients' data.",
      "matched_terms": [
-      "believe",
-      "probably"
+      "possible"
      ]
     },
     {
      "speaker_role": "ceo",
-     "text": "That is something a lot of times that did not happen in the past—someone leaves our HCM platform and they like our 401(k) product, we could do that in the past but we could not bill and service it the same way.",
+     "text": "They may be on our PEO workers' comp, but not on our health, or they may be on our health, not on our workers' comp.",
      "matched_terms": [
-      "could"
+      "may"
      ]
     },
     {
      "speaker_role": "cfo",
-     "text": "I do not see as much risk maybe as was perceived with this fiscal year.",
+     "text": "We put together a plan based on a bunch of assumptions, and all those assumptions are wrong; it's just a matter of the degree to which they're wrong, and we adjust accordingly.",
      "matched_terms": [
-      "risk",
-      "maybe"
+      "assumptions"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7057,
-   "z_qa": -1.178,
-   "percentile_qa": 7.9,
-   "n_history": 38
+   "density_qa": 0.8009,
+   "z_qa": -0.516,
+   "percentile_qa": 30.8,
+   "n_history": 39
   },
   "PCAR": {
    "ticker": "PCAR",
@@ -12172,44 +12138,28 @@
   "PG": {
    "ticker": "PG",
    "company": "Procter & Gamble",
-   "quarter": "2026Q3",
+   "quarter": "2026Q4",
    "headline": "Procter & Gamble: hedging in normal range",
-   "claim": "PG's executives used hedging language at 0.77 per 100 words in the 2026Q3 Q&A, in their normal range.",
-   "driver": "Both the CEO and CFO hedged above their own norms — a broad shift in the room, and the CEO channel is the one the panel links to next-quarter outcomes.",
+   "claim": "PG's executives used hedging language at 0.64 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “believe”, “volatility”, “may” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “maybe”, “volatility”, “might”, “seems” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "We know when some innovations go in they will lift the category; the timing may differ.",
+     "speaker_role": "exec",
+     "text": "And maybe what expectations for mitigation might be baked into your outlook as well?",
      "matched_terms": [
-      "may",
-      "differ"
-     ]
-    },
-    {
-     "speaker_role": "ceo",
-     "text": "More recently, and one month does not tell you much, but the last volume share month inflected, and volume share is sometimes a good predictor of the status on user growth.",
-     "matched_terms": [
-      "sometimes",
-      "predictor"
-     ]
-    },
-    {
-     "speaker_role": "cfo",
-     "text": "I believe the simple answer is there is nothing specific about P&G strategy that creates more volatility on the inventory side.",
-     "matched_terms": [
-      "believe",
-      "volatility"
+      "maybe",
+      "might"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7731,
-   "z_qa": 0.107,
-   "percentile_qa": 54.2,
-   "n_history": 48
+   "density_qa": 0.6431,
+   "z_qa": -0.698,
+   "percentile_qa": 28.6,
+   "n_history": 49
   },
   "PGR": {
    "ticker": "PGR",
@@ -12255,28 +12205,44 @@
   "PH": {
    "ticker": "PH",
    "company": "Parker Hannifin",
-   "quarter": "2026Q3",
-   "headline": "Parker Hannifin: hedging in normal range",
-   "claim": "PH's executives used hedging language at 0.79 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "quarter": "2026Q4",
+   "headline": "Parker Hannifin: unusually direct this quarter",
+   "claim": "PH's executives used hedging language at 0.71 per 100 words in the 2026Q4 Q&A, unusually low — beneath 84% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “might”, “exposure”, “assume”; “assume” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “exposure”, “seems”, “approximately”, “could”; “approximately” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "cfo",
-     "text": "And really, none of this could be possible without a sincere thank you to our global team members around the world and to our investors for your interest in Parker-Hannifin.",
+     "speaker_role": "exec",
+     "text": "Because you obviously have some direct exposure, but there is also probably some indirect exposure.",
      "matched_terms": [
-      "could",
-      "possible"
+      "exposure",
+      "probably"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "Maybe just, are you seeing signs of life in oil and gas given the higher sustained energy prices and what seems like energy-security-type work?",
+     "matched_terms": [
+      "maybe",
+      "seems"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "If you want to think about it by region and think about the Middle East specifically, I am wondering two things: how that specific region has progressed or gone, and is there a potential for some sort of catch-up if maybe conditions in the Middle East change sometime in 2027?",
+     "matched_terms": [
+      "maybe",
+      "sometime"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7852,
-   "z_qa": -0.591,
-   "percentile_qa": 25.0,
-   "n_history": 48
+   "density_qa": 0.7086,
+   "z_qa": -1.011,
+   "percentile_qa": 16.3,
+   "n_history": 49
   },
   "PHM": {
    "ticker": "PHM",
@@ -13107,45 +13073,68 @@
   "RL": {
    "ticker": "RL",
    "company": "Ralph Lauren Corporation",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Ralph Lauren Corporation: unusually direct this quarter",
-   "claim": "RL's executives used hedging language at 0.42 per 100 words in the 2026Q2 Q&A, unusually low — beneath 91% of their prior calls.",
+   "claim": "RL's executives used hedging language at 0.44 per 100 words in the 2026Q4 Q&A, unusually low — beneath 85% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “probably”, “maybe”, “anticipate”, “seems”, “assume”; “anticipate”, “assume” are not part of this company's usual hedging vocabulary.",
-   "excerpts": [],
-   "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "alphavantage",
-   "density_qa": 0.4201,
-   "z_qa": -1.342,
-   "percentile_qa": 8.5,
-   "n_history": 47
-  },
-  "RMD": {
-   "ticker": "RMD",
-   "company": "ResMed",
-   "quarter": "2026Q3",
-   "headline": "ResMed: hedging in normal range",
-   "claim": "RMD's executives used hedging language at 0.61 per 100 words in the 2026Q3 Q&A, in their normal range.",
-   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
-   "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “may”, “approximately”, “fluctuate”, “almost”; “approximately”, “fluctuate” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “believe”, “cautious”, “assume”; “assume” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "cfo",
-     "text": "OpEx may fluctuate between R&D and SG&A in any given quarter, but over time we'll manage to deliver world-class returns to shareholders.",
+     "text": "Yes, we have assumed some unit elasticity in the second half given that backdrop, but we're not assuming a broad deterioration across all of the underlying drivers of the business.",
      "matched_terms": [
-      "may",
-      "fluctuate"
+      "assumed",
+      "assuming"
+     ]
+    },
+    {
+     "speaker_role": "cfo",
+     "text": "That incorporates actually a bit more cautious assumptions for EMEA, while if you think about taking a step back, we're still on that underlying mid-single-digit algo for total company.",
+     "matched_terms": [
+      "cautious",
+      "assumptions"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.614,
-   "z_qa": -0.452,
-   "percentile_qa": 37.0,
-   "n_history": 46
+   "density_qa": 0.4419,
+   "z_qa": -1.169,
+   "percentile_qa": 14.6,
+   "n_history": 48
+  },
+  "RMD": {
+   "ticker": "RMD",
+   "company": "ResMed",
+   "quarter": "2026Q4",
+   "headline": "ResMed: hedging in normal range",
+   "claim": "RMD's executives used hedging language at 0.63 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
+   "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
+   "terms": "Driven by “could”, “maybe”, “might”, “risk”, “may”; “risk” is not part of this company's usual hedging vocabulary.",
+   "excerpts": [
+    {
+     "speaker_role": "ceo",
+     "text": "They might write AirSense 11 on the script, but they might also just write AirView, our software, on it.",
+     "matched_terms": [
+      "might"
+     ]
+    },
+    {
+     "speaker_role": "ceo",
+     "text": "A lot of that is not so much top of funnel, which is awareness now around sleep suffocation, sleep apnea, and how important it is to treat good sleep and good breathing for good health and lower cardiovascular risk, diabetes risk, solid cell tumor cancer risk, dementia, Alzheimer's, and so on.",
+     "matched_terms": [
+      "risk"
+     ]
+    }
+   ],
+   "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
+   "source": "alphavantage",
+   "density_qa": 0.6252,
+   "z_qa": -0.359,
+   "percentile_qa": 38.3,
+   "n_history": 47
   },
   "ROK": {
    "ticker": "ROK",
@@ -13536,29 +13525,42 @@
   "SJM": {
    "ticker": "SJM",
    "company": "J.M. Smucker Company (The)",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "J.M. Smucker Company (The): hedging in normal range",
-   "claim": "SJM's executives used hedging language at 0.84 per 100 words in the 2026Q2 Q&A, in their normal range.",
+   "claim": "SJM's executives used hedging language at 0.89 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “roughly”, “might”, “uncertainty”; “uncertainty” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “believe”, “might”, “probably”, “volatility”; “volatility” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "cfo",
-     "text": "I would acknowledge that the primary driver of uncertainty is the geopolitical tensions in the Middle East, and depending upon the duration of those tensions, there could be implications to the cost outlook and how we manage over time.",
+     "speaker_role": "exec",
+     "text": "I would imagine it might be lower than you might have been planning at the beginning of the year, given the capacity constraints.",
      "matched_terms": [
-      "uncertainty",
-      "depending",
-      "could"
+      "might"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "I guess the question is, as you start to unlock more capacity at McCalla, can you give us any more detail on what that might look like as we get into fiscal '28, what the incremental capacity might be, and then how we might think about some of the phasing elements for next year, even if it's just a first-half, second-half look?",
+     "matched_terms": [
+      "might"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "And then as a follow-up, and this is maybe an extension of some previous questions, if you had to prioritize the top 2 or 3 uncertainties for the back half, what are the things that are still quite wide-ranging in their potential outcomes?",
+     "matched_terms": [
+      "maybe",
+      "uncertainties"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.8377,
-   "z_qa": -0.602,
-   "percentile_qa": 28.9,
-   "n_history": 45
+   "density_qa": 0.8864,
+   "z_qa": -0.346,
+   "percentile_qa": 34.8,
+   "n_history": 46
   },
   "SLB": {
    "ticker": "SLB",
@@ -13597,28 +13599,35 @@
   "SMCI": {
    "ticker": "SMCI",
    "company": "Supermicro",
-   "quarter": "2026Q3",
-   "headline": "Supermicro: hedging in normal range",
-   "claim": "SMCI's executives used hedging language at 0.90 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "quarter": "2026Q4",
+   "headline": "Supermicro: unusually direct this quarter",
+   "claim": "SMCI's executives used hedging language at 0.63 per 100 words in the 2026Q4 Q&A, unusually low — beneath 90% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “may”, “maybe”, “could”, “believe”, “possible”; “possible” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “may”, “believe”, “almost”; “almost” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "I would say still roughly 70-something percent GPU and maybe high 20% CPU, but some GPU now is agentic GPU or edge GPU.",
+     "speaker_role": "exec",
+     "text": "And then maybe as my second question, just dovetailing off of that a little bit, and maybe this is a two-parter as well.",
      "matched_terms": [
-      "roughly",
       "maybe"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "Maybe just for my first question, if I could: It sounds like in your prepared remarks you're not including any more catch-up or deferred deliveries in the guidance.",
+     "matched_terms": [
+      "maybe",
+      "could"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.8974,
-   "z_qa": -0.417,
-   "percentile_qa": 35.0,
-   "n_history": 40
+   "density_qa": 0.6308,
+   "z_qa": -1.127,
+   "percentile_qa": 9.8,
+   "n_history": 41
   },
   "SNA": {
    "ticker": "SNA",
@@ -13844,43 +13853,28 @@
   "STE": {
    "ticker": "STE",
    "company": "Steris",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Steris: hedging in normal range",
-   "claim": "STE's executives used hedging language at 0.91 per 100 words in the 2026Q2 Q&A, in their normal range.",
+   "claim": "STE's executives used hedging language at 0.92 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “may”, “assumed”, “could”, “seems”; “assumed” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “somewhere”, “seems”, “somewhat”; “somewhere”, “somewhat” are not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "I think we're in a pretty good position not to say something can't possibly trip us up, but we're much more resilient today than we were when we had exposures a few years back, and we feel pretty good about our position.",
+     "speaker_role": "exec",
+     "text": "By our rough math, it seems like this could be a fairly accretive acquisition to EPS.",
      "matched_terms": [
-      "possibly",
-      "exposures"
-     ]
-    },
-    {
-     "speaker_role": "cfo",
-     "text": "Historically, we would typically offset dilution, so about $100 million, maybe do a little more depending on cash position and opportunity and stock price.",
-     "matched_terms": [
-      "maybe",
-      "depending"
-     ]
-    },
-    {
-     "speaker_role": "cfo",
-     "text": "We have assumed some upward pressure with the ultimate oil impact on those types of materials, and we have assumed some upward pressure because of oil for freight and fuel costs.",
-     "matched_terms": [
-      "assumed"
+      "seems",
+      "could"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.9138,
-   "z_qa": -0.668,
-   "percentile_qa": 27.7,
-   "n_history": 47
+   "density_qa": 0.9199,
+   "z_qa": -0.631,
+   "percentile_qa": 29.2,
+   "n_history": 48
   },
   "STLD": {
    "ticker": "STLD",
@@ -13961,70 +13955,76 @@
   "STX": {
    "ticker": "STX",
    "company": "Seagate Technology",
-   "quarter": "2026Q3",
-   "headline": "Seagate Technology: unusually direct this quarter",
-   "claim": "STX's executives used hedging language at 0.72 per 100 words in the 2026Q3 Q&A, unusually low — beneath 90% of their prior calls.",
+   "quarter": "2026Q4",
+   "headline": "Seagate Technology: hedging in normal range",
+   "claim": "STX's executives used hedging language at 0.86 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “may”, “could”, “depends”, “differs”, “maybe”; “depends”, “differs” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “may”, “maybe”, “could”, “believe”, “probably” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "Help us understand why exabyte CAGR could or could not sustain at 30% as we look into fiscal '27.",
+     "speaker_role": "ceo",
+     "text": "I have a lot of respect for everybody in the industry; their technology solutions may differ from ours, and you may see that over the next few years.",
      "matched_terms": [
-      "could"
+      "may",
+      "differ"
+     ]
+    },
+    {
+     "speaker_role": "ceo",
+     "text": "Or are we talking about people that may be serviced through these channels and may grow to a larger scale?",
+     "matched_terms": [
+      "may"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.7217,
-   "z_qa": -1.346,
-   "percentile_qa": 10.0,
-   "n_history": 50
+   "density_qa": 0.8586,
+   "z_qa": -0.62,
+   "percentile_qa": 33.3,
+   "n_history": 51
   },
   "STZ": {
    "ticker": "STZ",
    "company": "Constellation Brands",
-   "quarter": "2026Q2",
-   "headline": "Constellation Brands: hedging in normal range",
-   "claim": "STZ's executives used hedging language at 1.04 per 100 words in the 2026Q2 Q&A, in their normal range.",
+   "quarter": "2026Q4",
+   "headline": "Constellation Brands: unusually direct this quarter",
+   "claim": "STZ's executives used hedging language at 0.61 per 100 words in the 2026Q4 Q&A, unusually low — beneath 95% of their prior calls.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “believe”, “probably”, “roughly” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “might”, “may”, “believe” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "ceo",
-     "text": "Things have been very volatile in terms of what the consumer reaction has been and our continuing research suggests that the consumer is still cautious.",
+     "text": "But I'd say philosophically, we believe in this strong portfolio of brands, and we believe in our long-term ability to drive our pricing algorithm.",
      "matched_terms": [
-      "volatile",
-      "suggests",
-      "cautious"
+      "believe"
      ]
     },
     {
      "speaker_role": "ceo",
-     "text": "We've grown our beer business from roughly 280 million cases to well over 400 million cases, nearly double the size of Modelo Especial and made it the number one selling beer brand by dollars in America.",
+     "text": "And yet we've gotten this done for probably somewhere in the same ZIP code as it would take to develop and launch a new organic innovation without a track record of success already.",
      "matched_terms": [
-      "roughly",
-      "nearly"
+      "probably",
+      "somewhere"
      ]
     },
     {
      "speaker_role": "cfo",
-     "text": "For fuel, we're nearly 100% hedged; on aluminum we're approximately 90% hedged; natural gas, about 80% hedged; in corn about 75% hedged.",
+     "text": "So first, I think that there probably was a little bit of confusion coming out of the conference last month.",
      "matched_terms": [
-      "nearly",
-      "approximately"
+      "probably",
+      "confusion"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 1.0361,
-   "z_qa": 0.699,
-   "percentile_qa": 78.0,
-   "n_history": 41
+   "density_qa": 0.61,
+   "z_qa": -1.527,
+   "percentile_qa": 4.8,
+   "n_history": 42
   },
   "SWK": {
    "ticker": "SWK",
@@ -14139,28 +14139,35 @@
   "SYY": {
    "ticker": "SYY",
    "company": "Sysco",
-   "quarter": "2026Q3",
-   "headline": "Sysco: unusually direct this quarter",
-   "claim": "SYY's executives used hedging language at 0.46 per 100 words in the 2026Q3 Q&A, unusually low — beneath 91% of their prior calls.",
+   "quarter": "2026Q4",
+   "headline": "Sysco: hedging in normal range",
+   "claim": "SYY's executives used hedging language at 0.61 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “believe”, “might”, “revise”; “revise” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “approximately”, “could”, “seems”, “perhaps”; “approximately” is not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "Could you just maybe give us a little bit more color on the building blocks of the growth in '27 and the key drivers and how you think about the level of that growth?",
+     "speaker_role": "ceo",
+     "text": "Perhaps it's midterm election noise, perhaps it's fuel, but as I said, that was a short-duration thing relative to October.",
      "matched_terms": [
-      "could",
-      "maybe"
+      "perhaps"
+     ]
+    },
+    {
+     "speaker_role": "ceo",
+     "text": "We talk to our suppliers about where we anticipate trends, and we change pricing for independent customers weekly because of the commodity fluctuations that happen in price.",
+     "matched_terms": [
+      "anticipate",
+      "fluctuations"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.4581,
-   "z_qa": -1.746,
-   "percentile_qa": 8.5,
-   "n_history": 47
+   "density_qa": 0.6119,
+   "z_qa": -0.881,
+   "percentile_qa": 20.8,
+   "n_history": 48
   },
   "T": {
    "ticker": "T",
@@ -14465,28 +14472,36 @@
   "TJX": {
    "ticker": "TJX",
    "company": "TJX Companies",
-   "quarter": "2026Q1",
-   "headline": "TJX Companies: hedging in normal range",
-   "claim": "TJX's executives used hedging language at 0.84 per 100 words in the 2026Q1 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "quarter": "2026Q4",
+   "headline": "TJX Companies: unusually direct this quarter",
+   "claim": "TJX's executives used hedging language at 0.58 per 100 words in the 2026Q4 Q&A, unusually low — beneath 96% of their prior calls.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “may”, “maybe”, “could”, “believe”, “might” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “believe”, “maybe”, “could”, “sometimes”, “might” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "exec",
-     "text": "But my guess is there could be some spots—if a vendor was not doing too well with the category and part of it was due to tariffs, they will probably take a look at those prices again and adjust their prices down where it makes sense.",
+     "speaker_role": "ceo",
+     "text": "If there is even something like a wholesale club, which can sometimes, we can get caught where they might on a certain item show up at a low price, we will make sure we are not undersold.",
      "matched_terms": [
-      "could",
-      "probably"
+      "sometimes",
+      "might"
+     ]
+    },
+    {
+     "speaker_role": "ceo",
+     "text": "I love our marketing campaigns, which I think are unusually creative and will have breakthrough even more than we have in the past, that I think are going to really help drive additional traffic from those that are maybe not frequent shoppers of us or those who are thinking about shopping with us.",
+     "matched_terms": [
+      "unusually",
+      "maybe"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.841,
-   "z_qa": 0.35,
-   "percentile_qa": 63.8,
-   "n_history": 47
+   "source": "alphavantage",
+   "density_qa": 0.5795,
+   "z_qa": -1.647,
+   "percentile_qa": 4.2,
+   "n_history": 48
   },
   "TMO": {
    "ticker": "TMO",
@@ -14583,35 +14598,36 @@
   "TPR": {
    "ticker": "TPR",
    "company": "Tapestry, Inc.",
-   "quarter": "2026Q3",
+   "quarter": "2026Q4",
    "headline": "Tapestry, Inc.: hedging in normal range",
-   "claim": "TPR's executives used hedging language at 0.50 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "claim": "TPR's executives used hedging language at 0.57 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “sometimes”, “could”, “believe”, “clarification”; “sometimes”, “clarification” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “believe”, “may”, “almost” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "And I know sometimes, with this crowd, in the investment crowd, talking about purpose, your eyes sometimes glaze over, but it matters.",
+     "speaker_role": "exec",
+     "text": "Is there any risk that this value gap could narrow as some of those brands are now trying to win back aspirational customers by mixing lower on AUR to try to compress the value gap versus Coach?",
      "matched_terms": [
-      "sometimes"
+      "risk",
+      "could"
      ]
     },
     {
-     "speaker_role": "ceo",
-     "text": "And even under the New York family, we've expanded ideas like our Chelsea bag, which all of a sudden was only a year old and is now appearing on the top 10.",
+     "speaker_role": "exec",
+     "text": "Maybe if you could, for the audience, share how much of these new concepts are touching the current fleet, and how do we think about that rolling up to 80% as we think about CapEx and return on invested capital?",
      "matched_terms": [
-      "sudden",
-      "appearing"
+      "maybe",
+      "could"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.4959,
-   "z_qa": -0.83,
-   "percentile_qa": 23.4,
-   "n_history": 47
+   "density_qa": 0.5721,
+   "z_qa": -0.359,
+   "percentile_qa": 41.7,
+   "n_history": 48
   },
   "TRGP": {
    "ticker": "TRGP",
@@ -14876,35 +14892,35 @@
   "TTWO": {
    "ticker": "TTWO",
    "company": "Take-Two Interactive",
-   "quarter": "2026Q2",
+   "quarter": "2026Q4",
    "headline": "Take-Two Interactive: hedging in normal range",
-   "claim": "TTWO's executives used hedging language at 0.84 per 100 words in the 2026Q2 Q&A, in their normal range.",
+   "claim": "TTWO's executives used hedging language at 0.81 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “believe”, “may”, “might” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “seems”, “may”, “risk” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "ceo",
-     "text": "Sometimes returns are greater, sometimes they get lower.",
+     "text": "Look, the title is so widely anticipated, and consumers appear very, very excited.",
      "matched_terms": [
-      "sometimes"
+      "anticipated",
+      "appear"
      ]
     },
     {
      "speaker_role": "ceo",
-     "text": "Sometimes things are going really well in the market; other times we are frustrated depending on what is going on.",
+     "text": "But that's what we call around here the unknown unknown, and Lord knows we're trying to find it.",
      "matched_terms": [
-      "sometimes",
-      "depending"
+      "unknown"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.845,
-   "z_qa": -0.337,
-   "percentile_qa": 40.0,
-   "n_history": 50
+   "density_qa": 0.8146,
+   "z_qa": -0.478,
+   "percentile_qa": 37.3,
+   "n_history": 51
   },
   "TXN": {
    "ticker": "TXN",
@@ -15680,61 +15696,70 @@
   "WDAY": {
    "ticker": "WDAY",
    "company": "Workday, Inc.",
-   "quarter": "2026Q1",
-   "headline": "Workday, Inc.: unusually direct this quarter",
-   "claim": "WDAY's executives used hedging language at 0.55 per 100 words in the 2026Q1 Q&A, unusually low — beneath 89% of their prior calls.",
+   "quarter": "2026Q4",
+   "headline": "Workday, Inc.: hedging in normal range",
+   "claim": "WDAY's executives used hedging language at 0.65 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "The shift comes from the CEO, not the CFO — the channel the panel links to next-quarter outcomes.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “believe”, “maybe”, “probably”, “seems”, “might” — consistent with this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “assumptions”, “perhaps”, “unusual”; “assumptions”, “unusual” are not part of this company's usual hedging vocabulary.",
    "excerpts": [
     {
-     "speaker_role": "ceo",
-     "text": "I'm optimistic on that, but it's predicated on believing in our growth story, which I completely believe in.",
+     "speaker_role": "exec",
+     "text": "Maybe it's the international business kicking in, or perhaps maybe there were some execution issues in the quarter.",
      "matched_terms": [
-      "believing",
-      "believe"
+      "maybe",
+      "perhaps"
      ]
     },
     {
-     "speaker_role": "cfo",
-     "text": "With that, as I mentioned earlier, we're investing more into this fiscal year, and we'll update later on in the year at our next financial analyst update on where we believe, a, the growth would be and then where we believe the—accordingly the operating margin would be at that point in time as well.",
+     "speaker_role": "exec",
+     "text": "Maybe if I could just ask one on the margin side of things.",
      "matched_terms": [
-      "believe"
+      "maybe",
+      "could"
+     ]
+    },
+    {
+     "speaker_role": "exec",
+     "text": "And could you maybe just talk a little bit about how we get there in terms of continuing pressure on gross margins from AI consumption from customers and other factors versus being able to drive the operating leverage on the OpEx side, and would you need more restructuring to get that leverage on the OpEx side of the business?",
+     "matched_terms": [
+      "could",
+      "maybe"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.5542,
-   "z_qa": -1.552,
-   "percentile_qa": 11.1,
-   "n_history": 9
+   "density_qa": 0.6452,
+   "z_qa": -0.556,
+   "percentile_qa": 30.0,
+   "n_history": 10
   },
   "WDC": {
    "ticker": "WDC",
    "company": "Western Digital",
-   "quarter": "2026Q3",
+   "quarter": "2026Q4",
    "headline": "Western Digital: hedging in normal range",
-   "claim": "WDC's executives used hedging language at 0.82 per 100 words in the 2026Q3 Q&A, in their normal range.",
+   "claim": "WDC's executives used hedging language at 0.69 per 100 words in the 2026Q4 Q&A, in their normal range.",
    "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “maybe”, “could”, “variations”, “probably”, “depending”; “variations”, “depending” are not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “could”, “maybe”, “may”, “probably”, “assume” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "ceo",
-     "text": "That will, again, as I mentioned, similar to margins, be quarter-to-quarter fluctuations in terms of exabyte growth rates depending on the mix of products that we ship.",
+     "text": "That's really at the engineering level, and that's one of the big differentiators that we feel we have versus maybe one other player in the market who is dependent on third-party suppliers.",
      "matched_terms": [
-      "fluctuations",
-      "depending"
+      "maybe",
+      "dependent"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
    "source": "alphavantage",
-   "density_qa": 0.8249,
-   "z_qa": -0.137,
-   "percentile_qa": 40.4,
-   "n_history": 47
+   "density_qa": 0.6861,
+   "z_qa": -0.866,
+   "percentile_qa": 16.7,
+   "n_history": 48
   },
   "WEC": {
    "ticker": "WEC",
@@ -15931,44 +15956,36 @@
   "WMT": {
    "ticker": "WMT",
    "company": "Walmart",
-   "quarter": "2026Q1",
+   "quarter": "2026Q4",
    "headline": "Walmart: hedging in normal range",
-   "claim": "WMT's executives used hedging language at 0.73 per 100 words in the 2026Q1 Q&A, in their normal range.",
-   "driver": "Speaker roles could not be attributed for this call.",
+   "claim": "WMT's executives used hedging language at 0.56 per 100 words in the 2026Q4 Q&A, in their normal range.",
+   "driver": "Neither the CEO nor the CFO moved meaningfully off their own norms.",
    "character": "Directional-tone context is not available for this call's source; only the hedging level is benchmarked.",
-   "terms": "Driven by “could”, “maybe”, “may”, “somewhat”, “probably”; “somewhat” is not part of this company's usual hedging vocabulary.",
+   "terms": "Driven by “maybe”, “could”, “may”, “almost”, “might” — consistent with this company's usual hedging vocabulary.",
    "excerpts": [
     {
      "speaker_role": "exec",
-     "text": "And in fact, if you were to adjust for claims being somewhat anomalous last year, have the same performance in this most recent year.",
+     "text": "A lot of questions from investors if that appears to be maybe accelerating in coming quarters.",
      "matched_terms": [
-      "somewhat",
-      "anomalous"
+      "appears",
+      "maybe"
      ]
     },
     {
      "speaker_role": "exec",
-     "text": "We had a strong quarter, as we mentioned, in general merchandise and fashion, but there were categories that if you could rewind the tape, we probably would have bought even more aggressive.",
+     "text": "The base effects of working off a much larger base might usher in some deceleration in key growth rates, and the spread between in-store sales and e-commerce sales may continue to widen.",
      "matched_terms": [
-      "could",
-      "probably"
-     ]
-    },
-    {
-     "speaker_role": "exec",
-     "text": "There's nothing that we've seen among consumer behavior or KPIs, macroeconomic KPIs, that would make us be any more cautious than what we have been, but I think it's prudent to be somewhat balanced.",
-     "matched_terms": [
-      "cautious",
-      "somewhat"
+      "might",
+      "may"
      ]
     }
    ],
    "caveat": "Panel context: across the S&P 500, one standard deviation of extra hedging associates with about half a percentage point lower next-quarter EPS growth on average — a modest, uneven effect. A high reading is a prompt to read the call, not a forecast.",
-   "source": "rogersurf",
-   "density_qa": 0.7266,
-   "z_qa": 0.841,
-   "percentile_qa": 72.0,
-   "n_history": 25
+   "source": "alphavantage",
+   "density_qa": 0.5637,
+   "z_qa": -0.681,
+   "percentile_qa": 26.9,
+   "n_history": 26
   },
   "WRB": {
    "ticker": "WRB",
