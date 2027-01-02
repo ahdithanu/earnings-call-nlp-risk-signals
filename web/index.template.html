@@ -591,7 +591,7 @@ function renderWatchlist() {
 
 // ---------- screener ----------
 const SCREENER = DATA.screener || [];
-const scrState = { sort: "z", dir: -1 };
+const scrState = { sort: "z", dir: -1, showAll: false };
 const SCR_COLS = [
   { key: "t", label: "TICKER" },
   { key: "co", label: "COMPANY" },
@@ -630,10 +630,11 @@ function renderScreener() {
     renderScreener();
   }));
   const rows = screenerRows();
+  const cap = scrState.showAll ? rows.length : 30;
   $("scrCount").textContent = rows.length + " of " + SCREENER.length + " companies";
   const body = document.querySelector("#scrTable tbody");
   body.innerHTML = "";
-  rows.slice(0, 120).forEach((r) => {
+  rows.slice(0, cap).forEach((r) => {
     const zColor = r.z >= 1 ? C_HEDGE : (r.z <= -1 ? C_EPS : "#a7aec0");
     const known = COMPANIES.some((c) => c.ticker === r.t);
     const tr = document.createElement("tr");
@@ -654,9 +655,18 @@ function renderScreener() {
     });
     body.appendChild(tr);
   });
-  if (rows.length > 120) {
+  if (rows.length > 30) {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td colspan="8" style="padding:10px 12px;color:#5b6478;font-size:12.5px;border-top:1px solid #1c2230;">…and ${rows.length - 120} more — narrow the filters or sort to bring them up.</td>`;
+    const td = document.createElement("td");
+    td.colSpan = 8;
+    td.style.cssText = "padding:0;border-top:1px solid #1c2230;";
+    const btn = document.createElement("button");
+    btn.setAttribute("aria-expanded", String(!!scrState.showAll));
+    btn.style.cssText = "display:block;width:100%;background:none;border:none;padding:10px 12px;color:#e0ae5f;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;cursor:pointer;text-align:left;";
+    btn.textContent = scrState.showAll ? "SHOW FEWER \u25b4" : `SHOW ALL ${rows.length} ROWS \u25be`;
+    btn.addEventListener("click", () => { scrState.showAll = !scrState.showAll; renderScreener(); });
+    td.appendChild(btn);
+    tr.appendChild(td);
     body.appendChild(tr);
   }
   if (!rows.length) {
